@@ -71,12 +71,12 @@ function App(){
   const ogDescription=document.querySelector('meta[property="og:description"]');if(ogDescription)ogDescription.setAttribute('content',description);
   const twitterTitle=document.querySelector('meta[name="twitter:title"]');if(twitterTitle)twitterTitle.setAttribute('content',title);
   const twitterDescription=document.querySelector('meta[name="twitter:description"]');if(twitterDescription)twitterDescription.setAttribute('content',description);
-  const ogUrl=document.querySelector('meta[property="og:url"]');if(ogUrl)ogUrl.setAttribute('content',window.location.origin+window.location.pathname);
+  let ogUrl=document.querySelector('meta[property="og:url"]');if(!ogUrl){ogUrl=document.createElement('meta');ogUrl.setAttribute('property','og:url');document.head.appendChild(ogUrl);}ogUrl.setAttribute('content',window.location.origin+window.location.pathname);
   const ogType=document.querySelector('meta[property="og:type"]');if(ogType)ogType.setAttribute('content',product?'product':'website');
   const defaultShareImage='https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85';
   const ogImage=document.querySelector('meta[property="og:image"]');if(ogImage)ogImage.setAttribute('content',product?.image||defaultShareImage);
   const twitterImage=document.querySelector('meta[name="twitter:image"]');if(twitterImage)twitterImage.setAttribute('content',product?.image||defaultShareImage);
-  const canonical=document.querySelector('link[rel="canonical"]');if(canonical)canonical.href=window.location.origin+window.location.pathname;
+  let canonical=document.querySelector('link[rel="canonical"]');if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.appendChild(canonical);}canonical.href=window.location.origin+window.location.pathname;
   const robots=document.querySelector('meta[name="robots"]');if(robots)robots.setAttribute('content',page==='admin-login'||page==='admin'||page==='not-found'||page==='wishlist'?'noindex, nofollow':'index, follow, max-image-preview:large');
   document.getElementById('mayalisha-page-schema')?.remove();
   if(product&&page==='store'){
