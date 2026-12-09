@@ -1,9 +1,7 @@
 User-agent: *
 Allow: /
-Disallow: /admin
-Disallow: /admin-login
-Disallow: /checkout
-Disallow: /cart
-Disallow: /wishlist
 
-# Sitemap URL will be added after the final production domain is confirmed.
+# Private and utility pages carry a noindex meta directive.
+# Keep them crawlable so search engines can see that directive.
+
+# Sitemap URL is added by the production post-build script.
