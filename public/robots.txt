@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin-login
+Disallow: /checkout
+Disallow: /cart
+Disallow: /wishlist
+
+# Sitemap URL will be added after the final production domain is confirmed.
