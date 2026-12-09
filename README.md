@@ -31,7 +31,8 @@ npm run build
 - Responsive admin, product detail and checkout layouts
 - Dynamic page titles, meta descriptions, canonical URLs, social metadata and noindex admin routes
 - robots.txt, custom favicon, web manifest and production sitemap generation
-- Product and category route HTML pre-rendering with unique titles, descriptions, canonical URLs, Open Graph tags and structured data
+- Product, category and information route HTML pre-rendering with unique titles, descriptions, canonical URLs, Open Graph tags, product/page schemas and breadcrumbs
+- Private wishlist/admin routes pre-rendered with noindex metadata and a branded real 404 page
 - Sitemap, robots and canonical-route validation in GitHub Actions on every push
 
 ## Important production requirements
@@ -52,3 +53,5 @@ Firebase has intentionally not been configured because the Firebase project has 
 - Build command: `npm run build` (generates sitemap and pre-rendered route metadata)
 - Validate generated production files: `npm run validate:build`
 - Output directory: `dist`
+- Set `SITE_URL` to the final HTTPS custom domain in the deployment environment. Cloudflare Pages can use `CF_PAGES_URL` for previews, but the production custom domain should be configured explicitly.
+- The shipping and returns pages describe the current WhatsApp confirmation flow. Confirm final delivery coverage, charges, payment options and return eligibility with the store owner before launch.
