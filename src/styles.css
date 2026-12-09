@@ -75,3 +75,7 @@
 .banner-active-check{display:flex!important;flex-direction:row!important;align-items:center;gap:9px!important}
 .banner-active-check input{width:16px!important;height:16px}
 @media(max-width:620px){.banner-admin-card{grid-template-columns:1fr}.banner-admin-card>img{height:155px}.banner-admin-info>b{font-size:17px}.admin-section-head{align-items:flex-start}.admin-section-head>div{min-width:0}}
+
+.market-image-only .market-shade{display:none}
+.market-image-only .market-photo{object-fit:contain;background:#211d1c;animation:none}
+.market-image-only .market-controls{background:linear-gradient(0deg,rgba(20,16,16,.42),transparent)}
