@@ -118,3 +118,9 @@
  .filter-field input,.filter-field select{padding:9px;font-size:10px}
  .stock-filter,.clear-filters{font-size:7px}
 }
+
+.market-filter-panel{display:none}
+.market-filter-panel.filters-open{display:grid}
+.product-meta{display:block;margin-top:6px;font-size:8px;color:#94877a;letter-spacing:.3px}
+.detail-meta{font-size:10px!important;color:#9a7775!important;margin:8px 0 14px!important}
+@media(max-width:620px){.market-filter-panel.filters-open{display:grid}}
