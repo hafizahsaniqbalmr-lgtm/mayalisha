@@ -4,3 +4,8 @@
 .cart-line-info small{font-size:9px;color:#98754e}
 
 .stock-low{display:inline-block;padding:4px 7px;background:#f8e9df;color:#9a4d36;font-size:9px;font-weight:700;white-space:nowrap}
+
+.inventory-qty{width:88px;padding:9px 10px;border:1px solid #d8d0c5;background:#fffdfa;color:#302b25;font:12px 'DM Sans',sans-serif;border-radius:2px}
+.inventory-qty:focus{outline:1px solid #9b7774;border-color:#9b7774}
+.stock-ok{display:inline-block;padding:4px 7px;background:#e8efe7;color:#526d51;font-size:9px;font-weight:700;white-space:nowrap}
+@media(max-width:620px){.inventory-qty{width:68px;padding:8px 6px}.admin-table{min-width:610px}}
