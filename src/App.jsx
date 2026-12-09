@@ -24,6 +24,17 @@ function App(){
  const startAdmin=()=>{setPage('admin');setAdminTab('products');window.scrollTo({top:0,behavior:'smooth'});};
  return <div className="site">
  <div className="announcement">A LITTLE SOMETHING FOR YOUR EVERYDAY <span>✦</span> FREE DELIVERY ON ORDERS OVER RS. 5,000</div>
+ <section className="sale-1212" aria-label="12.12 VIP Sale">
+  <div className="sale-ornament sale-left">✿ ✦ ❀</div>
+  <div className="sale-copy">
+   <span className="sale-kicker">MAYALISHA PRESENTS · 12 DECEMBER</span>
+   <h2>12.12 <em>VIP SALE</em></h2>
+   <p>Apni pasand, apna andaaz — fashion &amp; beauty, all in one place.</p>
+   <button onClick={()=>jump("All")}>SHOP THE SALE <ArrowRight size={15}/></button>
+  </div>
+  <div className="sale-side"><span>LIMITED-TIME</span><b>EXCLUSIVE<br/>PICKS</b><small>MADE FOR YOU ✦</small></div>
+  <div className="sale-ornament sale-right">❀ ✦ ✿</div>
+ </section>
  <header className="header"><button className="icon-btn mobile-only" onClick={()=>setMobileMenu(!mobileMenu)} aria-label="Open menu">{mobileMenu?<X/>:<Menu/>}</button><nav className={'nav '+(mobileMenu?'nav-open':'')}><button onClick={()=>jump('Women')}>WOMEN</button><button onClick={()=>jump('Men')}>MEN</button><button onClick={()=>jump('Beauty')}>BEAUTY</button><button onClick={()=>jump('All')}>NEW & ALL</button></nav><button className="wordmark brand-button" onClick={()=>{setPage('store');window.scrollTo({top:0,behavior:'smooth'})}}>MAYALISHA<span>FASHION & BEAUTY</span></button><div className="header-actions"><label className="searchbox"><Search size={17}/><input placeholder="Search pieces..." value={query} onChange={e=>{setQuery(e.target.value);setPage('store');document.getElementById('shop')?.scrollIntoView({behavior:'smooth'});}}/></label><button className="icon-btn bag-btn" onClick={()=>setDrawer(true)} aria-label="Shopping bag"><ShoppingBag/><i>{count}</i></button></div></header>
  {page==='store'?<main>
  <section className="hero"><div className="hero-copy"><p className="eyebrow"><Sparkles size={14}/> THE EVERYDAY EDIT</p><h1>Feel good.<br/><em>Look like you.</em></h1><p className="hero-text">A thoughtful mix of fashion and beauty, made for every version of you.</p><button className="dark-btn" onClick={()=>jump('All')}>EXPLORE THE COLLECTION <ArrowRight size={16}/></button><div className="hero-note">STYLE THAT FEELS LIKE YOURS <span>✳</span></div></div><div className="hero-image"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1500&q=90" alt="Fashion editorial"/><div className="image-stamp">YOUR<br/>NEW<br/><i>FAVOURITE</i></div></div></section>
