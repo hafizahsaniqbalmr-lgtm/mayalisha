@@ -83,3 +83,38 @@
 @media(max-width:760px){.market-image-only.market-slide{height:auto;min-height:0;aspect-ratio:16/7}.market-image-only .market-photo{object-fit:contain}.market-image-only .market-controls{height:38px}}
 
 .market-arrows button:disabled{opacity:.35;cursor:not-allowed}
+
+
+/* Marketplace departments and faceted shopping filters */
+.nav{gap:clamp(10px,1.5vw,23px)}
+.nav button{white-space:nowrap}
+.category-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+.category-strip button{min-width:0}
+.shop-tools{flex-wrap:wrap}
+.tabs{flex:1;min-width:0;flex-wrap:wrap}
+.filter-toggle{display:inline-flex;align-items:center;gap:8px;border:1px solid #d8d0c6;background:#faf8f5;padding:10px 14px;color:#4e4941;font-size:9px;letter-spacing:1px}
+.market-filter-panel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;padding:17px;margin:0 0 25px;background:#faf8f5;border:1px solid #e1d9cf}
+.filter-field{display:flex;flex-direction:column;gap:7px}
+.filter-field label{font-size:8px;letter-spacing:1px;color:#81796f}
+.filter-field input,.filter-field select{width:100%;min-width:0;padding:10px;border:1px solid #ded6cc;background:#fffdfa;color:#38332d;font:11px 'DM Sans',sans-serif;outline-color:#b78383}
+.stock-filter{display:flex;align-items:center;gap:8px;font-size:8px;letter-spacing:1px;color:#6f675e}
+.stock-filter input{accent-color:#9e7777}
+.clear-filters{justify-self:start;border:0;border-bottom:1px solid #b78383;background:none;padding:5px 0;color:#8c6567;font-size:8px;letter-spacing:1px}
+@media(max-width:900px){.nav{gap:10px}.nav button{font-size:8px;letter-spacing:.5px}.market-filter-panel{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){
+ .nav{gap:5px}
+ .nav button{font-size:10px;letter-spacing:1px}
+ .category-strip{grid-template-columns:1fr 1fr}
+ .category-strip button{border-right:1px solid #ded8d0;border-bottom:1px solid #ded8d0;font-size:9px;padding:14px 8px;gap:7px}
+ .category-strip button:nth-child(2n){border-right:0}
+ .category-strip button:last-child{border-bottom:0}
+ .shop-tools{align-items:center}
+ .tabs{flex-basis:100%;gap:12px}
+ .tabs button{font-size:7px}
+ .filter-toggle{margin:0 0 12px;padding:9px 11px}
+ .market-filter-panel{display:none;grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:10px}
+ .market-filter-panel.filters-open{display:grid}
+ .filter-field label{font-size:7px}
+ .filter-field input,.filter-field select{padding:9px;font-size:10px}
+ .stock-filter,.clear-filters{font-size:7px}
+}
