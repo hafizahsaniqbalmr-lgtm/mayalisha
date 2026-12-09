@@ -6,7 +6,13 @@ export function usePersistentState(key, initialValue) {
     if (typeof window === 'undefined') return initialValue;
     try {
       const saved = window.localStorage.getItem(key);
-      return saved === null ? initialValue : JSON.parse(saved);
+      if (saved === null) return initialValue;
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(initialValue)) return Array.isArray(parsed) ? parsed : initialValue;
+      if (initialValue && typeof initialValue === 'object') {
+        return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : initialValue;
+      }
+      return typeof parsed === typeof initialValue ? parsed : initialValue;
     } catch {
       return initialValue;
     }
