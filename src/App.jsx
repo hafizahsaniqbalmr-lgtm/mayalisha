@@ -50,7 +50,7 @@ function App(){
     {!slide.imageOnly&&<span className="market-side-note">MAYALISHA · FASHION & BEAUTY</span>}
    </article>)}
   </div>
-  <div className="market-controls"><div className="market-dots">{saleSlides.map((slide,i)=><button key={slide.title} className={activeSale===i?'active':''} onClick={()=>setActiveSale(i)} aria-label={'Show slide '+(i+1)}/>)}</div><span>0{activeSale+1} <i>/</i> 0{saleSlides.length}</span><div className="market-arrows"><button onClick={()=>setActiveSale(i=>(activeSale+saleSlides.length-1)%saleSlides.length)} aria-label="Previous banner">‹</button><button onClick={()=>setActiveSale(i=>(activeSale+1)%saleSlides.length)} aria-label="Next banner">›</button></div></div>
+  {saleSlides.length>0&&<div className="market-controls"><div className="market-dots">{saleSlides.map((slide,i)=><button key={slide.id||slide.title} className={activeSale===i?'active':''} onClick={()=>setActiveSale(i)} aria-label={'Show slide '+(i+1)}/>)}</div><span>0{activeSale+1} <i>/</i> 0{saleSlides.length}</span><div className="market-arrows"><button disabled={saleSlides.length<2} onClick={()=>setActiveSale((activeSale+saleSlides.length-1)%saleSlides.length)} aria-label="Previous banner">‹</button><button disabled={saleSlides.length<2} onClick={()=>setActiveSale((activeSale+1)%saleSlides.length)} aria-label="Next banner">›</button></div></div>}
  </section>
  {page==='store'?<main>
 
