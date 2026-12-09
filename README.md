@@ -36,6 +36,8 @@ npm run build
 - Sitemap, robots and canonical-route validation in GitHub Actions on every push
 
 ## Important production requirements
+The eight starter catalogue entries are demo content only. Replace their names, images, prices, availability, and stock with approved real store data before launch. Customer ratings are intentionally not prefilled.
+
 The admin preview, product catalogue and orders currently use the current browser's local storage. They are not shared across devices and are not protected by authentication. Do not use this as a live multi-user commerce backend.
 
 Before public launch, connect:
