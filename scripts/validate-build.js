@@ -1,11 +1,12 @@
 import { access, readFile } from 'node:fs/promises';
 import { products, categories } from '../src/data/products.js';
+import { contentPages } from '../src/data/contentPages.js';
 
 const siteUrl=(process.env.SITE_URL||process.env.CF_PAGES_URL||process.env.URL||'').replace(/\/+$/,'');
 if(!siteUrl)throw new Error('SITE_URL must be set before validating the production build.');
 const slug=value=>String(value||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
 const categoryList=categories.filter(x=>x!=='All'&&products.some(p=>p.category===x));
-const expectedCount=1+categoryList.length+products.length;
+const expectedCount=1+categoryList.length+products.length+contentPages.length;
 const sitemap=await readFile('dist/sitemap.xml','utf8');
 const sitemapCount=(sitemap.match(/<url>/g)||[]).length;
 if(sitemapCount!==expectedCount)throw new Error('Sitemap URL count mismatch: expected '+expectedCount+', received '+sitemapCount+'.');
@@ -24,6 +25,15 @@ for(const category of categoryList){
  if(!/<meta name="description" content="[^"]+"/.test(html))throw new Error('Category description is missing: '+category);
  if(!html.includes('"@type":"CollectionPage"'))throw new Error('Missing CollectionPage schema for category: '+category);
 }
+for(const page of contentPages){
+ const path='/'+page.slug;
+ const html=await readFile('dist'+path+'/index.html','utf8');
+ if(!html.includes(page.seoTitle))throw new Error('Missing unique content-page title: '+page.slug);
+ if(!html.includes(siteUrl+path))throw new Error('Missing canonical URL for content page: '+page.slug);
+ if((html.match(/<link rel="canonical"/g)||[]).length!==1)throw new Error('Content page must contain exactly one canonical link: '+page.slug);
+ if(!/<meta name="description" content="[^"]+"/.test(html))throw new Error('Content-page description is missing: '+page.slug);
+ if(!html.includes('"@type":"WebPage"'))throw new Error('Missing WebPage schema for content page: '+page.slug);
+}
 for(const product of products){
  const path='/product/'+slug(product.name)+'-'+product.id;
  const html=await readFile('dist'+path+'/index.html','utf8');
@@ -35,4 +45,4 @@ for(const product of products){
 }
 await access('dist/_redirects');
 await access('dist/_headers');
-console.log('Production validation passed: '+expectedCount+' sitemap URLs, '+categoryList.length+' category routes, '+products.length+' product routes, unique metadata, structured data and crawler files.');
+console.log('Production validation passed: '+expectedCount+' sitemap URLs, '+categoryList.length+' category routes, '+products.length+' product routes, '+contentPages.length+' content pages, unique metadata, structured data and crawler files.');
