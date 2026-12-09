@@ -64,8 +64,8 @@ function App(){
 
  useEffect(()=>{
   const product=selected;
-  const title=page==='wishlist'?'Your Wishlist | MAYALISHA':page==='admin-login'?'Admin Sign In | MAYALISHA':page==='not-found'?'Page Not Found | MAYALISHA':product?`${product.name} | MAYALISHA`:category==='All'?'Shop Fashion, Beauty & Everyday Finds | MAYALISHA':`Shop ${category} in Pakistan | MAYALISHA`;
-  const description=product?(product.description||`Shop ${product.name} at MAYALISHA. Check price, availability and delivery across Pakistan.`):page==='wishlist'?'Your saved MAYALISHA products.':page==='admin-login'?'Authorised MAYALISHA store administration access.':page==='not-found'?'The page you requested could not be found at MAYALISHA.':category==='All'?'Explore curated fashion, beauty and everyday essentials at MAYALISHA, with delivery across Pakistan.':`Explore MAYALISHA's ${category} collection. Discover curated finds with delivery across Pakistan.`;
+  const title=page==='wishlist'?'Your Wishlist | MAYALISHA':page==='admin'?'Store Admin Preview | MAYALISHA':page==='admin-login'?'Admin Sign In | MAYALISHA':page==='not-found'?'Page Not Found | MAYALISHA':product?`${product.name} | MAYALISHA`:category==='All'?'Shop Fashion, Beauty & Everyday Finds | MAYALISHA':`Shop ${category} in Pakistan | MAYALISHA`;
+  const description=product?(product.description||`Shop ${product.name} at MAYALISHA. Check price, availability and delivery across Pakistan.`):page==='wishlist'?'Your saved MAYALISHA products.':page==='admin'?'Private local store management preview.':page==='admin-login'?'Authorised MAYALISHA store administration access.':page==='not-found'?'The page you requested could not be found at MAYALISHA.':category==='All'?'Explore curated fashion, beauty and everyday essentials at MAYALISHA, with delivery across Pakistan.':`Explore MAYALISHA's ${category} collection. Discover curated finds with delivery across Pakistan.`;
   document.title=title;
   const meta=document.querySelector('meta[name="description"]');if(meta)meta.setAttribute('content',description);
   const ogTitle=document.querySelector('meta[property="og:title"]');if(ogTitle)ogTitle.setAttribute('content',title);
