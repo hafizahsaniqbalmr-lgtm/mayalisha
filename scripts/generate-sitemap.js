@@ -63,6 +63,8 @@ for(const category of categories.filter(x=>x!=='All'&&products.some(p=>p.categor
  html=html.replace('</head>','<link rel="canonical" href="'+escapeHtml(siteUrl+path)+'" />'+nl+'  </head>');
  const schema={'@context':'https://schema.org','@type':'CollectionPage',name:title,description,url:siteUrl+path,'isPartOf':{'@type':'WebSite',name:'MAYALISHA',url:siteUrl}};
  html=html.replace('</head>','<script type="application/ld+json">'+JSON.stringify(schema)+'</script>'+nl+'</head>');
+ const breadcrumbs={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:siteUrl},{'@type':'ListItem',position:2,name:category,item:siteUrl+path}]};
+ html=html.replace('</head>','<script type="application/ld+json">'+JSON.stringify(breadcrumbs)+'</script>'+nl+'</head>');
  await writeRoute(path,html);
 }
 
@@ -81,6 +83,8 @@ for(const page of contentPages){
  html=html.replace('</head>','<link rel="canonical" href="'+escapeHtml(siteUrl+path)+'" />'+nl+'  </head>');
  const schema={'@context':'https://schema.org','@type':'WebPage',name:title,description,url:siteUrl+path,'isPartOf':{'@type':'WebSite',name:'MAYALISHA',url:siteUrl}};
  html=html.replace('</head>','<script type="application/ld+json">'+JSON.stringify(schema)+'</script>'+nl+'</head>');
+ const breadcrumbs={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:siteUrl},{'@type':'ListItem',position:2,name:page.title,item:siteUrl+path}]};
+ html=html.replace('</head>','<script type="application/ld+json">'+JSON.stringify(breadcrumbs)+'</script>'+nl+'</head>');
  await writeRoute(path,html);
 }
 
@@ -102,6 +106,8 @@ for(const product of products){
  html=html.replace('</head>','<link rel="canonical" href="'+escapeHtml(siteUrl+path)+'" />'+nl+'  </head>');
  const schema={'@context':'https://schema.org','@type':'Product',name:product.name,description,image:product.images||[image],sku:String(product.id),brand:product.brand?{'@type':'Brand',name:product.brand}:undefined,offers:{'@type':'Offer',price:Number(product.price),priceCurrency:'PKR',availability:Number(product.stock)>0?'https://schema.org/InStock':'https://schema.org/OutOfStock',url:siteUrl+path}};
  html=html.replace('</head>','<script type="application/ld+json">'+JSON.stringify(schema)+'</script>'+nl+'</head>');
+ const breadcrumbs={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:siteUrl},{'@type':'ListItem',position:2,name:product.category,item:siteUrl+'/category/'+slug(product.category)},{'@type':'ListItem',position:3,name:product.name,item:siteUrl+path}]};
+ html=html.replace('</head>','<script type="application/ld+json">'+JSON.stringify(breadcrumbs)+'</script>'+nl+'</head>');
  await writeRoute(path,html);
 }
 
