@@ -15,8 +15,9 @@ npm run build
 
 ## Implemented frontend
 - Editorial homepage, responsive navigation and category collections
-- Product search and price sorting
-- Product detail modal with descriptions, variants and stock indication
+- Product search across names, brands, descriptions and colours; price, rating, discount and stock filters
+- Direct category and product URLs with browser back/forward support
+- Product detail views with image gallery, descriptions, variants, stock indication and product structured data
 - Wishlist and shopping bag persisted in browser local storage
 - Quantity controls and stock-aware add-to-bag behaviour
 - Customer checkout form (name, phone, city, address and notes)
@@ -24,6 +25,9 @@ npm run build
 - Local admin preview: create, edit and delete products
 - Local orders view with order status updates
 - Responsive admin, product detail and checkout layouts
+- Dynamic page titles, meta descriptions, canonical URLs, social metadata and noindex admin routes
+- robots.txt, custom favicon, web manifest and production sitemap generation
+- Automated GitHub Actions production build check
 
 ## Important production requirements
 The admin preview, product catalogue and orders currently use the current browser's local storage. They are not shared across devices and are not protected by authentication. Do not use this as a live multi-user commerce backend.
