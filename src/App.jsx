@@ -88,7 +88,7 @@ function App(){
    schema.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Product',name:product.name,description:product.description||description,image:product.images||[product.image],sku:String(product.id),brand:product.brand?{'@type':'Brand',name:product.brand}:undefined,offers:{'@type':'Offer',price:Number(product.price),priceCurrency:'PKR',availability:Number(product.stock)>0?'https://schema.org/InStock':'https://schema.org/OutOfStock',url:window.location.href}});
    document.head.appendChild(schema);
   }
- },[page,category,selected]);
+ },[page,category,selected,contentSlug]);
  useEffect(()=>{
   const handleEscape=e=>{if(e.key==='Escape'){if(selected)closeProduct();if(checkoutOpen)setCheckoutOpen(false);if(drawer)setDrawer(false);}};
   window.addEventListener('keydown',handleEscape);
