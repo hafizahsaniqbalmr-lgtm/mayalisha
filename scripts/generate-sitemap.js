@@ -38,6 +38,9 @@ const setMeta=(html,attribute,key,value)=>{
  return pattern.test(html)?html.replace(pattern,tag):html.replace('</head>',tag+nl+'  </head>');
 };
 const setTitle=(html,title)=>html.replace(new RegExp('<title>[\\s\\S]*?</title>','i'),'<title>'+escapeHtml(title)+'</title>');
+let homepageHtml=setMeta(template,'property','og:url',siteUrl+'/');
+homepageHtml=homepageHtml.replace('</head>','<link rel="canonical" href="'+escapeHtml(siteUrl+'/')+'" />'+nl+'  </head>');
+await writeFile('dist/index.html',homepageHtml,'utf8');
 const writeRoute=async(path,html)=>{
  const target='dist'+path+'/index.html';
  await mkdir(dirname(target),{recursive:true});
