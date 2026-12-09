@@ -79,3 +79,5 @@
 .market-image-only .market-shade{display:none}
 .market-image-only .market-photo{object-fit:contain;background:#211d1c;animation:none}
 .market-image-only .market-controls{background:linear-gradient(0deg,rgba(20,16,16,.42),transparent)}
+
+@media(max-width:760px){.market-image-only.market-slide{height:auto;min-height:0;aspect-ratio:16/7}.market-image-only .market-photo{object-fit:contain}.market-image-only .market-controls{height:38px}}
