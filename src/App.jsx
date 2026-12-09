@@ -28,18 +28,40 @@ function App(){
  const closeProduct=()=>{setSelected(null);if(window.location.pathname.startsWith('/product/'))window.history.pushState({mayalisha:true},'','/');};
  const closePageOverlays=()=>{setSelected(null);setCheckoutOpen(false);setDrawer(false);};
  useEffect(()=>{
-  const title=page==='admin-login'?'Admin Sign In | MAYALISHA':category==='All'?'Shop Fashion, Beauty & Everyday Finds | MAYALISHA':`Shop ${category} in Pakistan | MAYALISHA`;
-  const description=page==='admin-login'?'Authorised MAYALISHA store administration access.':category==='All'?'Explore curated fashion, beauty and everyday essentials at MAYALISHA, with delivery across Pakistan.':`Explore MAYALISHA's ${category} collection. Discover curated finds with delivery across Pakistan.`;
+  const syncRoute=()=>{
+   const path=window.location.pathname;
+   if(path.startsWith('/product/')){
+    const match=path.match(/-(\\d+)$/);const id=match?Number(match[1]):NaN;
+    const product=catalog.find(item=>Number(item.id)===id);
+    if(product){setSelected(product);setPage('store');setCategory(product.category||'All');return;}
+    setSelected(null);setPage('not-found');return;
+   }
+   if(path.startsWith('/category/')){setSelected(null);setPage('store');setCategory(categoryFromPath(path));return;}
+   if(path==='/admin-login'){setSelected(null);setPage('admin-login');return;}
+   if(path==='/'){setSelected(null);setPage('store');setCategory('All');return;}
+   setSelected(null);setPage('not-found');
+  };
+  syncRoute();window.addEventListener('popstate',syncRoute);
+  return()=>window.removeEventListener('popstate',syncRoute);
+ },[catalog]);
+
+ useEffect(()=>{
+  const product=selected;
+  const title=page==='admin-login'?'Admin Sign In | MAYALISHA':page==='not-found'?'Page Not Found | MAYALISHA':product?`${product.name} | MAYALISHA`:category==='All'?'Shop Fashion, Beauty & Everyday Finds | MAYALISHA':`Shop ${category} in Pakistan | MAYALISHA`;
+  const description=product?(product.description||`Shop ${product.name} at MAYALISHA. Check price, availability and delivery across Pakistan.`):page==='admin-login'?'Authorised MAYALISHA store administration access.':page==='not-found'?'The page you requested could not be found at MAYALISHA.':category==='All'?'Explore curated fashion, beauty and everyday essentials at MAYALISHA, with delivery across Pakistan.':`Explore MAYALISHA's ${category} collection. Discover curated finds with delivery across Pakistan.`;
   document.title=title;
-  const meta=document.querySelector('meta[name="description"]');
-  if(meta)meta.setAttribute('content',description);
-  const ogTitle=document.querySelector('meta[property="og:title"]');
-  if(ogTitle)ogTitle.setAttribute('content',title);
-  const ogDescription=document.querySelector('meta[property="og:description"]');
-  if(ogDescription)ogDescription.setAttribute('content',description);
-  const canonical=document.querySelector('link[rel="canonical"]');
-  if(canonical)canonical.href=window.location.origin+window.location.pathname;
- },[page,category]);
+  const meta=document.querySelector('meta[name="description"]');if(meta)meta.setAttribute('content',description);
+  const ogTitle=document.querySelector('meta[property="og:title"]');if(ogTitle)ogTitle.setAttribute('content',title);
+  const ogDescription=document.querySelector('meta[property="og:description"]');if(ogDescription)ogDescription.setAttribute('content',description);
+  const canonical=document.querySelector('link[rel="canonical"]');if(canonical)canonical.href=window.location.origin+window.location.pathname;
+  const robots=document.querySelector('meta[name="robots"]');if(robots)robots.setAttribute('content',page==='admin-login'||page==='not-found'?'noindex, nofollow':'index, follow, max-image-preview:large');
+  document.getElementById('mayalisha-page-schema')?.remove();
+  if(product&&page==='store'){
+   const schema=document.createElement('script');schema.id='mayalisha-page-schema';schema.type='application/ld+json';
+   schema.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Product',name:product.name,description:product.description||description,image:product.images||[product.image],sku:String(product.id),brand:product.brand?{'@type':'Brand',name:product.brand}:undefined,offers:{'@type':'Offer',price:Number(product.price),priceCurrency:'PKR',availability:Number(product.stock)>0?'https://schema.org/InStock':'https://schema.org/OutOfStock',url:window.location.href}});
+   document.head.appendChild(schema);
+  }
+ },[page,category,selected]);
  useEffect(()=>{if(saleSlides.length<2)return;const timer=window.setInterval(()=>setActiveSale(i=>(i+1)%saleSlides.length),5200);return()=>window.clearInterval(timer)},[saleSlides.length]);
  useEffect(()=>{if(activeSale>=saleSlides.length)setActiveSale(0)},[activeSale,saleSlides.length]);
  const beginBannerEdit=b=>{setBannerForm({...b});setEditingBanner(b.id);setAdminTab('banner-editor')};
