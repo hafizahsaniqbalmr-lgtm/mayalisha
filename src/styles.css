@@ -134,3 +134,14 @@
 @media(max-width:620px){.modal-gallery{min-height:0}.modal-main-image{height:290px;min-height:290px}.modal-thumbnails{padding:8px}.modal-thumbnails button{width:45px;height:50px;flex-basis:45px}}
 
 @media(max-width:620px){.searchbox{display:flex;max-width:122px;gap:5px;padding:5px 0}.searchbox input{width:68px;font-size:9px}.header-actions{gap:5px}.bag-btn{padding:6px}}
+
+.admin-signin-link{border:0;background:transparent;color:#665f56;font-size:8px;letter-spacing:1.2px;padding:8px;white-space:nowrap}
+.admin-signin-link:hover{color:#9b6c42}
+.admin-login-page{min-height:65vh;background:#f2eee8;display:grid;place-items:center;padding:55px 20px}
+.admin-login-card{width:min(440px,100%);padding:38px;background:#faf8f5;border:1px solid #e4ddd3;box-shadow:0 18px 55px #32281b0d}
+.admin-login-card h1{font:500 42px 'Playfair Display',serif;margin:12px 0}
+.admin-login-card h1 em{color:#9b7774}
+.admin-login-card>p:not(.eyebrow){font-size:11px;line-height:1.7;color:#81796f;margin-bottom:25px}
+.admin-login-card small{display:block;font-size:9px;line-height:1.7;color:#98744e;background:#f7eee3;padding:12px;margin-top:16px}
+.admin-login-card .text-link{margin-top:18px}
+@media(max-width:620px){.admin-signin-link{font-size:7px;padding:5px;letter-spacing:.5px}.admin-login-card{padding:27px 22px}.admin-login-card h1{font-size:35px}}
