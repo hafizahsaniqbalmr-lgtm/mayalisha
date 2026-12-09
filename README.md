@@ -29,7 +29,8 @@ npm run build
 - Responsive admin, product detail and checkout layouts
 - Dynamic page titles, meta descriptions, canonical URLs, social metadata and noindex admin routes
 - robots.txt, custom favicon, web manifest and production sitemap generation
-- Automated GitHub Actions production build check
+- Product and category route HTML pre-rendering with unique titles, descriptions, canonical URLs, Open Graph tags and structured data
+- Sitemap, robots and canonical-route validation in GitHub Actions on every push
 
 ## Important production requirements
 The admin preview, product catalogue and orders currently use the current browser's local storage. They are not shared across devices and are not protected by authentication. Do not use this as a live multi-user commerce backend.
@@ -46,5 +47,6 @@ Before public launch, connect:
 Firebase has intentionally not been configured because the Firebase project has not yet been created.
 
 ## Deployment
-- Build command: `npm run build`
+- Build command: `npm run build` (generates sitemap and pre-rendered route metadata)
+- Validate generated production files: `npm run validate:build`
 - Output directory: `dist`
