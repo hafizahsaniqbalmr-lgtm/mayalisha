@@ -48,6 +48,18 @@ const writeRoute=async(path,html)=>{
  await writeFile(target,html,'utf8');
 };
 
+const privateRoutes=[
+ {path:'/wishlist',title:'Your Wishlist | MAYALISHA',description:'Your saved MAYALISHA products.'},
+ {path:'/admin-login',title:'Admin Sign In | MAYALISHA',description:'Authorised MAYALISHA store administration access.'},
+ {path:'/admin',title:'Store Admin Preview | MAYALISHA',description:'Private local store management preview.'}
+];
+for(const route of privateRoutes){
+ let html=setTitle(template,route.title);
+ html=setMeta(html,'name','description',route.description);
+ html=setMeta(html,'name','robots','noindex, nofollow');
+ await writeRoute(route.path,html);
+}
+
 for(const category of categories.filter(x=>x!=='All'&&products.some(p=>p.category===x))){
  const path='/category/'+slug(category);
  const title='Shop '+category+' in Pakistan | MAYALISHA';
