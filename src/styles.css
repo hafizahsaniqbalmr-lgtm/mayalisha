@@ -183,3 +183,7 @@
 .section-heading .collection-title em{color:#9b7774;font-weight:500}
 .product-detail-title{font:500 34px/1.1 'Playfair Display',serif;margin:13px 0}
 @media(max-width:620px){.section-heading .collection-title{font-size:43px}.product-detail-title{font-size:28px}}
+
+.stock-tag{position:absolute;left:13px;bottom:13px;background:#26251f;color:#fff;padding:7px 9px;font-size:8px;letter-spacing:1px}
+.product-modal .dark-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.empty .text-link{margin:14px auto 0}
