@@ -70,6 +70,9 @@ function App(){
   const meta=document.querySelector('meta[name="description"]');if(meta)meta.setAttribute('content',description);
   const ogTitle=document.querySelector('meta[property="og:title"]');if(ogTitle)ogTitle.setAttribute('content',title);
   const ogDescription=document.querySelector('meta[property="og:description"]');if(ogDescription)ogDescription.setAttribute('content',description);
+  const twitterTitle=document.querySelector('meta[name="twitter:title"]');if(twitterTitle)twitterTitle.setAttribute('content',title);
+  const twitterDescription=document.querySelector('meta[name="twitter:description"]');if(twitterDescription)twitterDescription.setAttribute('content',description);
+  const ogUrl=document.querySelector('meta[property="og:url"]');if(ogUrl)ogUrl.setAttribute('content',window.location.origin+window.location.pathname);
   const canonical=document.querySelector('link[rel="canonical"]');if(canonical)canonical.href=window.location.origin+window.location.pathname;
   const robots=document.querySelector('meta[name="robots"]');if(robots)robots.setAttribute('content',page==='admin-login'||page==='admin'||page==='not-found'||page==='wishlist'?'noindex, nofollow':'index, follow, max-image-preview:large');
   document.getElementById('mayalisha-page-schema')?.remove();
