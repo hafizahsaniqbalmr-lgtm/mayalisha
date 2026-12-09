@@ -3,7 +3,7 @@ import { products as starterProducts } from './data/products';
 import { money, buildWhatsAppOrderMessage } from './utils/format';
 import { usePersistentState } from './hooks/usePersistentState';
 import WhatsAppButton from './components/WhatsAppButton';
-import { Search, ShoppingBag, Menu, X, Heart, ArrowRight, SlidersHorizontal, Instagram, Facebook, Truck, ShieldCheck, RefreshCw, ChevronDown, Plus, Minus, Trash2, Sparkles, Package, LayoutDashboard, Pencil, Eye, CheckCircle, ClipboardList } from 'lucide-react';
+import { Search, ShoppingBag, Menu, X, Heart, ArrowRight, SlidersHorizontal, Truck, ShieldCheck, RefreshCw, ChevronDown, Plus, Minus, Trash2, Sparkles, Package, Pencil, Eye, ClipboardList } from 'lucide-react';
 
 const WHATSAPP_NUMBER='923100006972';
 const WHATSAPP_URL=`https://wa.me/${WHATSAPP_NUMBER}`;
@@ -32,7 +32,6 @@ const categoryDescriptions={
  Grocery:'Discover everyday household and grocery essentials.'
 };
 const slugify=value=>String(value||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
-const categoryFromPath=path=>{const part=decodeURIComponent(path.split('/')[2]||'');return departments.find(x=>slugify(x)===part)||'All';};
 function App(){
  const [category,setCategory]=useState('All'),[query,setQuery]=useState(''),[cart,setCart]=usePersistentState('mayalisha-cart',[]),[liked,setLiked]=usePersistentState('mayalisha-wishlist',[]),[catalog,setCatalog]=usePersistentState('mayalisha-products',starterProducts),[orders,setOrders]=usePersistentState('mayalisha-orders',[]);
  const [drawer,setDrawer]=useState(false),[mobileMenu,setMobileMenu]=useState(false),[sort,setSort]=useState('featured'),[notice,setNotice]=useState(''),[page,setPage]=useState('store'),[selected,setSelected]=useState(null),[selectedVariant,setSelectedVariant]=useState(''),[returnPath,setReturnPath]=useState('/'),[checkoutOpen,setCheckoutOpen]=useState(false),[customer,setCustomer]=useState({name:'',phone:'',city:'Karachi',address:'',notes:''}),[form,setForm]=useState(blankProduct),[editing,setEditing]=useState(null),[adminTab,setAdminTab]=useState('products'),[banners,setBanners]=usePersistentState('mayalisha-banners',defaultBanners),[bannerForm,setBannerForm]=useState(blankBanner),[editingBanner,setEditingBanner]=useState(null),[bannerBusy,setBannerBusy]=useState(false);
@@ -41,7 +40,6 @@ function App(){
  const activeBanners=(banners||[]).filter(x=>x.enabled!==false);const saleSlides=activeBanners.length?activeBanners:[defaultBanners[0]];
  const openProduct=p=>{setReturnPath(window.location.pathname);setSelected(p);setSelectedVariant('');window.history.pushState({mayalisha:true},'',`/product/${slugify(p.name)}-${p.id}`);window.scrollTo({top:0,behavior:'smooth'});};
  const closeProduct=()=>{setSelected(null);if(window.location.pathname.startsWith('/product/'))window.history.pushState({mayalisha:true},'',returnPath||'/');};
- const closePageOverlays=()=>{setSelected(null);setCheckoutOpen(false);setDrawer(false);};
  useEffect(()=>{
   const syncRoute=()=>{
    const path=window.location.pathname;
