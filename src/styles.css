@@ -145,3 +145,6 @@
 .admin-login-card small{display:block;font-size:9px;line-height:1.7;color:#98744e;background:#f7eee3;padding:12px;margin-top:16px}
 .admin-login-card .text-link{margin-top:18px}
 @media(max-width:620px){.admin-signin-link{font-size:7px;padding:5px;letter-spacing:.5px}.admin-login-card{padding:27px 22px}.admin-login-card h1{font-size:35px}}
+
+.admin-preview-note{font-size:10px;line-height:1.6;color:#8b6d4d;background:#f5eee4;padding:11px 13px;margin:10px 0 0}
+.admin-login-card .outline-btn{width:100%;justify-content:center;margin-top:16px;padding:13px}
