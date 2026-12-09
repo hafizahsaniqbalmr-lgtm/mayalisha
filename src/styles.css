@@ -178,3 +178,8 @@
  .wishlist-header-btn,.bag-btn{padding:4px}
  .wishlist-header-btn svg,.bag-btn svg{width:18px;height:18px}
 }
+
+.section-heading .collection-title{font:500 clamp(38px,5vw,55px)/1.08 'Playfair Display',serif;letter-spacing:-1.5px;margin:18px 0 0;color:#25231f}
+.section-heading .collection-title em{color:#9b7774;font-weight:500}
+.product-detail-title{font:500 34px/1.1 'Playfair Display',serif;margin:13px 0}
+@media(max-width:620px){.section-heading .collection-title{font-size:43px}.product-detail-title{font-size:28px}}
