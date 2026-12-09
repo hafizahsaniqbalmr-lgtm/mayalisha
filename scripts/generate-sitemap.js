@@ -1,4 +1,5 @@
-import { writeFile, readFile } from 'node:fs/promises';
+import { mkdir, writeFile, readFile } from 'node:fs/promises';
+import { dirname } from 'node:path';
 import { products, categories } from '../src/data/products.js';
 
 let siteUrl=process.env.SITE_URL||process.env.CF_PAGES_URL||process.env.URL||'';
@@ -9,13 +10,83 @@ if(!siteUrl){
   process.exit(0);
 }
 const slug=value=>String(value||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
+const escapeHtml=value=>String(value??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const categoryDescriptions={
+ Women:'Explore everyday outfits, occasion wear and wardrobe favourites curated for modern style.',
+ Men:'Discover versatile menswear essentials, casual staples and easy everyday looks.',
+ Beauty:'Browse beauty and skincare favourites to build your everyday self-care routine.',
+ 'Home & Living':'Find thoughtful home accents and practical essentials for comfortable living.',
+ 'Kitchen & Dining':'Explore useful kitchen and dining finds for everyday meals and moments.',
+ 'Home Appliances':'Browse practical home appliances selected for everyday convenience.',
+ 'Baby & Kids':'Discover useful picks and everyday essentials for little ones and growing families.',
+ 'Toys & Games':'Explore playful toys and games for fun, learning and family time.',
+ 'Sports & Outdoors':'Find useful gear and accessories for active days and outdoor plans.',
+ 'Fashion Accessories':'Complete your look with bags, accessories and everyday finishing touches.',
+ Travel:'Explore practical travel essentials and accessories for your next journey.',
+ 'Office & Stationery':'Browse stationery and desk essentials for work, study and planning.',
+ Grocery:'Discover everyday household and grocery essentials.'
+};
 const urls=[{path:'/',priority:'1.0',changefreq:'daily'},...categories.filter(x=>x!=='All'&&products.some(p=>p.category===x)).map(x=>({path:'/category/'+slug(x),priority:'0.7',changefreq:'weekly'})),...products.map(p=>({path:'/product/'+slug(p.name)+'-'+p.id,priority:'0.6',changefreq:'weekly'}))];
 const xml='<?xml version="1.0" encoding="UTF-8"?>'+nl+'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+nl+urls.map(u=>'  <url><loc>'+siteUrl+u.path+'</loc><changefreq>'+u.changefreq+'</changefreq><priority>'+u.priority+'</priority></url>').join(nl)+nl+'</urlset>'+nl;
 await writeFile('dist/sitemap.xml',xml,'utf8');
+
+const template=await readFile('dist/index.html','utf8');
+const setMeta=(html,attribute,value)=>{
+ const escaped=escapeHtml(value);
+ const pattern=new RegExp('<meta\\s+'+attribute+'="[^"]*"[^>]*>','i');
+ const tag='<meta '+attribute+'="'+escaped+'" />';
+ return pattern.test(html)?html.replace(pattern,tag):html.replace('</head>',tag+nl+'  </head>');
+};
+const setTitle=(html,title)=>html.replace(/<title>[\\s\\S]*?<\\/title>/i,'<title>'+escapeHtml(title)+'</title>');
+const writeRoute=async(path,html)=>{
+ const target='dist'+path+'/index.html';
+ await mkdir(dirname(target),{recursive:true});
+ await writeFile(target,html,'utf8');
+};
+
+for(const category of categories.filter(x=>x!=='All'&&products.some(p=>p.category===x))){
+ const path='/category/'+slug(category);
+ const title='Shop '+category+' in Pakistan | MAYALISHA';
+ const description=categoryDescriptions[category]||'Explore the MAYALISHA collection and discover everyday favourites.';
+ let html=setTitle(template,title);
+ html=setMeta(html,'name="description"',description);
+ html=setMeta(html,'property="og:title"',title);
+ html=setMeta(html,'property="og:description"',description);
+ html=setMeta(html,'property="og:url"',siteUrl+path);
+ html=setMeta(html,'property="og:type"','website');
+ html=setMeta(html,'name="twitter:title"',title);
+ html=setMeta(html,'name="twitter:description"',description);
+ html=html.replace('</head>','<link rel="canonical" href="'+escapeHtml(siteUrl+path)+'" />'+nl+'  </head>');
+ const schema={'@context':'https://schema.org','@type':'CollectionPage',name:title,description,url:siteUrl+path,'isPartOf':{'@type':'WebSite',name:'MAYALISHA',url:siteUrl}};
+ html=html.replace('</head>','<script type="application/ld+json">'+JSON.stringify(schema)+'</script>'+nl+'</head>');
+ await writeRoute(path,html);
+}
+
+for(const product of products){
+ const path='/product/'+slug(product.name)+'-'+product.id;
+ const title=product.name+' | MAYALISHA';
+ const description=product.description||'Shop '+product.name+' at MAYALISHA. Check price, availability and delivery across Pakistan.';
+ const image=product.image||'';
+ let html=setTitle(template,title);
+ html=setMeta(html,'name="description"',description);
+ html=setMeta(html,'property="og:title"',title);
+ html=setMeta(html,'property="og:description"',description);
+ html=setMeta(html,'property="og:url"',siteUrl+path);
+ html=setMeta(html,'property="og:type"','product');
+ html=setMeta(html,'property="og:image"',image);
+ html=setMeta(html,'name="twitter:title"',title);
+ html=setMeta(html,'name="twitter:description"',description);
+ html=setMeta(html,'name="twitter:image"',image);
+ html=html.replace('</head>','<link rel="canonical" href="'+escapeHtml(siteUrl+path)+'" />'+nl+'  </head>');
+ const schema={'@context':'https://schema.org','@type':'Product',name:product.name,description,image:product.images||[image],sku:String(product.id),brand:product.brand?{'@type':'Brand',name:product.brand}:undefined,offers:{'@type':'Offer',price:Number(product.price),priceCurrency:'PKR',availability:Number(product.stock)>0?'https://schema.org/InStock':'https://schema.org/OutOfStock',url:siteUrl+path}};
+ html=html.replace('</head>','<script type="application/ld+json">'+JSON.stringify(schema)+'</script>'+nl+'</head>');
+ await writeRoute(path,html);
+}
+
 try{
  const robots=await readFile('dist/robots.txt','utf8');
  await writeFile('dist/robots.txt',robots.split(nl).filter(line=>!line.startsWith('Sitemap:')).join(nl).trimEnd()+nl+'Sitemap: '+siteUrl+'/sitemap.xml'+nl,'utf8');
 }catch{
  await writeFile('dist/robots.txt','User-agent: *'+nl+'Allow: /'+nl+'Sitemap: '+siteUrl+'/sitemap.xml'+nl,'utf8');
 }
-console.log('Generated sitemap with '+urls.length+' URLs for '+siteUrl);
+console.log('Generated sitemap with '+urls.length+' URLs and pre-rendered '+(urls.length-1)+' category/product route heads for '+siteUrl);
