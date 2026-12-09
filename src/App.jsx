@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { products as starterProducts, categories } from './data/products';
 import { money, buildWhatsAppOrderMessage } from './utils/format';
 import { usePersistentState } from './hooks/usePersistentState';
@@ -11,6 +11,13 @@ const blankProduct={name:'',category:'Women',type:'Clothing',price:'',old:'',tag
 function App(){
  const [category,setCategory]=useState('All'),[query,setQuery]=useState(''),[cart,setCart]=usePersistentState('mayalisha-cart',[]),[liked,setLiked]=usePersistentState('mayalisha-wishlist',[]),[catalog,setCatalog]=usePersistentState('mayalisha-products',starterProducts),[orders,setOrders]=usePersistentState('mayalisha-orders',[]);
  const [drawer,setDrawer]=useState(false),[mobileMenu,setMobileMenu]=useState(false),[sort,setSort]=useState('featured'),[notice,setNotice]=useState(''),[page,setPage]=useState('store'),[selected,setSelected]=useState(null),[checkoutOpen,setCheckoutOpen]=useState(false),[customer,setCustomer]=useState({name:'',phone:'',city:'Karachi',address:'',notes:''}),[form,setForm]=useState(blankProduct),[editing,setEditing]=useState(null),[adminTab,setAdminTab]=useState('products');
+ const [activeSale,setActiveSale]=useState(0);
+ const saleSlides=[
+  {eyebrow:'THE MAYALISHA FESTIVE EDIT',title:'A little more',accent:'glamour.',copy:'Fresh looks, feel-good finds and beauty favourites — all in one place.',cta:'SHOP THE COLLECTION',category:'All',image:'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=90',tag:'THE STYLE EDIT',tone:'rose'},
+  {eyebrow:'MADE FOR EVERYDAY CONFIDENCE',title:'Your style,',accent:'your story.',copy:'Discover statement pieces and everyday essentials for him and her.',cta:'EXPLORE FASHION',category:'Women',image:'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1800&q=90',tag:'NEW SEASON LOOKS',tone:'sand'},
+  {eyebrow:'A MOMENT TO GLOW',title:'Beauty that',accent='feels like you.',copy:'Little rituals, lovely finds and your next beauty favourites are waiting.',cta:'SHOP BEAUTY',category:'Beauty',image:'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1800&q=90',tag:'BEAUTY PICKS',tone:'plum'}
+ ];
+ useEffect(()=>{const timer=window.setInterval(()=>setActiveSale(i=>(i+1)%saleSlides.length),5200);return()=>window.clearInterval(timer)},[]);
  const filtered=useMemo(()=>catalog.filter(p=>(category==='All'||p.category===category)&&(p.name+' '+p.type+' '+p.category).toLowerCase().includes(query.toLowerCase())).sort((a,b)=>sort==='low'?a.price-b.price:sort==='high'?b.price-a.price:0),[catalog,category,query,sort]);
  const count=cart.reduce((n,p)=>n+p.qty,0),total=cart.reduce((n,p)=>n+p.price*p.qty,0);
  const toast=msg=>{setNotice(msg);window.setTimeout(()=>setNotice(''),2200)};
@@ -24,18 +31,16 @@ function App(){
  const startAdmin=()=>{setPage('admin');setAdminTab('products');window.scrollTo({top:0,behavior:'smooth'});};
  return <div className="site">
  <div className="announcement">A LITTLE SOMETHING FOR YOUR EVERYDAY <span>✦</span> FREE DELIVERY ON ORDERS OVER RS. 5,000</div>
- <section className="sale-1212" aria-label="12.12 Grand Sale announcement">
-  <div className="sale-ticker"><span>✦ 12.12 GRAND SALE IS LIVE</span><span>✿ FASHION • BEAUTY • STYLE</span><span>✦ SHOP YOUR FESTIVE FAVOURITES</span><span>✿ LIMITED-TIME COLLECTION</span></div>
-  <div className="sale-announcement">
-   <div className="sale-copy">
-    <span className="sale-kicker">THE BIGGEST STYLE CELEBRATION OF THE SEASON</span>
-    <h2>IT’S TIME TO <em>CELEBRATE!</em></h2>
-    <p>12.12 Grand Sale — Apni pasand, apna andaaz. Shop fashion & beauty at MAYALISHA.</p>
-    <button onClick={()=>jump("All")}>EXPLORE 12.12 COLLECTION <ArrowRight size={16}/></button>
-   </div>
-   <div className="sale-number"><span>DEC</span><b>12</b><i>12.12</i><small>GRAND SALE</small></div>
+ <section className="market-slider" aria-label="MAYALISHA featured collections">
+  <div className="market-track" style={{transform:'translateX(-'+(activeSale*100)+'%)'}}>
+   {saleSlides.map((slide,i)=><article className={'market-slide market-'+slide.tone} key={slide.title}>
+    <img className="market-photo" src={slide.image} alt={slide.tag}/>
+    <div className="market-shade"/>
+    <div className="market-content"><span className="market-eyebrow">✦ {slide.eyebrow}</span><p className="market-tag">{slide.tag}</p><h2>{slide.title}<br/><em>{slide.accent}</em></h2><p className="market-description">{slide.copy}</p><button onClick={()=>jump(slide.category)}>{slide.cta} <ArrowRight size={17}/></button></div>
+    <span className="market-side-note">MAYALISHA · FASHION & BEAUTY</span>
+   </article>)}
   </div>
-  <div className="sale-bottom"><span>✦ MADE FOR YOUR EVERYDAY GLAM ✦</span><span>WOMEN • MEN • BEAUTY</span></div>
+  <div className="market-controls"><div className="market-dots">{saleSlides.map((slide,i)=><button key={slide.title} className={activeSale===i?'active':''} onClick={()=>setActiveSale(i)} aria-label={'Show slide '+(i+1)}/>)}</div><span>0{activeSale+1} <i>/</i> 0{saleSlides.length}</span><div className="market-arrows"><button onClick={()=>setActiveSale(i=>(activeSale+saleSlides.length-1)%saleSlides.length)} aria-label="Previous banner">‹</button><button onClick={()=>setActiveSale(i=>(activeSale+1)%saleSlides.length)} aria-label="Next banner">›</button></div></div>
  </section>
  <header className="header"><button className="icon-btn mobile-only" onClick={()=>setMobileMenu(!mobileMenu)} aria-label="Open menu">{mobileMenu?<X/>:<Menu/>}</button><nav className={'nav '+(mobileMenu?'nav-open':'')}><button onClick={()=>jump('Women')}>WOMEN</button><button onClick={()=>jump('Men')}>MEN</button><button onClick={()=>jump('Beauty')}>BEAUTY</button><button onClick={()=>jump('All')}>NEW & ALL</button></nav><button className="wordmark brand-button" onClick={()=>{setPage('store');window.scrollTo({top:0,behavior:'smooth'})}}>MAYALISHA<span>FASHION & BEAUTY</span></button><div className="header-actions"><label className="searchbox"><Search size={17}/><input placeholder="Search pieces..." value={query} onChange={e=>{setQuery(e.target.value);setPage('store');document.getElementById('shop')?.scrollIntoView({behavior:'smooth'});}}/></label><button className="icon-btn bag-btn" onClick={()=>setDrawer(true)} aria-label="Shopping bag"><ShoppingBag/><i>{count}</i></button></div></header>
  {page==='store'?<main>
