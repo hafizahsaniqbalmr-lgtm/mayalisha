@@ -9,7 +9,7 @@ if(!siteUrl){
   process.exit(0);
 }
 const slug=value=>String(value||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
-const urls=[{path:'/',priority:'1.0',changefreq:'daily'},...categories.filter(x=>x!=='All').map(x=>({path:'/category/'+slug(x),priority:'0.7',changefreq:'weekly'})),...products.map(p=>({path:'/product/'+slug(p.name)+'-'+p.id,priority:'0.6',changefreq:'weekly'}))];
+const urls=[{path:'/',priority:'1.0',changefreq:'daily'},...categories.filter(x=>x!=='All'&&products.some(p=>p.category===x)).map(x=>({path:'/category/'+slug(x),priority:'0.7',changefreq:'weekly'})),...products.map(p=>({path:'/product/'+slug(p.name)+'-'+p.id,priority:'0.6',changefreq:'weekly'}))];
 const xml='<?xml version="1.0" encoding="UTF-8"?>'+nl+'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+nl+urls.map(u=>'  <url><loc>'+siteUrl+u.path+'</loc><changefreq>'+u.changefreq+'</changefreq><priority>'+u.priority+'</priority></url>').join(nl)+nl+'</urlset>'+nl;
 await writeFile('dist/sitemap.xml',xml,'utf8');
 try{
