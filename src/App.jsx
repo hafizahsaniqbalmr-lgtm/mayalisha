@@ -1,28 +1,19 @@
 import React, { useMemo, useState } from 'react';
+import { products, categories } from './data/products';
+import { money, buildWhatsAppOrderMessage } from './utils/format';
+import { usePersistentState } from './hooks/usePersistentState';
 import { Search, ShoppingBag, Menu, X, Heart, ArrowRight, SlidersHorizontal, Instagram, Facebook, Truck, ShieldCheck, RefreshCw, ChevronDown, Plus, Minus, Trash2, Sparkles } from 'lucide-react';
 
-const products = [
- {id:1,name:'Everyday Essential Tee',category:'Men',type:'T-Shirts',price:1890,old:2290,tag:'BESTSELLER',tone:'sand',image:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85'},
- {id:2,name:'The Classic Straight Jean',category:'Men',type:'Jeans',price:4290,old:4990,tag:'NEW',tone:'blue',image:'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=85'},
- {id:3,name:'Soft Drape Co-ord Set',category:'Women',type:'Co-ords',price:5490,old:null,tag:'JUST IN',tone:'rose',image:'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85'},
- {id:4,name:'Everyday Tote',category:'Women',type:'Accessories',price:2790,old:null,tag:'',tone:'cream',image:'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=85'},
- {id:5,name:'Glow Hydrating Serum',category:'Beauty',type:'Skincare',price:2190,old:2590,tag:'TOP RATED',tone:'peach',image:'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85'},
- {id:6,name:'Daily Radiance Set',category:'Beauty',type:'Skincare',price:3890,old:null,tag:'',tone:'pink',image:'https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=900&q=85'},
- {id:7,name:'Relaxed Fit Shirt',category:'Men',type:'Shirts',price:3290,old:null,tag:'NEW',tone:'olive',image:'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=900&q=85'},
- {id:8,name:'Modern Minimal Dress',category:'Women',type:'Dresses',price:4990,old:5790,tag:'SALE',tone:'lilac',image:'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=85'}
-];
 const WHATSAPP_NUMBER = '923100006972';
 const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
-const money = n => 'Rs. ' + Number(n).toLocaleString('en-PK');
-const categories = ['All','Women','Men','Beauty'];
 function App(){
  const [category,setCategory]=useState('All');
  const [query,setQuery]=useState('');
- const [cart,setCart]=useState([]);
+ const [cart,setCart]=usePersistentState('mayalisha-cart',[]);
  const [drawer,setDrawer]=useState(false);
  const [mobileMenu,setMobileMenu]=useState(false);
  const [sort,setSort]=useState('featured');
- const [liked,setLiked]=useState([]);
+ const [liked,setLiked]=usePersistentState('mayalisha-wishlist',[]);
  const [notice,setNotice]=useState('');
  const [showAll,setShowAll]=useState(false);
  const filtered=useMemo(()=>products.filter(p=>(category==='All'||p.category===category)&& (p.name+' '+p.type+' '+p.category).toLowerCase().includes(query.toLowerCase())).sort((a,b)=>sort==='low'?a.price-b.price:sort==='high'?b.price-a.price:0),[category,query,sort]);
@@ -30,7 +21,7 @@ function App(){
  const total=cart.reduce((n,p)=>n+p.price*p.qty,0);
  const add=p=>{setCart(old=>{const found=old.find(x=>x.id===p.id);return found?old.map(x=>x.id===p.id?{...x,qty:x.qty+1}:x):[...old,{...p,qty:1}]});setNotice(p.name+' added to bag');setTimeout(()=>setNotice(''),2200)};
  const qty=(id,d)=>setCart(old=>old.map(p=>p.id===id?{...p,qty:p.qty+d}:p).filter(p=>p.qty>0));
- const checkout=()=>{const text='Hello MAYALISHA! I would like to place an order:\n'+cart.map(p=>p.name+' x '+p.qty+' — '+money(p.price*p.qty)).join('\n')+'\n\nTotal: '+money(total)+'\nPlease share the next steps.';window.open(WHATSAPP_URL+'?text='+encodeURIComponent(text),'_blank')};
+ const checkout=()=>{const text=buildWhatsAppOrderMessage({items:cart,total});window.open(WHATSAPP_URL+'?text='+encodeURIComponent(text),'_blank')};
  const jump=c=>{setCategory(c);setMobileMenu(false);document.getElementById('shop')?.scrollIntoView({behavior:'smooth'})};
  return <div className="site">
   <div className="announcement">A LITTLE SOMETHING FOR YOUR EVERYDAY <span>✦</span> FREE DELIVERY ON ORDERS OVER RS. 5,000</div>
