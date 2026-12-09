@@ -1,0 +1,32 @@
+import { access, readFile } from 'node:fs/promises';
+import { products, categories } from '../src/data/products.js';
+
+const siteUrl=(process.env.SITE_URL||process.env.CF_PAGES_URL||process.env.URL||'').replace(/\/+$/,'');
+if(!siteUrl)throw new Error('SITE_URL must be set before validating the production build.');
+const slug=value=>String(value||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
+const categoryList=categories.filter(x=>x!=='All'&&products.some(p=>p.category===x));
+const expectedCount=1+categoryList.length+products.length;
+const sitemap=await readFile('dist/sitemap.xml','utf8');
+const sitemapCount=(sitemap.match(/<url>/g)||[]).length;
+if(sitemapCount!==expectedCount)throw new Error('Sitemap URL count mismatch: expected '+expectedCount+', received '+sitemapCount+'.');
+const robots=await readFile('dist/robots.txt','utf8');
+if(!robots.includes('Sitemap: '+siteUrl+'/sitemap.xml'))throw new Error('robots.txt does not point to the production sitemap.');
+const root=await readFile('dist/index.html','utf8');
+if(!root.includes('OnlineStore'))throw new Error('Homepage store structured data is missing.');
+for(const category of categoryList){
+ const path='/category/'+slug(category);
+ const html=await readFile('dist'+path+'/index.html','utf8');
+ if(!html.includes('Shop '+category+' in Pakistan | MAYALISHA'))throw new Error('Missing unique category title: '+category);
+ if(!html.includes(siteUrl+path))throw new Error('Missing canonical URL for category: '+category);
+ if(!html.includes('"@type":"CollectionPage"'))throw new Error('Missing CollectionPage schema for category: '+category);
+}
+for(const product of products){
+ const path='/product/'+slug(product.name)+'-'+product.id;
+ const html=await readFile('dist'+path+'/index.html','utf8');
+ if(!html.includes(product.name+' | MAYALISHA'))throw new Error('Missing unique product title: '+product.name);
+ if(!html.includes(siteUrl+path))throw new Error('Missing canonical URL for product: '+product.name);
+ if(!html.includes('"@type":"Product"'))throw new Error('Missing Product schema for product: '+product.name);
+}
+await access('dist/_redirects');
+await access('dist/_headers');
+console.log('Production validation passed: '+expectedCount+' sitemap URLs, '+categoryList.length+' category routes, '+products.length+' product routes, unique metadata, structured data and crawler files.');
