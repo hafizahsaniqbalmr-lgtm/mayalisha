@@ -1,7 +1,7 @@
 export const money = value => 'Rs. ' + Number(value || 0).toLocaleString('en-PK');
 
 export const buildWhatsAppOrderMessage = ({ items, total, customer }) => {
-  const lines = items.map(item => `${item.name} x ${item.qty} — ${money(item.price * item.qty)}`);
+  const lines = items.map(item => `${item.name}${item.variant ? ' (' + item.variant + ')' : ''} x ${item.qty} — ${money(item.price * item.qty)}`);
   const details = customer ? [customer.name, customer.phone, customer.city, customer.address, customer.notes].filter(Boolean) : [];
   return [
     'Hello MAYALISHA! I would like to place an order:',
