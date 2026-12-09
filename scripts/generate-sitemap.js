@@ -14,7 +14,7 @@ const xml='<?xml version="1.0" encoding="UTF-8"?>'+nl+'<urlset xmlns="http://www
 await writeFile('dist/sitemap.xml',xml,'utf8');
 try{
  const robots=await readFile('dist/robots.txt','utf8');
- await writeFile('dist/robots.txt',robots.replace(/Sitemap:.*(?:\\r?\\n|$)/g,'').trimEnd()+nl+'Sitemap: '+siteUrl+'/sitemap.xml'+nl,'utf8');
+ await writeFile('dist/robots.txt',robots.split(nl).filter(line=>!line.startsWith('Sitemap:')).join(nl).trimEnd()+nl+'Sitemap: '+siteUrl+'/sitemap.xml'+nl,'utf8');
 }catch{
  await writeFile('dist/robots.txt','User-agent: *'+nl+'Allow: /'+nl+'Sitemap: '+siteUrl+'/sitemap.xml'+nl,'utf8');
 }
