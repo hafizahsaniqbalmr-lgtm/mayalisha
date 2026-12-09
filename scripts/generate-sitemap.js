@@ -37,7 +37,7 @@ const setMeta=(html,attribute,value)=>{
  const tag='<meta '+attribute+'="'+escaped+'" />';
  return pattern.test(html)?html.replace(pattern,tag):html.replace('</head>',tag+nl+'  </head>');
 };
-const setTitle=(html,title)=>html.replace(/<title>[\\s\\S]*?<\\/title>/i,'<title>'+escapeHtml(title)+'</title>');
+const setTitle=(html,title)=>html.replace(new RegExp('<title>[\\s\\S]*?</title>','i'),'<title>'+escapeHtml(title)+'</title>');
 const writeRoute=async(path,html)=>{
  const target='dist'+path+'/index.html';
  await mkdir(dirname(target),{recursive:true});
