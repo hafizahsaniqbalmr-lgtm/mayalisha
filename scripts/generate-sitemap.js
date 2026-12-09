@@ -31,10 +31,10 @@ const xml='<?xml version="1.0" encoding="UTF-8"?>'+nl+'<urlset xmlns="http://www
 await writeFile('dist/sitemap.xml',xml,'utf8');
 
 const template=await readFile('dist/index.html','utf8');
-const setMeta=(html,attribute,value)=>{
+const setMeta=(html,attribute,key,value)=>{
  const escaped=escapeHtml(value);
- const pattern=new RegExp('<meta\\s+'+attribute+'="[^"]*"[^>]*>','i');
- const tag='<meta '+attribute+'="'+escaped+'" />';
+ const pattern=new RegExp('<meta\\s+'+attribute+'="'+key+'"[^>]*>','i');
+ const tag='<meta '+attribute+'="'+key+'" content="'+escaped+'" />';
  return pattern.test(html)?html.replace(pattern,tag):html.replace('</head>',tag+nl+'  </head>');
 };
 const setTitle=(html,title)=>html.replace(new RegExp('<title>[\\s\\S]*?</title>','i'),'<title>'+escapeHtml(title)+'</title>');
@@ -49,13 +49,13 @@ for(const category of categories.filter(x=>x!=='All'&&products.some(p=>p.categor
  const title='Shop '+category+' in Pakistan | MAYALISHA';
  const description=categoryDescriptions[category]||'Explore the MAYALISHA collection and discover everyday favourites.';
  let html=setTitle(template,title);
- html=setMeta(html,'name="description"',description);
- html=setMeta(html,'property="og:title"',title);
- html=setMeta(html,'property="og:description"',description);
- html=setMeta(html,'property="og:url"',siteUrl+path);
- html=setMeta(html,'property="og:type"','website');
- html=setMeta(html,'name="twitter:title"',title);
- html=setMeta(html,'name="twitter:description"',description);
+ html=setMeta(html,'name','description',description);
+ html=setMeta(html,'property','og:title',title);
+ html=setMeta(html,'property','og:description',description);
+ html=setMeta(html,'property','og:url',siteUrl+path);
+ html=setMeta(html,'property','og:type','website');
+ html=setMeta(html,'name','twitter:title',title);
+ html=setMeta(html,'name','twitter:description',description);
  html=html.replace('</head>','<link rel="canonical" href="'+escapeHtml(siteUrl+path)+'" />'+nl+'  </head>');
  const schema={'@context':'https://schema.org','@type':'CollectionPage',name:title,description,url:siteUrl+path,'isPartOf':{'@type':'WebSite',name:'MAYALISHA',url:siteUrl}};
  html=html.replace('</head>','<script type="application/ld+json">'+JSON.stringify(schema)+'</script>'+nl+'</head>');
@@ -68,15 +68,15 @@ for(const product of products){
  const description=product.description||'Shop '+product.name+' at MAYALISHA. Check price, availability and delivery across Pakistan.';
  const image=product.image||'';
  let html=setTitle(template,title);
- html=setMeta(html,'name="description"',description);
- html=setMeta(html,'property="og:title"',title);
- html=setMeta(html,'property="og:description"',description);
- html=setMeta(html,'property="og:url"',siteUrl+path);
- html=setMeta(html,'property="og:type"','product');
- html=setMeta(html,'property="og:image"',image);
- html=setMeta(html,'name="twitter:title"',title);
- html=setMeta(html,'name="twitter:description"',description);
- html=setMeta(html,'name="twitter:image"',image);
+ html=setMeta(html,'name','description',description);
+ html=setMeta(html,'property','og:title',title);
+ html=setMeta(html,'property','og:description',description);
+ html=setMeta(html,'property','og:url',siteUrl+path);
+ html=setMeta(html,'property','og:type','product');
+ html=setMeta(html,'property','og:image',image);
+ html=setMeta(html,'name','twitter:title',title);
+ html=setMeta(html,'name','twitter:description',description);
+ html=setMeta(html,'name','twitter:image',image);
  html=html.replace('</head>','<link rel="canonical" href="'+escapeHtml(siteUrl+path)+'" />'+nl+'  </head>');
  const schema={'@context':'https://schema.org','@type':'Product',name:product.name,description,image:product.images||[image],sku:String(product.id),brand:product.brand?{'@type':'Brand',name:product.brand}:undefined,offers:{'@type':'Offer',price:Number(product.price),priceCurrency:'PKR',availability:Number(product.stock)>0?'https://schema.org/InStock':'https://schema.org/OutOfStock',url:siteUrl+path}};
  html=html.replace('</head>','<script type="application/ld+json">'+JSON.stringify(schema)+'</script>'+nl+'</head>');
