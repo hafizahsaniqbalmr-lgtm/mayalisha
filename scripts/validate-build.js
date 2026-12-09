@@ -13,11 +13,15 @@ const robots=await readFile('dist/robots.txt','utf8');
 if(!robots.includes('Sitemap: '+siteUrl+'/sitemap.xml'))throw new Error('robots.txt does not point to the production sitemap.');
 const root=await readFile('dist/index.html','utf8');
 if(!root.includes('OnlineStore'))throw new Error('Homepage store structured data is missing.');
+if(!root.includes('<link rel="canonical" href="'+siteUrl+'/"'))throw new Error('Homepage canonical URL is missing.');
+if((root.match(/<link rel="canonical"/g)||[]).length!==1)throw new Error('Homepage must contain exactly one canonical link.');
 for(const category of categoryList){
  const path='/category/'+slug(category);
  const html=await readFile('dist'+path+'/index.html','utf8');
  if(!html.includes('Shop '+category+' in Pakistan | MAYALISHA'))throw new Error('Missing unique category title: '+category);
  if(!html.includes(siteUrl+path))throw new Error('Missing canonical URL for category: '+category);
+ if((html.match(/<link rel="canonical"/g)||[]).length!==1)throw new Error('Category must contain exactly one canonical link: '+category);
+ if(!/<meta name="description" content="[^"]+"/.test(html))throw new Error('Category description is missing: '+category);
  if(!html.includes('"@type":"CollectionPage"'))throw new Error('Missing CollectionPage schema for category: '+category);
 }
 for(const product of products){
@@ -25,6 +29,8 @@ for(const product of products){
  const html=await readFile('dist'+path+'/index.html','utf8');
  if(!html.includes(product.name+' | MAYALISHA'))throw new Error('Missing unique product title: '+product.name);
  if(!html.includes(siteUrl+path))throw new Error('Missing canonical URL for product: '+product.name);
+ if((html.match(/<link rel="canonical"/g)||[]).length!==1)throw new Error('Product must contain exactly one canonical link: '+product.name);
+ if(!/<meta name="description" content="[^"]+"/.test(html))throw new Error('Product description is missing: '+product.name);
  if(!html.includes('"@type":"Product"'))throw new Error('Missing Product schema for product: '+product.name);
 }
 await access('dist/_redirects');
