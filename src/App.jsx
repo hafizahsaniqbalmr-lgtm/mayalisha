@@ -22,6 +22,19 @@ function App(){
  const [activeSale,setActiveSale]=useState(0),[loginEmail,setLoginEmail]=useState(''),[loginPassword,setLoginPassword]=useState('');
  const [filtersOpen,setFiltersOpen]=useState(false),[brandFilter,setBrandFilter]=useState('All'),[minPrice,setMinPrice]=useState(''),[maxPrice,setMaxPrice]=useState(''),[ratingFilter,setRatingFilter]=useState('All'),[sizeFilter,setSizeFilter]=useState('All'),[colorFilter,setColorFilter]=useState('All'),[stockOnly,setStockOnly]=useState(false);
  const saleSlides=(banners||[]).filter(x=>x.enabled!==false);
+ useEffect(()=>{
+  const title=page==='admin-login'?'Admin Sign In | MAYALISHA':category==='All'?'Shop Fashion, Beauty & Everyday Finds | MAYALISHA':`Shop ${category} in Pakistan | MAYALISHA`;
+  const description=page==='admin-login'?'Authorised MAYALISHA store administration access.':category==='All'?'Explore curated fashion, beauty and everyday essentials at MAYALISHA, with delivery across Pakistan.':`Explore MAYALISHA's ${category} collection. Discover curated finds with delivery across Pakistan.`;
+  document.title=title;
+  const meta=document.querySelector('meta[name="description"]');
+  if(meta)meta.setAttribute('content',description);
+  const ogTitle=document.querySelector('meta[property="og:title"]');
+  if(ogTitle)ogTitle.setAttribute('content',title);
+  const ogDescription=document.querySelector('meta[property="og:description"]');
+  if(ogDescription)ogDescription.setAttribute('content',description);
+  const canonical=document.querySelector('link[rel="canonical"]');
+  if(canonical)canonical.href=window.location.origin+window.location.pathname;
+ },[page,category]);
  useEffect(()=>{if(saleSlides.length<2)return;const timer=window.setInterval(()=>setActiveSale(i=>(i+1)%saleSlides.length),5200);return()=>window.clearInterval(timer)},[saleSlides.length]);
  useEffect(()=>{if(activeSale>=saleSlides.length)setActiveSale(0)},[activeSale,saleSlides.length]);
  const beginBannerEdit=b=>{setBannerForm({...b});setEditingBanner(b.id);setAdminTab('banner-editor')};
