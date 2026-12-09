@@ -39,7 +39,7 @@ function App(){
  const [activeSale,setActiveSale]=useState(0),[loginEmail,setLoginEmail]=useState(''),[loginPassword,setLoginPassword]=useState('');
  const [filtersOpen,setFiltersOpen]=useState(false),[brandFilter,setBrandFilter]=useState('All'),[minPrice,setMinPrice]=useState(''),[maxPrice,setMaxPrice]=useState(''),[ratingFilter,setRatingFilter]=useState('All'),[sizeFilter,setSizeFilter]=useState('All'),[colorFilter,setColorFilter]=useState('All'),[stockOnly,setStockOnly]=useState(false);
  const activeBanners=(banners||[]).filter(x=>x.enabled!==false);const saleSlides=activeBanners.length?activeBanners:[defaultBanners[0]];
- const openProduct=p=>{setReturnPath(window.location.pathname);setSelected(p);setSelectedVariant('');setPage('store');window.history.pushState({mayalisha:true},'',`/product/${slugify(p.name)}-${p.id}`);window.scrollTo({top:0,behavior:'smooth'});};
+ const openProduct=p=>{setReturnPath(window.location.pathname.replace(/\/+$/,'')||'/');setSelected(p);setSelectedVariant('');setPage('store');window.history.pushState({mayalisha:true},'',`/product/${slugify(p.name)}-${p.id}`);window.scrollTo({top:0,behavior:'smooth'});};
  const closeProduct=()=>{setSelected(null);if(window.location.pathname.startsWith('/product/')){window.history.pushState({mayalisha:true},'',returnPath||'/');setPage(returnPath==='/wishlist'?'wishlist':'store');}};
  useEffect(()=>{
   const syncRoute=()=>{
