@@ -72,8 +72,9 @@ function App(){
   const twitterDescription=document.querySelector('meta[name="twitter:description"]');if(twitterDescription)twitterDescription.setAttribute('content',description);
   const ogUrl=document.querySelector('meta[property="og:url"]');if(ogUrl)ogUrl.setAttribute('content',window.location.origin+window.location.pathname);
   const ogType=document.querySelector('meta[property="og:type"]');if(ogType)ogType.setAttribute('content',product?'product':'website');
-  const ogImage=document.querySelector('meta[property="og:image"]');if(ogImage&&product)ogImage.setAttribute('content',product.image||'');
-  const twitterImage=document.querySelector('meta[name="twitter:image"]');if(twitterImage&&product)twitterImage.setAttribute('content',product.image||'');
+  const defaultShareImage='https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85';
+  const ogImage=document.querySelector('meta[property="og:image"]');if(ogImage)ogImage.setAttribute('content',product?.image||defaultShareImage);
+  const twitterImage=document.querySelector('meta[name="twitter:image"]');if(twitterImage)twitterImage.setAttribute('content',product?.image||defaultShareImage);
   const canonical=document.querySelector('link[rel="canonical"]');if(canonical)canonical.href=window.location.origin+window.location.pathname;
   const robots=document.querySelector('meta[name="robots"]');if(robots)robots.setAttribute('content',page==='admin-login'||page==='admin'||page==='not-found'||page==='wishlist'?'noindex, nofollow':'index, follow, max-image-preview:large');
   document.getElementById('mayalisha-page-schema')?.remove();
