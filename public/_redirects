@@ -1,6 +1,4 @@
-# Browser routes that may need the React app after Firebase enables dynamic products.
-/admin              /index.html   200
-/admin-login        /index.html   200
-/wishlist           /index.html   200
+# Pre-rendered product, category, information and private pages are served as static files.
+# These fallbacks keep future Firebase-backed dynamic catalogue routes working.
 /product/*          /index.html   200
 /category/*         /index.html   200
