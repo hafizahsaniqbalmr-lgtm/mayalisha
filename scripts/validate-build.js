@@ -46,6 +46,14 @@ for(const product of products){
  if(!html.includes('"@type":"Product"'))throw new Error('Missing Product schema for product: '+product.name);
  if(!html.includes('"@type":"BreadcrumbList"'))throw new Error('Missing breadcrumb schema: '+product.name);
 }
+for(const route of ['/wishlist','/admin-login','/admin']){
+ const html=await readFile('dist'+route+'/index.html','utf8');
+ if(!html.includes('noindex, nofollow'))throw new Error('Private route is missing noindex metadata: '+route);
+}
+const redirects=await readFile('dist/_redirects','utf8');
+if(redirects.split(/\\r?\\n/).some(line=>line.trim().startsWith('/*')))throw new Error('A global SPA fallback would mask real 404 responses.');
+const notFound=await readFile('dist/404.html','utf8');
+if(!notFound.includes('name="robots" content="noindex, follow"'))throw new Error('Custom 404 page is missing noindex metadata.');
 await access('dist/_redirects');
 await access('dist/_headers');
 console.log('Production validation passed: '+expectedCount+' sitemap URLs, '+categoryList.length+' category routes, '+products.length+' product routes, '+contentPages.length+' content pages, unique metadata, structured data and crawler files.');
