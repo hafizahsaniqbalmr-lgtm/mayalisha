@@ -1,29 +1,44 @@
 # MAYALISHA — Fashion & Beauty Store
 
-A responsive React + Vite storefront for women's wear, men's wear and cosmetics.
+Responsive React + Vite storefront for women's wear, men's wear and cosmetics.
 
 ## Run locally
 ```bash
 npm install
 npm run dev
-``
+```
 
 ## Production build
 ```bash
 npm run build
-``
+```
 
-## Current implementation
-- Responsive storefront and editorial landing page
-- Men, women and beauty category filters
+## Implemented frontend
+- Editorial homepage, responsive navigation and category collections
 - Product search and price sorting
-- Product cards, wishlist interaction and shopping bag
-- Quantity controls and WhatsApp order handoff
-- SEO metadata and accessible navigation labels
+- Product detail modal with descriptions, variants and stock indication
+- Wishlist and shopping bag persisted in browser local storage
+- Quantity controls and stock-aware add-to-bag behaviour
+- Customer checkout form (name, phone, city, address and notes)
+- WhatsApp order handoff with product lines, quantities and customer details
+- Local admin preview: create, edit and delete products
+- Local orders view with order status updates
+- Responsive admin, product detail and checkout layouts
 
-## Before accepting real customer orders
-This initial storefront is a frontend foundation. Connect Firebase Authentication, Firestore security rules, Cloudinary uploads, trusted admin roles, order persistence, delivery charges and a verified WhatsApp business number before production use. Do not treat a client-side admin check as secure authorization.
+## Important production requirements
+The admin preview, product catalogue and orders currently use the current browser's local storage. They are not shared across devices and are not protected by authentication. Do not use this as a live multi-user commerce backend.
+
+Before public launch, connect:
+1. Firebase Authentication with a verified owner/admin role.
+2. Firestore with strict security rules for products, inventory and orders.
+3. Cloudinary (or another managed image host) for product image uploads.
+4. Server-side order validation, stock reservation and order status permissions.
+5. Confirmed delivery charges, delivery policy, returns policy and customer support details.
+6. Verified brand email, social URLs, WhatsApp business number and real product content.
+7. Final accessibility, SEO, mobile and production build checks.
+
+Firebase has intentionally not been configured because the Firebase project has not yet been created.
 
 ## Deployment
-Build command: `npm run build`
-Output directory: `dist`
+- Build command: `npm run build`
+- Output directory: `dist`
