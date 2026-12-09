@@ -24,6 +24,7 @@ for(const category of categoryList){
  if((html.match(/<link rel="canonical"/g)||[]).length!==1)throw new Error('Category must contain exactly one canonical link: '+category);
  if(!/<meta name="description" content="[^"]+"/.test(html))throw new Error('Category description is missing: '+category);
  if(!html.includes('"@type":"CollectionPage"'))throw new Error('Missing CollectionPage schema for category: '+category);
+ if(!html.includes('"@type":"BreadcrumbList"'))throw new Error('Missing breadcrumb schema: '+category);
 }
 for(const page of contentPages){
  const path='/'+page.slug;
@@ -33,6 +34,7 @@ for(const page of contentPages){
  if((html.match(/<link rel="canonical"/g)||[]).length!==1)throw new Error('Content page must contain exactly one canonical link: '+page.slug);
  if(!/<meta name="description" content="[^"]+"/.test(html))throw new Error('Content-page description is missing: '+page.slug);
  if(!html.includes('"@type":"WebPage"'))throw new Error('Missing WebPage schema for content page: '+page.slug);
+ if(!html.includes('"@type":"BreadcrumbList"'))throw new Error('Missing breadcrumb schema: '+page.slug);
 }
 for(const product of products){
  const path='/product/'+slug(product.name)+'-'+product.id;
@@ -42,6 +44,7 @@ for(const product of products){
  if((html.match(/<link rel="canonical"/g)||[]).length!==1)throw new Error('Product must contain exactly one canonical link: '+product.name);
  if(!/<meta name="description" content="[^"]+"/.test(html))throw new Error('Product description is missing: '+product.name);
  if(!html.includes('"@type":"Product"'))throw new Error('Missing Product schema for product: '+product.name);
+ if(!html.includes('"@type":"BreadcrumbList"'))throw new Error('Missing breadcrumb schema: '+product.name);
 }
 await access('dist/_redirects');
 await access('dist/_headers');
