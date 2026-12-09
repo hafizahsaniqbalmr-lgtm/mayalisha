@@ -212,3 +212,5 @@
  .mobile-search-panel input{width:100%;min-width:0;border:0;outline:0;background:transparent;font-size:12px;color:#29251f}
  .mobile-search-panel>button{border:0;background:transparent;color:#655e55;padding:5px}
 }
+
+.stock-tag.low-stock-tag{background:#a56e68;color:#fff}
