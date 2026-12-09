@@ -43,7 +43,7 @@ function App(){
  const closeProduct=()=>{setSelected(null);if(window.location.pathname.startsWith('/product/')){window.history.pushState({mayalisha:true},'',returnPath||'/');setPage(returnPath==='/wishlist'?'wishlist':'store');}};
  useEffect(()=>{
   const syncRoute=()=>{
-   const path=window.location.pathname;
+   const path=window.location.pathname.replace(/\/+$/,'')||'/';
    if(path.startsWith('/product/')){
     const cleanProductPath=path.replace(/\/+$/,'');
     const id=Number(cleanProductPath.split('-').pop());
