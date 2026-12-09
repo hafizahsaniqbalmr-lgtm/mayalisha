@@ -44,7 +44,7 @@ function App(){
   const syncRoute=()=>{
    const path=window.location.pathname;
    if(path.startsWith('/product/')){
-    const cleanProductPath=path.replace(/\\/+$/,'');
+    const cleanProductPath=path.replace(/\/+$/,'');
     const id=Number(cleanProductPath.split('-').pop());
     const product=catalog.find(item=>Number(item.id)===id);
     if(product){setSelected(product);setSelectedVariant('');setPage('store');setCategory(product.category||'All');return;}
