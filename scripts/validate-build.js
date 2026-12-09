@@ -51,7 +51,7 @@ for(const route of ['/wishlist','/admin-login','/admin']){
  if(!html.includes('noindex, nofollow'))throw new Error('Private route is missing noindex metadata: '+route);
 }
 const redirects=await readFile('dist/_redirects','utf8');
-if(redirects.split(/\\r?\\n/).some(line=>line.trim().startsWith('/*')))throw new Error('A global SPA fallback would mask real 404 responses.');
+if(redirects.split('\n').some(line=>line.trim().startsWith('/*')))throw new Error('A global SPA fallback would mask real 404 responses.');
 const notFound=await readFile('dist/404.html','utf8');
 if(!notFound.includes('name="robots" content="noindex, follow"'))throw new Error('Custom 404 page is missing noindex metadata.');
 await access('dist/_redirects');
