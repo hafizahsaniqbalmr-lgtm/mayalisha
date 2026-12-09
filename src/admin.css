@@ -2,3 +2,5 @@
 .variant-picker{display:flex;flex-direction:column;gap:8px;margin:18px 0;font-size:9px;letter-spacing:1px;color:#74695d}
 .variant-picker select{width:100%;padding:12px;border:1px solid #d9d0c5;background:#fffdfa;color:#37312b;font:12px 'DM Sans',sans-serif}
 .cart-line-info small{font-size:9px;color:#98754e}
+
+.stock-low{display:inline-block;padding:4px 7px;background:#f8e9df;color:#9a4d36;font-size:9px;font-weight:700;white-space:nowrap}
