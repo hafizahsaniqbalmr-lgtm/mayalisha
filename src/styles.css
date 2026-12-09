@@ -52,3 +52,26 @@
 @keyframes marketReveal{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:760px){.market-slider{margin:12px 4% 0;min-height:470px}.market-slide{height:470px;align-items:flex-end}.market-photo{object-position:58% center}.market-shade{background:linear-gradient(0deg,rgba(28,20,22,.88) 0%,rgba(35,24,25,.62) 52%,rgba(35,24,25,.06) 100%)}.market-content{width:100%;padding:40px 7% 82px}.market-eyebrow{font-size:8px;letter-spacing:1.5px;margin-bottom:17px}.market-tag{font-size:7px}.market-content h2{font-size:clamp(44px,12vw,65px);margin-bottom:14px}.market-description{font-size:11px;max-width:300px;margin-bottom:18px}.market-content>button{padding:14px 17px;font-size:8px}.market-side-note{right:10px;top:30%;font-size:6px}.market-controls{height:49px;padding:0 7%;gap:11px}.market-dots{gap:6px}.market-dots button{width:15px}.market-dots button.active{width:30px}.market-controls>span{font-size:8px}.market-arrows button{width:27px;height:27px}}
 @media(prefers-reduced-motion:reduce){.market-track,.market-photo,.market-content{animation:none!important;transition:none!important}}
+
+
+/* Admin banner and promotion controls */
+.banner-admin-help{font-size:11px;color:#81796f;margin:7px 0 0}
+.banner-admin-list{display:grid;gap:14px}
+.banner-admin-card{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;padding:13px;border:1px solid #e7dfd6;background:#fffdfa}
+.banner-admin-card>img{width:100%;height:125px;object-fit:cover;background:#e8ded5}
+.banner-admin-info{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.banner-admin-status{font-size:8px;letter-spacing:1.2px;color:#8b6c4a;font-weight:700}
+.banner-admin-info>b{font:500 19px 'Playfair Display',serif}
+.banner-admin-info>span:not(.banner-admin-status){font-size:11px;color:#6f675e}
+.banner-admin-info>small{font-size:10px;color:#8b8176;line-height:1.5}
+.banner-admin-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.banner-admin-actions .table-action{display:inline-flex;align-items:center;gap:5px;font-size:9px;padding:7px 9px}
+.banner-admin-actions button:disabled{opacity:.35;cursor:not-allowed}
+.banner-editor-form{max-width:760px}
+.banner-upload-label input[type=file]{padding:10px;background:#fffdfa;border:1px dashed #c9b9a8}
+.banner-upload-label small{font-size:9px;color:#8b8176;line-height:1.5}
+.banner-upload-preview{width:100%;max-width:580px;border:1px solid #e4dbd0;background:#eee7df}
+.banner-upload-preview img{display:block;width:100%;max-height:240px;object-fit:contain}
+.banner-active-check{display:flex!important;flex-direction:row!important;align-items:center;gap:9px!important}
+.banner-active-check input{width:16px!important;height:16px}
+@media(max-width:620px){.banner-admin-card{grid-template-columns:1fr}.banner-admin-card>img{height:155px}.banner-admin-info>b{font-size:17px}.admin-section-head{align-items:flex-start}.admin-section-head>div{min-width:0}}
