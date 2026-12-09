@@ -18,9 +18,11 @@ npm run build
 - Product search across names, brands, descriptions and colours; price, rating, discount and stock filters
 - Direct category and product URLs with browser back/forward support
 - Product detail views with image gallery, descriptions, variants, stock indication and product structured data
-- Wishlist and shopping bag persisted in browser local storage
+- Dedicated wishlist page and shopping bag persisted in browser local storage
+- Variant selection with separate cart lines for each size or option
 - Quantity controls and stock-aware add-to-bag behaviour
-- Customer checkout form (name, phone, city, address and notes)
+- Customer checkout form (name, validated phone, city, address and notes)
+- Customer FAQ section and WhatsApp support handoff
 - WhatsApp order handoff with product lines, quantities and customer details
 - Local admin preview: create, edit and delete products
 - Local orders view with order status updates
