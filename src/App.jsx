@@ -122,7 +122,7 @@ function App(){
  {page==='store'&&category==='All'&&<> <section className="market-slider" aria-label="MAYALISHA featured collections">
   <div className="market-track" style={{transform:'translateX(-'+(activeSale*100)+'%)'}}>
    {saleSlides.map((slide,i)=><article className={'market-slide market-'+slide.tone+(slide.imageOnly?' market-image-only':'')} key={slide.id||slide.title}>
-    <img className="market-photo" src={slide.image} alt={slide.tag}/>
+    <img className="market-photo" src={slide.image} alt={slide.tag} loading={i===activeSale?"eager":"lazy"} fetchPriority={i===activeSale?"high":"low"}/>
     <div className="market-shade"/>
     {!slide.imageOnly&&<div className="market-content"><span className="market-eyebrow">✦ {slide.eyebrow}</span><p className="market-tag">{slide.campaignStatus&&slide.campaignStatus!=='Live now'?slide.campaignStatus.toUpperCase():slide.tag}</p><h2>{slide.title}<br/><em>{slide.accent}</em></h2><p className="market-description">{slide.copy}</p><button onClick={()=>jump(slide.category)}>{slide.cta} <ArrowRight size={17}/></button></div>}
     {!slide.imageOnly&&<span className="market-side-note">MAYALISHA · FASHION & BEAUTY</span>}
