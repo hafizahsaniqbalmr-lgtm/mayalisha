@@ -36,7 +36,7 @@ function App(){
     if(product){setSelected(product);setPage('store');setCategory(product.category||'All');return;}
     setSelected(null);setPage('not-found');return;
    }
-   if(path.startsWith('/category/')){setSelected(null);setPage('store');setCategory(categoryFromPath(path));return;}
+   if(path.startsWith('/category/')){const matched=departments.find(item=>slugify(item)===decodeURIComponent(path.split('/')[2]||''));if(matched){setSelected(null);setPage('store');setCategory(matched);return;}setSelected(null);setPage('not-found');return;}
    if(path==='/admin-login'){setSelected(null);setPage('admin-login');return;}
    if(path==='/admin'){setSelected(null);setPage('admin');return;}
    if(path==='/'){setSelected(null);setPage('store');setCategory('All');return;}
@@ -55,7 +55,7 @@ function App(){
   const ogTitle=document.querySelector('meta[property="og:title"]');if(ogTitle)ogTitle.setAttribute('content',title);
   const ogDescription=document.querySelector('meta[property="og:description"]');if(ogDescription)ogDescription.setAttribute('content',description);
   const canonical=document.querySelector('link[rel="canonical"]');if(canonical)canonical.href=window.location.origin+window.location.pathname;
-  const robots=document.querySelector('meta[name="robots"]');if(robots)robots.setAttribute('content',page==='admin-login'||page==='not-found'?'noindex, nofollow':'index, follow, max-image-preview:large');
+  const robots=document.querySelector('meta[name="robots"]');if(robots)robots.setAttribute('content',page==='admin-login'||page==='admin'||page==='not-found'?'noindex, nofollow':'index, follow, max-image-preview:large');
   document.getElementById('mayalisha-page-schema')?.remove();
   if(product&&page==='store'){
    const schema=document.createElement('script');schema.id='mayalisha-page-schema';schema.type='application/ld+json';
@@ -74,7 +74,7 @@ function App(){
  const filtered=useMemo(()=>catalog.filter(p=>{const text=(p.name+' '+p.type+' '+p.category+' '+(p.brand||'')+' '+(p.description||'')+' '+(p.color||'')).toLowerCase();const sizes=Array.isArray(p.sizes)?p.sizes:[p.sizes].filter(Boolean);return(category==='All'||p.category===category)&&text.includes(query.toLowerCase())&&(brandFilter==='All'||p.brand===brandFilter)&&(!minPrice||Number(p.price)>=Number(minPrice))&&(!maxPrice||Number(p.price)<=Number(maxPrice))&&(ratingFilter==='All'||Number(p.rating||0)>=Number(ratingFilter))&&(sizeFilter==='All'||sizes.includes(sizeFilter))&&(colorFilter==='All'||(p.color||'').toLowerCase()===colorFilter.toLowerCase())&&(!stockOnly||Number(p.stock||0)>0)}).sort((a,b)=>sort==='low'?a.price-b.price:sort==='high'?b.price-a.price:sort==='rating'?(Number(b.rating||0)-Number(a.rating||0)):sort==='newest'?Number(b.id)-Number(a.id):sort==='discount'?((b.old?(b.old-b.price)/b.old:0)-(a.old?(a.old-a.price)/a.old:0)):0),[catalog,category,query,sort,brandFilter,minPrice,maxPrice,ratingFilter,sizeFilter,colorFilter,stockOnly]);
  const count=cart.reduce((n,p)=>n+p.qty,0),total=cart.reduce((n,p)=>n+p.price*p.qty,0);
  const toast=msg=>{setNotice(msg);window.setTimeout(()=>setNotice(''),2200)};
- const add=p=>{const stock=Number(p.stock??99);if(stock<=0){toast('This item is currently out of stock');return;}setCart(old=>{const found=old.find(x=>x.id===p.id);if(found&&found.qty>=stock){toast('Maximum available stock is already in your bag');return old;}return found?old.map(x=>x.id===p.id?{...x,qty:Math.min(stock,x.qty+1)}:x):[...old,{...p,qty:1}]});toast(p.name+' added to bag');};
+ const add=p=>{const stock=Number(p.stock??99);if(stock<=0){toast('This item is currently out of stock');return;}const existing=cart.find(x=>x.id===p.id);if(existing&&existing.qty>=stock){toast('Maximum available stock is already in your bag');return;}setCart(old=>old.find(x=>x.id===p.id)?old.map(x=>x.id===p.id?{...x,qty:Math.min(stock,x.qty+1)}:x):[...old,{...p,qty:1}]);toast(p.name+' added to bag');};
  const qty=(id,d)=>setCart(old=>old.map(p=>p.id===id?{...p,qty:Math.max(0,Math.min(Number(p.stock??99),p.qty+d))}:p).filter(p=>p.qty>0));
  const jump=c=>{setCategory(c);setPage('store');setSelected(null);setMobileMenu(false);window.history.pushState({mayalisha:true},'',c==='All'?'/':`/category/${slugify(c)}`);window.setTimeout(()=>document.getElementById('shop')?.scrollIntoView({behavior:'smooth'}),50)};
  const submitOrder=()=>{if(!customer.name.trim()||!customer.phone.trim()||!customer.address.trim()){toast('Please enter your name, phone and delivery address');return;}const phoneDigits=customer.phone.split('').filter(ch=>ch>='0'&&ch<='9').join('');if(phoneDigits.length<10||phoneDigits.length>15){toast('Please enter a valid phone number with 10 to 15 digits');return;}const order={id:'MY'+Date.now().toString().slice(-8),date:new Date().toISOString(),customer,items:cart,total,status:'Pending'};setOrders(old=>[order,...old]);const text=buildWhatsAppOrderMessage({items:cart,total,customer});window.open(WHATSAPP_URL+'?text='+encodeURIComponent(text),'_blank');setCart([]);setCheckoutOpen(false);setDrawer(false);toast('Order details prepared for WhatsApp');};
