@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { products, categories } from './data/products';
 import { money, buildWhatsAppOrderMessage } from './utils/format';
 import { usePersistentState } from './hooks/usePersistentState';
+import WhatsAppButton from './components/WhatsAppButton';
 import { Search, ShoppingBag, Menu, X, Heart, ArrowRight, SlidersHorizontal, Instagram, Facebook, Truck, ShieldCheck, RefreshCw, ChevronDown, Plus, Minus, Trash2, Sparkles } from 'lucide-react';
 
 const WHATSAPP_NUMBER = '923100006972';
@@ -48,7 +49,7 @@ function App(){
    <section className="benefits"><div><Truck/><b>DELIVERY ACROSS PAKISTAN</b><span>We bring your favourites to you.</span></div><div><ShieldCheck/><b>THOUGHTFUL PICKS</b><span>Curated with care, always.</span></div><div><RefreshCw/><b>HERE TO HELP</b><span>Reach us easily on WhatsApp.</span></div></section>
   </main>
   <footer><div className="footer-main"><div><a className="wordmark footer-logo">MAYALISHA<span>FASHION & BEAUTY</span></a><p>For every version of you.</p></div><div><b>EXPLORE</b><button onClick={()=>jump('Women')}>Women's Wear</button><button onClick={()=>jump('Men')}>Men's Wear</button><button onClick={()=>jump('Beauty')}>Cosmetics</button></div><div><b>NEED A HAND?</b><a href={WHATSAPP_URL} target="_blank">WhatsApp us</a><a href="mailto:hello@mayalisha.com">Email us</a></div><div><b>FOLLOW ALONG</b><div className="social"><a href="#" aria-label="Instagram"><Instagram/></a><a href="#" aria-label="Facebook"><Facebook/></a></div></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} MAYALISHA. ALL RIGHTS RESERVED.</span><span>MADE WITH CARE ✳</span></div></footer>
-  <a className="whatsapp-float" href={WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label="Chat with MAYALISHA on WhatsApp"><span>Chat with us</span><b>WhatsApp</b></a>
+  <WhatsAppButton phone={WHATSAPP_NUMBER} />
   {notice&&<div className="toast">{notice}</div>}
   {drawer&&<div className="overlay" onClick={()=>setDrawer(false)}><aside className="cart-drawer" onClick={e=>e.stopPropagation()}><div className="drawer-head"><div><p className="eyebrow">YOUR SELECTION</p><h2>Shopping bag <span>({count})</span></h2></div><button className="icon-btn" onClick={()=>setDrawer(false)}><X/></button></div>{cart.length===0?<div className="cart-empty"><ShoppingBag size={35}/><h3>Your bag is waiting.</h3><p>Find something that feels like you.</p><button className="dark-btn" onClick={()=>setDrawer(false)}>CONTINUE SHOPPING</button></div>:<><div className="cart-items">{cart.map(p=><div className="cart-line" key={p.id}><img src={p.image} alt={p.name}/><div className="cart-line-info"><b>{p.name}</b><span>{money(p.price)}</span><div className="qty"><button onClick={()=>qty(p.id,-1)}><Minus size={13}/></button>{p.qty}<button onClick={()=>qty(p.id,1)}><Plus size={13}/></button><button className="remove" onClick={()=>setCart(a=>a.filter(x=>x.id!==p.id))}><Trash2 size={14}/></button></div></div></div>)}</div><div className="cart-foot"><div className="subtotal"><span>Subtotal</span><b>{money(total)}</b></div><small>Delivery charges, if any, will be confirmed with your order.</small><button className="dark-btn checkout" onClick={checkout}>ORDER VIA WHATSAPP <ArrowRight size={16}/></button></div></>}</aside></div>}
  </div>
