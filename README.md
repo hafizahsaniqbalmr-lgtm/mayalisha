@@ -25,7 +25,9 @@ npm run build
 - Customer FAQ section and WhatsApp support handoff
 - WhatsApp order handoff with product lines, quantities and customer details
 - Local admin preview: create, edit and delete products
-- Local orders view with order status updates
+- Local orders view with order status updates and CSV export
+- Dedicated stock-control screen with live low-stock and out-of-stock states
+- About, Contact, Shipping, Returns & Exchanges, Privacy and Terms pages
 - Responsive admin, product detail and checkout layouts
 - Dynamic page titles, meta descriptions, canonical URLs, social metadata and noindex admin routes
 - robots.txt, custom favicon, web manifest and production sitemap generation
