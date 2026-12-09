@@ -16,3 +16,4 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: SITE_URL=https://mayalisha.invalid npm run build
       - run: SITE_URL=https://mayalisha.invalid npm run validate:build
+      - run: npm test
