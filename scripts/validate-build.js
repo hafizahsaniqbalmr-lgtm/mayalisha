@@ -39,7 +39,7 @@ for(const page of contentPages){
 for(const product of products){
  const path='/product/'+slug(product.name)+'-'+product.id;
  const html=await readFile('dist'+path+'/index.html','utf8');
- if(!html.includes(product.name+' | MAYALISHA'))throw new Error('Missing unique product title: '+product.name);
+ if(!html.includes(String(product.name).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+' | MAYALISHA'))throw new Error('Missing unique product title: '+product.name);
  if(!html.includes(siteUrl+path))throw new Error('Missing canonical URL for product: '+product.name);
  if((html.match(/<link rel="canonical"/g)||[]).length!==1)throw new Error('Product must contain exactly one canonical link: '+product.name);
  if(!/<meta name="description" content="[^"]+"/.test(html))throw new Error('Product description is missing: '+product.name);
