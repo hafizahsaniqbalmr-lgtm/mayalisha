@@ -214,3 +214,109 @@
 }
 
 .stock-tag.low-stock-tag{background:#a56e68;color:#fff}
+
+
+/* MAYALISHA marketplace redesign — inspired by familiar Pakistani marketplace shopping patterns */
+:root{--ml-ink:#28242a;--ml-plum:#542b43;--ml-plum-dark:#3e2033;--ml-rose:#eadde2;--ml-gold:#c69b64;--ml-paper:#f8f6f3;--ml-line:#e9e3e0}
+body{background:#f5f4f2;color:var(--ml-ink)}
+.announcement{height:30px;background:var(--ml-plum-dark);font-size:9px;letter-spacing:1.1px;color:#fff;gap:15px}
+.announcement span{color:#e5bd91}
+.header{height:82px;padding:0 max(3.5%,calc((100% - 1440px)/2));grid-template-columns:minmax(180px,245px) minmax(260px,1fr) auto;gap:28px;background:#fff;border-bottom:1px solid var(--ml-line);box-shadow:0 3px 14px #2b1b2608}
+.wordmark{grid-column:1;grid-row:1;text-align:left;color:var(--ml-plum);font-size:28px;letter-spacing:2px}
+.wordmark span{color:#8c777f;letter-spacing:2px}
+.nav{grid-column:1/-1;grid-row:2;display:none}
+.header-actions{grid-column:2;grid-row:1;justify-content:stretch;gap:18px}
+.searchbox{height:44px;border:1px solid #ded6d9;border-radius:7px;background:#faf9f8;padding:0 15px;flex:1;max-width:760px;color:#76636c}
+.searchbox input{width:100%;font-size:13px}
+.searchbox input::placeholder{color:#9a8b91}
+.header-actions .icon-btn{width:42px;height:42px;border:1px solid #eee7e9;border-radius:7px;display:grid;place-items:center}
+.admin-signin-link{border:1px solid #e4d9dd;border-radius:6px;color:var(--ml-plum);font-weight:700}
+.bag-btn i,.wishlist-header-btn i{background:var(--ml-plum)}
+.market-home-layout{width:min(1440px,93%);margin:22px auto 0;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:stretch}
+.market-category-rail{background:#fff;border:1px solid var(--ml-line);border-radius:8px;padding:15px 0;display:flex;flex-direction:column;min-height:390px}
+.rail-heading{padding:5px 18px 14px;font-size:11px;font-weight:800;letter-spacing:1px;color:var(--ml-plum);border-bottom:1px solid #f0ebed}
+.market-category-rail>button{display:grid;grid-template-columns:25px 1fr 15px;align-items:center;gap:9px;text-align:left;border:0;background:#fff;padding:10px 17px;color:#51464c;font-size:12px;transition:.18s}
+.market-category-rail>button:hover{background:#f8f2f5;color:var(--ml-plum);padding-left:21px}
+.market-category-rail>button svg{opacity:.55}
+.rail-icon{width:23px;height:23px;border-radius:6px;background:#f3e9ed;color:var(--ml-plum);display:grid;place-items:center;font-size:13px}
+.market-category-rail>button.rail-all{display:flex;justify-content:space-between;border-top:1px solid #f0ebed;margin-top:auto;padding-top:15px;color:var(--ml-plum);font-weight:800;font-size:10px;letter-spacing:.6px}
+.market-slider{height:390px;min-width:0;border-radius:8px;overflow:hidden;box-shadow:0 6px 24px #29151e12}
+.market-slide{min-width:100%;height:390px}
+.market-photo{object-position:center 38%}
+.market-shade{background:linear-gradient(90deg,rgba(35,17,29,.78) 0%,rgba(35,17,29,.48) 43%,rgba(35,17,29,.04) 100%)}
+.market-content{left:7%;max-width:470px}
+.market-content h2{font-size:clamp(38px,4vw,58px);line-height:1.04}
+.market-content button{background:var(--ml-plum);border-radius:5px;padding:14px 20px}
+.market-content button:hover{background:var(--ml-plum-dark)}
+.market-controls{right:18px;bottom:16px}
+.market-controls .market-arrows button{border-radius:5px}
+.market-trust-strip{width:min(1440px,93%);margin:17px auto 30px;background:#fff;border:1px solid var(--ml-line);border-radius:7px;display:grid;grid-template-columns:repeat(3,1fr);padding:13px 18px}
+.market-trust-strip>div{display:flex;align-items:center;justify-content:center;gap:10px;border-right:1px solid var(--ml-line);font-size:11px;color:#665a60}
+.market-trust-strip>div:last-child{border:0}
+.market-trust-strip b{width:26px;height:26px;border-radius:50%;background:#f3e9ed;color:var(--ml-plum);display:grid;place-items:center}
+.shop-section{width:min(1440px,93%);margin:30px auto 70px;padding:28px;background:#fff;border:1px solid var(--ml-line);border-radius:8px}
+.section-heading{align-items:end;margin-bottom:22px}
+.section-heading .eyebrow{color:var(--ml-plum);font-weight:800}
+.section-heading .collection-title{font:700 clamp(27px,3vw,36px)/1.1 'DM Sans',sans-serif;letter-spacing:-.8px;margin:8px 0;color:#29242a}
+.section-heading .collection-title em{color:var(--ml-plum);font-style:normal}
+.category-intro{font-size:12px}
+.result-count{background:#f7eff2;color:var(--ml-plum);padding:9px 12px;border-radius:5px;font-weight:700}
+.shop-tools{border-top:1px solid #eee8eb;border-bottom:1px solid #eee8eb;padding:14px 0;margin-bottom:20px}
+.tabs{gap:20px}
+.tabs button{font-size:10px;font-weight:700;color:#62565c}
+.tabs button.active{color:var(--ml-plum);border-bottom:2px solid var(--ml-plum)}
+.sort,.filter-toggle{border:1px solid #e7dfe2;border-radius:5px;padding:9px 11px;background:#fff}
+.product-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.product-card{border:1px solid #eee8eb;border-radius:7px;overflow:hidden;background:#fff;transition:transform .2s,box-shadow .2s}
+.product-card:hover{transform:translateY(-3px);box-shadow:0 9px 25px #3d20300f}
+.product-image{height:auto;aspect-ratio:1/1.08;background:#f6f2f2}
+.product-image img{object-fit:cover}
+.product-tag{background:var(--ml-plum);border-radius:3px}
+.heart{background:#fff;border-radius:50%;box-shadow:0 2px 9px #00000012}
+.product-info{padding:12px}
+.product-info h3{font:600 12px/1.45 'DM Sans',sans-serif;min-height:34px;color:#30282e}
+.product-info>div>p{color:#8b747f;font-weight:700}
+.product-meta{font-size:9px}
+.price{color:var(--ml-plum);font-weight:800}
+.price del{color:#9a9094}
+.quick-add{background:var(--ml-plum);border-radius:4px}
+.view-all{border-color:var(--ml-plum);color:var(--ml-plum);border-radius:5px}
+.benefits{background:#fff;border-top:1px solid var(--ml-line);border-bottom:1px solid var(--ml-line)}
+.benefits>div b{color:var(--ml-plum)}
+@media(max-width:1050px){.market-home-layout{grid-template-columns:210px minmax(0,1fr)}.market-category-rail>button{font-size:11px;padding:9px 12px}.product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.header{gap:16px}.header-actions{gap:9px}}
+@media(max-width:760px){
+ .announcement{font-size:7px;letter-spacing:.45px;gap:7px}
+ .header{height:auto;min-height:72px;padding:10px 4%;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ .wordmark{grid-column:1;grid-row:1;font-size:23px}
+ .header-actions{grid-column:1/-1;grid-row:2;display:flex;gap:7px}
+ .searchbox{height:40px;max-width:none;flex:1}
+ .header-actions .icon-btn{width:38px;height:38px}
+ .admin-signin-link{font-size:8px}
+ .mobile-only{display:grid}
+ .market-home-layout{width:94%;display:flex;flex-direction:column;gap:10px;margin-top:12px}
+ .market-category-rail{order:2;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:7px}
+ .rail-heading{grid-column:1/-1;padding:8px 10px}
+ .market-category-rail>button{padding:9px 7px;grid-template-columns:22px 1fr 13px;font-size:10px}
+ .market-category-rail>button.rail-all{grid-column:1/-1;margin-top:4px}
+ .market-slider{order:1;height:300px;border-radius:7px}
+ .market-slide{height:300px}
+ .market-content{left:6%;right:6%;max-width:80%}
+ .market-content h2{font-size:35px}
+ .market-description{font-size:11px;max-width:250px}
+ .market-trust-strip{width:94%;grid-template-columns:1fr;margin:12px auto 20px;padding:6px 13px}
+ .market-trust-strip>div{justify-content:flex-start;border-right:0;border-bottom:1px solid var(--ml-line);padding:8px 0;font-size:10px}
+ .market-trust-strip>div:last-child{border:0}
+ .shop-section{width:94%;padding:17px 12px;margin:20px auto 45px}
+ .section-heading .collection-title{font-size:28px}
+ .category-intro{font-size:10px}
+ .shop-tools{gap:8px}
+ .tabs{gap:12px;overflow:auto;white-space:nowrap;padding-bottom:4px}
+ .tabs button{font-size:8px}
+ .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .product-image{aspect-ratio:1/1.12}
+ .product-info{padding:9px}
+ .product-info h3{font-size:10px}
+ .price{font-size:11px}
+ .result-count{font-size:8px;padding:7px}
+}
+@media(min-width:761px){.market-category-rail{display:flex}}
