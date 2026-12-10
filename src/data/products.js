@@ -1,4 +1,6 @@
-// Starter demo catalogue. Replace sample products, prices, stock and images with owner-approved live data before launch.
+// Starter demo catalogue only. Replace sample products, prices, stock and images with owner-approved live data before launch.
+// Pakistani fashion direction: women’s stitched/unstitched lawn, cotton, linen and embroidered suits; men’s shalwar kameez, kurtas and waistcoats.
+// Brand filters are available for Gul Ahmed, Khaadi, Sapphire, Alkaram Studio and J.; list products under those brands only after authenticity is verified.
 export const products = [
  {id:1,name:'Everyday Essential Tee',category:'Men',type:'T-Shirts',brand:'Mayalisha Basics',color:'White',price:1890,old:2290,tag:'FEATURED',tone:'sand',stock:18,sizes:['S','M','L','XL'],description:'A versatile everyday essential with a comfortable fit.',image:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85'},
  {id:2,name:'The Classic Straight Jean',category:'Men',type:'Jeans',brand:'Denim House',color:'Blue',price:4290,old:4990,tag:'NEW',tone:'blue',stock:12,sizes:['30','32','34','36'],description:'A timeless straight-leg denim piece for everyday wear.',image:'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=85'},
