@@ -1,6 +1,6 @@
 # MAYALISHA — Fashion & Beauty Store
 
-Responsive React + Vite storefront for women's wear, men's wear and cosmetics.
+Responsive React + Vite marketplace storefront for Pakistani women's eastern wear, men's eastern wear, beauty, groceries and home essentials.
 
 ## Run locally
 ```bash
@@ -14,7 +14,11 @@ npm run build
 ```
 
 ## Implemented frontend
-- Editorial homepage, responsive navigation and category collections
+- Marketplace homepage, responsive navigation, promotional carousel and category collections
+- Pakistani fashion demo collection: stitched and unstitched lawn/cotton suits, embroidered eastern wear, shalwar kameez, kurtas and waistcoat looks
+- Fashion style-inspiration labels (Gul Ahmed, Khaadi, Sapphire, Alkaram Studio and J.) kept separate from genuine brand attribution
+- Prepared brand filters for verified authentic stock; demo items are labelled MAYALISHA, not falsely attributed to those brands
+- Grocery department retained with pantry demo products
 - Product search across names, brands, descriptions and colours; price, rating, discount and stock filters
 - Direct category and product URLs with browser back/forward support
 - Product detail views with image gallery, descriptions, variants, stock indication and product structured data
@@ -36,7 +40,7 @@ npm run build
 - Sitemap, robots and canonical-route validation in GitHub Actions on every push
 
 ## Important production requirements
-The eight starter catalogue entries are demo content only. Replace their names, images, prices, availability, and stock with approved real store data before launch. Customer ratings are intentionally not prefilled.
+The starter catalogue entries are demo content only, including Pakistani fashion and grocery examples. Replace their names, images, prices, availability, and stock with approved real store data before launch. Fashion inspiration labels do not mean the items are genuine Gul Ahmed, Khaadi, Sapphire, Alkaram Studio or J. merchandise. The listed Pexels fashion photos are free-to-use stock photos; check current license terms before production use. Customer ratings are intentionally not prefilled.
 
 The admin preview, product catalogue and orders currently use the current browser's local storage. They are not shared across devices and are not protected by authentication. Do not use this as a live multi-user commerce backend.
 
