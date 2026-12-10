@@ -13,8 +13,8 @@ if(!siteUrl){
 const slug=value=>String(value||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
 const escapeHtml=value=>String(value??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const categoryDescriptions={
- Women:'Explore everyday outfits, occasion wear and wardrobe favourites curated for modern style.',
- Men:'Discover versatile menswear essentials, casual staples and easy everyday looks.',
+ Women:'Shop Pakistani stitched and unstitched suits, lawn, cotton, linen, embroidered outfits and elegant occasion wear.',
+ Men:'Discover Pakistani eastern wear including shalwar kameez, kurtas, waistcoats and everyday traditional styles.',
  Beauty:'Browse beauty and skincare favourites to build your everyday self-care routine.',
  'Home & Living':'Find thoughtful home accents and practical essentials for comfortable living.',
  'Kitchen & Dining':'Explore useful kitchen and dining finds for everyday meals and moments.',
