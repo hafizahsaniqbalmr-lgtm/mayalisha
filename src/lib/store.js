@@ -1,5 +1,5 @@
 import {
-  addDoc, collection, deleteDoc, doc, getDocs, onSnapshot, orderBy, query,
+  addDoc, collection, deleteDoc, doc, getDoc, onSnapshot, orderBy, query,
   serverTimestamp, setDoc, updateDoc
 } from 'firebase/firestore';
 import { deleteObject, getDownloadURL, ref, uploadBytes } from 'firebase/storage';
@@ -74,6 +74,6 @@ export async function updateOrderStatus(id, status) {
 }
 export async function getAdminProfile(uid) {
   requireFirebase();
-  const snap = await getDocs(query(collection(db, 'admins')));
-  return snap.docs.some((item) => item.id === uid && item.data()?.role === 'admin');
+  const snap = await getDoc(doc(db, 'admins', uid));
+  return snap.exists() && snap.data()?.role === 'admin';
 }
