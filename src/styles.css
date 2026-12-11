@@ -248,6 +248,11 @@ body{background:#f5f4f2;color:var(--ml-ink)}
 .market-content{left:7%;max-width:470px}
 .market-content h2{font-size:clamp(38px,4vw,58px);line-height:1.04}
 .market-content button{background:var(--ml-plum);border-radius:5px;padding:14px 20px}
+/* High-contrast text on plum/dark surfaces */
+.market-content button{color:#fff!important}
+.product-tag{color:#fff!important}
+.quick-add{color:#fff!important}
+.market-content button svg,.quick-add svg{color:currentColor}
 .market-content button:hover{background:var(--ml-plum-dark)}
 .market-controls{right:18px;bottom:16px}
 .market-controls .market-arrows button{border-radius:5px}
