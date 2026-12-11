@@ -17,6 +17,6 @@ export const parseImageList = value => String(value || '').split(/\r?\n/).flatMa
 
 export const csvCell = value => {
   const raw = String(value ?? '');
-  const safe = /^[\\s]*[=+\\-@]/.test(raw) ? "'" + raw : raw;
+  const safe = /^[\s]*[=+\-@]/.test(raw) ? "'" + raw : raw;
   return '"' + safe.replace(/"/g, '""') + '"';
 };
