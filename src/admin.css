@@ -9,3 +9,6 @@
 .inventory-qty:focus{outline:1px solid #9b7774;border-color:#9b7774}
 .stock-ok{display:inline-block;padding:4px 7px;background:#e8efe7;color:#526d51;font-size:9px;font-weight:700;white-space:nowrap}
 @media(max-width:620px){.inventory-qty{width:68px;padding:8px 6px}.admin-table{min-width:610px}}
+
+/* Product editor verification and gallery upload */
+.brand-verify-check{display:flex!important;flex-direction:row!important;align-items:center;gap:9px!important;letter-spacing:0!important;line-height:1.5}.brand-verify-check input{width:auto!important;flex:0 0 auto;accent-color:#8c654b}.brand-verify-check input:disabled{opacity:.45}.product-image-upload input{padding:10px!important;background:#fffdfa}.product-image-upload small{font-size:10px;line-height:1.6;letter-spacing:0;color:#81796f}.product-image-previews{display:flex;gap:10px;flex-wrap:wrap}.product-image-previews img{width:86px;height:104px;object-fit:cover;border:1px solid #e2d9cf;background:#eee8e0}.product-form button:disabled{opacity:.55;cursor:wait}
