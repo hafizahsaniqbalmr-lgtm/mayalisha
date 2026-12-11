@@ -22,6 +22,8 @@ npm run build
 - Product search across names, brands, descriptions and colours; price, rating, discount and stock filters
 - Direct category and product URLs with browser back/forward support
 - Product detail views with image gallery, descriptions, variants, stock indication and product structured data
+- Admin product editor supports up to five image URLs or compressed photo uploads per product
+- Genuine brand filters require an explicit authenticity verification flag; style-inspired items remain separate and are never passed off as official branded stock
 - Dedicated wishlist page and shopping bag persisted in browser local storage
 - Variant selection with separate cart lines for each size or option
 - Quantity controls and stock-aware add-to-bag behaviour
