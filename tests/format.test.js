@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { money, buildWhatsAppOrderMessage } from '../src/utils/format.js';
+import { money, buildWhatsAppOrderMessage, parseImageList } from '../src/utils/format.js';
 
 test('money formats values as Pakistani rupees',()=>{
   assert.match(money(1250),/^Rs\.\s/);
@@ -28,4 +28,13 @@ test('WhatsApp order message can be built without customer details',()=>{
   });
   assert.match(message,/Everyday Tote x 1/);
   assert.doesNotMatch(message,/Customer details:/);
+});
+
+test('image list parser preserves base64 data URLs containing commas',()=>{
+  const dataUrl='data:image/jpeg;base64,QUJDREVGRw==';
+  assert.deepEqual(parseImageList(dataUrl+'\nhttps://example.com/one.jpg'),[dataUrl,'https://example.com/one.jpg']);
+});
+
+test('image list parser supports comma-separated image URLs',()=>{
+  assert.deepEqual(parseImageList('https://example.com/one.jpg, https://example.com/two.jpg'),['https://example.com/one.jpg','https://example.com/two.jpg']);
 });
