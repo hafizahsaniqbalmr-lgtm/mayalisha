@@ -3,7 +3,7 @@ import { dirname } from 'node:path';
 import { products, categories } from '../src/data/products.js';
 import { contentPages } from '../src/data/contentPages.js';
 
-let siteUrl=process.env.SITE_URL||process.env.CF_PAGES_URL||process.env.URL||'';
+let siteUrl=process.env.SITE_URL||'https://mayalisha.pages.dev';
 while(siteUrl.endsWith('/'))siteUrl=siteUrl.slice(0,-1);
 const nl=String.fromCharCode(10);
 if(!siteUrl){
