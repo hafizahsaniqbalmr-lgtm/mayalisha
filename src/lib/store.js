@@ -1,79 +1,83 @@
 import {
-  addDoc, collection, deleteDoc, doc, getDoc, onSnapshot, orderBy, query,
+  addDoc, collection, deleteDoc, doc, getDoc, getDocs, onSnapshot,
   serverTimestamp, setDoc, updateDoc
 } from 'firebase/firestore';
-import { deleteObject, getDownloadURL, ref, uploadBytes } from 'firebase/storage';
-import { db, storage } from './firebase';
+import { db } from './firebase';
 
-const requireFirebase = () => {
-  if (!db || !storage) throw new Error('Firebase is not configured. Add the VITE_FIREBASE_* values first.');
+const requireDb = () => {
+  if (!db) throw new Error('Firebase is not configured. Add the VITE_FIREBASE_* values first.');
 };
 
 export function watchProducts(callback, onError = console.error) {
-  requireFirebase();
-  return onSnapshot(query(collection(db, 'products'), orderBy('createdAt', 'desc')), (snap) => {
+  requireDb();
+  return onSnapshot(collection(db, 'products'), (snap) => {
     callback(snap.docs.map((item) => ({ id: item.id, ...item.data() })));
   }, onError);
 }
 export function watchBanners(callback, onError = console.error) {
-  requireFirebase();
-  return onSnapshot(query(collection(db, 'banners'), orderBy('order', 'asc')), (snap) => {
-    callback(snap.docs.map((item) => ({ id: item.id, ...item.data() })));
+  requireDb();
+  return onSnapshot(collection(db, 'banners'), (snap) => {
+    callback(snap.docs.map((item) => ({ id: item.id, ...item.data() })).sort((a, b) => Number(a.order || 0) - Number(b.order || 0)));
   }, onError);
 }
 export function watchOrders(callback, onError = console.error) {
-  requireFirebase();
-  return onSnapshot(query(collection(db, 'orders'), orderBy('createdAt', 'desc')), (snap) => {
-    callback(snap.docs.map((item) => ({ id: item.id, ...item.data() })));
+  requireDb();
+  return onSnapshot(collection(db, 'orders'), (snap) => {
+    callback(snap.docs.map((item) => ({ id: item.id, ...item.data() })).sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))));
   }, onError);
 }
-async function uploadImages(files, folder) {
-  requireFirebase();
-  const urls = [];
-  for (const [index, file] of files.entries()) {
-    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '-');
-    const path = `${folder}/${Date.now()}-${index}-${safeName}`;
-    const objectRef = ref(storage, path);
-    await uploadBytes(objectRef, file, { contentType: file.type });
-    urls.push({ url: await getDownloadURL(objectRef), path });
-  }
-  return urls;
-}
-export async function saveProduct(product, id, imageFiles = []) {
-  requireFirebase();
-  const uploaded = await uploadImages(imageFiles, 'products');
-  const images = [...(product.images || []), ...uploaded.map((item) => item.url)].slice(0, 5);
-  const payload = { ...product, images, image: images[0] || product.image || '', updatedAt: serverTimestamp() };
-  if (id) await updateDoc(doc(db, 'products', String(id)), payload);
-  else await addDoc(collection(db, 'products'), { ...payload, createdAt: serverTimestamp() });
+export async function saveProduct(product, id) {
+  requireDb();
+  const productId = String(id || product.id || Date.now());
+  const images = (product.images || [product.image]).filter((url) => typeof url === 'string' && /^https:\/\//i.test(url)).slice(0, 5);
+  if (!images.length) throw new Error('Please use at least one HTTPS image URL. Direct image uploads need image hosting configuration.');
+  const payload = { ...product, id: productId, images, image: images[0], updatedAt: serverTimestamp() };
+  await setDoc(doc(db, 'products', productId), { ...payload, createdAt: serverTimestamp() }, { merge: true });
 }
 export async function removeProduct(id) {
-  requireFirebase();
+  requireDb();
   await deleteDoc(doc(db, 'products', String(id)));
 }
-export async function saveBanner(banner, id, imageFile) {
-  requireFirebase();
-  let image = banner.image || '';
-  if (imageFile) image = (await uploadImages([imageFile], 'banners'))[0].url;
-  const payload = { ...banner, image, updatedAt: serverTimestamp() };
-  if (id) await updateDoc(doc(db, 'banners', String(id)), payload);
-  else await addDoc(collection(db, 'banners'), { ...payload, createdAt: serverTimestamp(), order: Date.now() });
+export async function saveBanner(banner, id) {
+  requireDb();
+  if (!/^https:\/\//i.test(banner.image || '')) throw new Error('Please use an HTTPS banner image URL. Direct image uploads need image hosting configuration.');
+  const bannerId = String(id || banner.id || `banner-${Date.now()}`);
+  await setDoc(doc(db, 'banners', bannerId), { ...banner, id: bannerId, order: Number(banner.order || Date.now()), updatedAt: serverTimestamp(), createdAt: serverTimestamp() }, { merge: true });
 }
 export async function removeBanner(id) {
-  requireFirebase();
+  requireDb();
   await deleteDoc(doc(db, 'banners', String(id)));
 }
 export async function createOrder(order) {
-  requireFirebase();
-  const result = await addDoc(collection(db, 'orders'), { ...order, createdAt: serverTimestamp(), status: 'Pending' });
+  requireDb();
+  const result = await addDoc(collection(db, 'orders'), { ...order, date: new Date().toISOString(), createdAt: serverTimestamp(), status: 'Pending' });
   return result.id;
 }
 export async function updateOrderStatus(id, status) {
-  requireFirebase();
+  requireDb();
   await updateDoc(doc(db, 'orders', String(id)), { status, updatedAt: serverTimestamp() });
 }
 export async function getAdminProfile(uid) {
-  requireFirebase();
+  requireDb();
   const snap = await getDoc(doc(db, 'admins', uid));
   return snap.exists() && snap.data()?.role === 'admin';
+}
+export async function seedStoreIfEmpty(products, banners) {
+  requireDb();
+  const [productSnap, bannerSnap] = await Promise.all([getDocs(collection(db, 'products')), getDocs(collection(db, 'banners'))]);
+  if (productSnap.empty) {
+    for (const product of products) {
+      const id = String(product.id || Date.now());
+      const images = (product.images || [product.image]).filter((url) => typeof url === 'string' && /^https:\/\//i.test(url)).slice(0, 5);
+      if (!images.length) continue;
+      await setDoc(doc(db, 'products', id), { ...product, id, images, image: images[0], createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+    }
+  }
+  if (bannerSnap.empty) {
+    for (const [index, banner] of banners.entries()) {
+      if (!/^https:\/\//i.test(banner.image || '')) continue;
+      const id = String(banner.id || `banner-${index}`);
+      await setDoc(doc(db, 'banners', id), { ...banner, id, order: index, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+    }
+  }
 }
