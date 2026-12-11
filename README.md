@@ -19,7 +19,7 @@ npm run build
 - Fashion style-inspiration labels (Gul Ahmed, Khaadi, Sapphire, Alkaram Studio and J.) kept separate from genuine brand attribution
 - Prepared brand filters for verified authentic stock; demo items are labelled MAYALISHA, not falsely attributed to those brands
 - Grocery department retained with pantry demo products
-- Product search across names, brands, descriptions and colours; price, rating, discount and stock filters
+- Product search across names, brands, descriptions and colours; product-type, size, colour, price, rating, discount and stock filters
 - Direct category and product URLs with browser back/forward support
 - Product detail views with image gallery, descriptions, variants, stock indication and product structured data
 - Admin product editor supports up to five image URLs or compressed photo uploads per product
