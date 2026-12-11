@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { products as starterProducts } from './data/products';
 import { contentPages } from './data/contentPages';
-import { money, buildWhatsAppOrderMessage } from './utils/format';
+import { money, buildWhatsAppOrderMessage, parseImageList } from './utils/format';
 import { usePersistentState } from './hooks/usePersistentState';
 import WhatsAppButton from './components/WhatsAppButton';
 import { Search, ShoppingBag, Menu, X, Heart, ArrowRight, SlidersHorizontal, Truck, ShieldCheck, RefreshCw, ChevronDown, Plus, Minus, Trash2, Sparkles, Package, Pencil, Eye, ClipboardList } from 'lucide-react';
@@ -36,7 +36,6 @@ const categoryDescriptions={
 const slugify=value=>String(value||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
 const isHouseBrand=value=>/^(MAYALISHA|Everyday Grocery)/i.test(String(value||''));
 const displayBrand=product=>(product?.brandVerified||isHouseBrand(product?.brand))?product.brand:'MAYALISHA';
-const parseImageList=value=>String(value||'').split(/\r?\n/).flatMap(line=>line.trim().startsWith('data:image/')?[line.trim()]:line.split(',').map(item=>item.trim())).filter(Boolean);
 function App(){
  const [category,setCategory]=useState('All'),[query,setQuery]=useState(''),[cart,setCart]=usePersistentState('mayalisha-cart',[]),[liked,setLiked]=usePersistentState('mayalisha-wishlist',[]),[catalog,setCatalog]=usePersistentState('mayalisha-products-v2',starterProducts),[orders,setOrders]=usePersistentState('mayalisha-orders',[]);
  const [drawer,setDrawer]=useState(false),[mobileMenu,setMobileMenu]=useState(false),[mobileSearchOpen,setMobileSearchOpen]=useState(false),[sort,setSort]=useState('featured'),[notice,setNotice]=useState(''),[page,setPage]=useState('store'),[contentSlug,setContentSlug]=useState(''),[selected,setSelected]=useState(null),[selectedVariant,setSelectedVariant]=useState(''),[returnPath,setReturnPath]=useState('/'),[checkoutOpen,setCheckoutOpen]=useState(false),[customer,setCustomer]=useState({name:'',phone:'',city:'Karachi',address:'',notes:''}),[form,setForm]=useState(blankProduct),[editing,setEditing]=useState(null),[productImageBusy,setProductImageBusy]=useState(false),[adminTab,setAdminTab]=useState('products'),[banners,setBanners]=usePersistentState('mayalisha-banners-v2',defaultBanners),[bannerForm,setBannerForm]=useState(blankBanner),[editingBanner,setEditingBanner]=useState(null),[bannerBusy,setBannerBusy]=useState(false);
