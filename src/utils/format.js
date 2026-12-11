@@ -14,3 +14,9 @@ export const buildWhatsAppOrderMessage = ({ items, total, customer }) => {
 };
 
 export const parseImageList = value => String(value || '').split(/\r?\n/).flatMap(line => line.trim().startsWith('data:image/') ? [line.trim()] : line.split(',').map(item => item.trim())).filter(Boolean);
+
+export const csvCell = value => {
+  const raw = String(value ?? '');
+  const safe = /^[\\s]*[=+\\-@]/.test(raw) ? "'" + raw : raw;
+  return '"' + safe.replace(/"/g, '""') + '"';
+};
