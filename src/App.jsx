@@ -97,7 +97,7 @@ function App(){
   window.addEventListener('keydown',handleEscape);
   return()=>window.removeEventListener('keydown',handleEscape);
  },[selected,checkoutOpen,drawer]);
- useEffect(()=>{if(saleSlides.length<2)return;const timer=window.setInterval(()=>setActiveSale(i=>(i+1)%saleSlides.length),5200);return()=>window.clearInterval(timer)},[saleSlides.length]);
+ useEffect(()=>{if(saleSlides.length<2||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;const timer=window.setInterval(()=>setActiveSale(i=>(i+1)%saleSlides.length),5200);return()=>window.clearInterval(timer)},[saleSlides.length]);
  useEffect(()=>{if(activeSale>=saleSlides.length)setActiveSale(0)},[activeSale,saleSlides.length]);
  const beginBannerEdit=b=>{setBannerForm({...b});setEditingBanner(b.id);setAdminTab('banner-editor')};
  const saveBanner=e=>{e.preventDefault();if(!bannerForm.image){toast('Please add a banner image URL or upload an image');return;}if(!/^https?:\/\//i.test(bannerForm.image)&&!/^data:image\/(png|jpe?g|webp|gif);base64,/i.test(bannerForm.image)){toast('Use a secure image URL or upload a supported image');return;}const item={...bannerForm,id:editingBanner||'banner-'+Date.now()};setBanners(old=>editingBanner?old.map(x=>x.id===editingBanner?item:x):[...old,item]);setBannerForm(blankBanner);setEditingBanner(null);setAdminTab('banners');toast(editingBanner?'Banner updated':'Banner added to slider');};
