@@ -20,19 +20,9 @@ const departments=['All','For Men','For Women','Fashion Accessories'];
 const accessorySubcategories=['Skin Care','Perfumes','Bags','Jewellery','Sandals','Slippers'];
 const featuredBrandFilters=['Gul Ahmed','Khaadi','Sapphire','Alkaram Studio','J.'];
 const categoryDescriptions={
- Women:'Shop Pakistani stitched and unstitched suits, lawn, cotton, linen, embroidered outfits and elegant occasion wear.',
- Men:'Discover Pakistani eastern wear including shalwar kameez, kurtas, waistcoats and everyday traditional styles.',
- Beauty:'Browse beauty and skincare favourites to build your everyday self-care routine.',
- 'Home & Living':'Find thoughtful home accents and practical essentials for comfortable living.',
- 'Kitchen & Dining':'Explore useful kitchen and dining finds for everyday meals and moments.',
- 'Home Appliances':'Browse practical home appliances selected for everyday convenience.',
- 'Baby & Kids':'Discover useful picks and everyday essentials for little ones and growing families.',
- 'Toys & Games':'Explore playful toys and games for fun, learning and family time.',
- 'Sports & Outdoors':'Find useful gear and accessories for active days and outdoor plans.',
- 'Fashion Accessories':'Complete your look with bags, accessories and everyday finishing touches.',
- Travel:'Explore practical travel essentials and accessories for your next journey.',
- 'Office & Stationery':'Browse stationery and desk essentials for work, study and planning.',
- Grocery:'Discover everyday household and grocery essentials.'
+ 'For Women':'Shop Pakistani stitched and unstitched suits, lawn, cotton, linen, embroidered outfits and elegant occasion wear.',
+ 'For Men':'Discover Pakistani eastern wear including shalwar kameez, kurtas, waistcoats and everyday traditional styles.',
+ 'Fashion Accessories':'Explore skin care, perfumes, bags, jewellery, sandals and slippers to complete your look.'
 };
 const slugify=value=>String(value||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
 const isHouseBrand=value=>/^(MAYALISHA|Everyday Grocery)/i.test(String(value||''));
