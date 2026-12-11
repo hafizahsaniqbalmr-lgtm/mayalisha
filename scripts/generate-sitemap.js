@@ -11,6 +11,7 @@ if(!siteUrl){
   process.exit(0);
 }
 const slug=value=>String(value||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
+const isHouseBrand=value=>/^(MAYALISHA|Everyday Grocery)/i.test(String(value||''));
 const escapeHtml=value=>String(value??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const categoryDescriptions={
  Women:'Shop Pakistani stitched and unstitched suits, lawn, cotton, linen, embroidered outfits and elegant occasion wear.',
@@ -116,7 +117,7 @@ for(const product of products){
  html=setMeta(html,'name','twitter:description',description);
  html=setMeta(html,'name','twitter:image',image);
  html=html.replace('</head>','<link rel="canonical" href="'+escapeHtml(siteUrl+path)+'" />'+nl+'  </head>');
- const schema={'@context':'https://schema.org','@type':'Product',name:product.name,description,image:product.images||[image],sku:String(product.id),brand:product.brand?{'@type':'Brand',name:product.brand}:undefined,offers:{'@type':'Offer',price:Number(product.price),priceCurrency:'PKR',availability:Number(product.stock)>0?'https://schema.org/InStock':'https://schema.org/OutOfStock',url:siteUrl+path}};
+ const schema={'@context':'https://schema.org','@type':'Product',name:product.name,description,image:product.images||[image],sku:String(product.id),brand:product.brand&&(product.brandVerified||isHouseBrand(product.brand))?{'@type':'Brand',name:product.brand}:undefined,offers:{'@type':'Offer',price:Number(product.price),priceCurrency:'PKR',availability:Number(product.stock)>0?'https://schema.org/InStock':'https://schema.org/OutOfStock',url:siteUrl+path}};
  html=html.replace('</head>','<script type="application/ld+json">'+JSON.stringify(schema)+'</script>'+nl+'</head>');
  const breadcrumbs={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:siteUrl},{'@type':'ListItem',position:2,name:product.category,item:siteUrl+'/category/'+slug(product.category)},{'@type':'ListItem',position:3,name:product.name,item:siteUrl+path}]};
  html=html.replace('</head>','<script type="application/ld+json">'+JSON.stringify(breadcrumbs)+'</script>'+nl+'</head>');
