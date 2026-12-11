@@ -30,7 +30,7 @@ export async function saveProduct(product, id) {
   requireDb();
   const productId = String(id || product.id || Date.now());
   const images = (product.images || [product.image]).filter((url) => typeof url === 'string' && /^https:\/\//i.test(url)).slice(0, 5);
-  if (!images.length) throw new Error('Please use at least one HTTPS image URL. Direct image uploads need image hosting configuration.');
+  if (!images.length) throw new Error('Please upload at least one image to Cloudinary or provide an HTTPS image URL.');
   const payload = { ...product, id: productId, images, image: images[0], updatedAt: serverTimestamp() };
   await setDoc(doc(db, 'products', productId), { ...payload, createdAt: serverTimestamp() }, { merge: true });
 }
@@ -40,7 +40,7 @@ export async function removeProduct(id) {
 }
 export async function saveBanner(banner, id) {
   requireDb();
-  if (!/^https:\/\//i.test(banner.image || '')) throw new Error('Please use an HTTPS banner image URL. Direct image uploads need image hosting configuration.');
+  if (!/^https:\/\//i.test(banner.image || '')) throw new Error('Please upload a banner to Cloudinary or provide an HTTPS image URL.');
   const bannerId = String(id || banner.id || `banner-${Date.now()}`);
   await setDoc(doc(db, 'banners', bannerId), { ...banner, id: bannerId, order: Number(banner.order || Date.now()), updatedAt: serverTimestamp(), createdAt: serverTimestamp() }, { merge: true });
 }
