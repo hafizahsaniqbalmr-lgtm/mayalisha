@@ -234,6 +234,7 @@ body{background:#f5f4f2;color:var(--ml-ink)}
 .bag-btn i,.wishlist-header-btn i{background:var(--ml-plum)}
 .market-home-layout{width:min(1440px,93%);margin:22px auto 0;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:stretch}
 .market-category-rail{background:#fff;border:1px solid var(--ml-line);border-radius:8px;padding:15px 0;display:flex;flex-direction:column;min-height:390px}
+@media(min-width:761px){.market-category-rail{max-height:390px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#d8c8cf transparent}}
 .rail-heading{padding:5px 18px 14px;font-size:11px;font-weight:800;letter-spacing:1px;color:var(--ml-plum);border-bottom:1px solid #f0ebed}
 .market-category-rail>button{display:grid;grid-template-columns:25px 1fr 15px;align-items:center;gap:9px;text-align:left;border:0;background:#fff;padding:10px 17px;color:#51464c;font-size:12px;transition:.18s}
 .market-category-rail>button:hover{background:#f8f2f5;color:var(--ml-plum);padding-left:21px}
