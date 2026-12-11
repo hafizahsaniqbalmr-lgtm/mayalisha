@@ -82,7 +82,7 @@ function App(){
   const twitterDescription=document.querySelector('meta[name="twitter:description"]');if(twitterDescription)twitterDescription.setAttribute('content',description);
   let ogUrl=document.querySelector('meta[property="og:url"]');if(!ogUrl){ogUrl=document.createElement('meta');ogUrl.setAttribute('property','og:url');document.head.appendChild(ogUrl);}ogUrl.setAttribute('content',window.location.origin+window.location.pathname);
   const ogType=document.querySelector('meta[property="og:type"]');if(ogType)ogType.setAttribute('content',product?'product':'website');
-  const defaultShareImage='https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85';
+  const defaultShareImage='https://images.pexels.com/photos/31874456/pexels-photo-31874456/free-photo-of-elegant-pakistani-fashion-model-in-traditional-attire.jpeg?auto=compress&dpr=1&h=750&w=1260';
   const ogImage=document.querySelector('meta[property="og:image"]');if(ogImage)ogImage.setAttribute('content',product?.image||defaultShareImage);
   const twitterImage=document.querySelector('meta[name="twitter:image"]');if(twitterImage)twitterImage.setAttribute('content',product?.image||defaultShareImage);
   let canonical=document.querySelector('link[rel="canonical"]');if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.appendChild(canonical);}canonical.href=window.location.origin+window.location.pathname;
