@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { money, buildWhatsAppOrderMessage, parseImageList } from '../src/utils/format.js';
+import { money, buildWhatsAppOrderMessage, parseImageList, csvCell } from '../src/utils/format.js';
 
 test('money formats values as Pakistani rupees',()=>{
   assert.match(money(1250),/^Rs\.\s/);
@@ -37,4 +37,11 @@ test('image list parser preserves base64 data URLs containing commas',()=>{
 
 test('image list parser supports comma-separated image URLs',()=>{
   assert.deepEqual(parseImageList('https://example.com/one.jpg, https://example.com/two.jpg'),['https://example.com/one.jpg','https://example.com/two.jpg']);
+});
+
+test('CSV cells neutralise spreadsheet formula prefixes',()=>{
+  assert.equal(csvCell('=1+1'),"\"'=1+1\"");
+  assert.equal(csvCell('  @SUM(A1:A2)'),"\"'  @SUM(A1:A2)\"");
+  assert.equal(csvCell('Plain, value'), '"Plain, value"');
+  assert.equal(csvCell('A "quoted" value'), '"A ""quoted"" value"');
 });
