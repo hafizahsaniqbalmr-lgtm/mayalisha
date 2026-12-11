@@ -2,7 +2,7 @@ import { access, readFile } from 'node:fs/promises';
 import { products, categories } from '../src/data/products.js';
 import { contentPages } from '../src/data/contentPages.js';
 
-const siteUrl=(process.env.SITE_URL||process.env.CF_PAGES_URL||process.env.URL||'').replace(/\/+$/,'');
+const siteUrl=(process.env.SITE_URL||'https://mayalisha.pages.dev').replace(/\/+$/,'');
 if(!siteUrl)throw new Error('SITE_URL must be set before validating the production build.');
 const slug=value=>String(value||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
 const categoryList=categories.filter(x=>x!=='All'&&products.some(p=>p.category===x));
