@@ -12,3 +12,5 @@ export const buildWhatsAppOrderMessage = ({ items, total, customer }) => {
     'Please confirm availability and delivery charges.'
   ].join('\n');
 };
+
+export const parseImageList = value => String(value || '').split(/\r?\n/).flatMap(line => line.trim().startsWith('data:image/') ? [line.trim()] : line.split(',').map(item => item.trim())).filter(Boolean);
