@@ -350,3 +350,58 @@ body{background:#f5f4f2;color:var(--ml-ink)}
 
 /* Respect reduced-motion preferences throughout the storefront */
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* MAYALISHA final hero banner: full-bleed wide artwork, no split sidebar layout */
+.market-home-layout{
+  display:flex!important;
+  flex-direction:column!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0 auto!important;
+  gap:0!important;
+}
+.market-slider{
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:3 / 1;
+  margin:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:#f3ece9;
+}
+.market-track,.market-slide{height:100%!important;min-height:0!important}
+.market-slide{aspect-ratio:3 / 1;flex-basis:100%}
+.market-photo{width:100%;height:100%;object-fit:cover;object-position:center center}
+.market-image-only .market-photo{object-fit:cover;object-position:center center}
+.market-image-only .market-shade{display:none}
+.market-content{left:0;max-width:min(48%,620px);padding:32px 0 32px 7%}
+.market-content h2{font-size:clamp(30px,4.2vw,58px);line-height:1.06;margin:12px 0}
+.market-content .market-description{max-width:420px;line-height:1.65}
+.market-controls{z-index:5}
+.market-category-rail{
+  width:min(1440px,93%);
+  min-height:0!important;
+  max-height:none!important;
+  margin:18px auto 0;
+  border-radius:8px;
+}
+@media(max-width:760px){
+  .market-slider{aspect-ratio:3 / 1;min-height:0!important}
+  .market-slide{height:100%!important;aspect-ratio:3 / 1}
+  .market-content{max-width:64%;padding:12px 0 12px 5%;left:0;right:auto}
+  .market-content h2{font-size:clamp(16px,4.7vw,30px);margin:5px 0}
+  .market-eyebrow{font-size:6px;letter-spacing:1px;margin-bottom:5px}
+  .market-tag{font-size:6px;margin-bottom:4px}
+  .market-description{font-size:7px;line-height:1.3;margin:4px 0 7px;max-width:190px}
+  .market-content button{font-size:6px;padding:6px 8px;gap:5px}
+  .market-content button svg{width:10px;height:10px}
+  .market-side-note{display:none}
+  .market-controls{right:8px;bottom:6px;gap:7px}
+  .market-controls .market-arrows button{width:25px;height:25px}
+  .market-category-rail{order:2;width:94%;margin:10px auto 0}
+}
+@media(prefers-reduced-motion:reduce){
+  .market-track{transition:none!important}
+}
