@@ -405,3 +405,8 @@ body{background:#f5f4f2;color:var(--ml-ink)}
 @media(prefers-reduced-motion:reduce){
   .market-track{transition:none!important}
 }
+
+
+/* MAYALISHA banner controls: remove dark bottom overlay */
+.market-controls{background:transparent!important;}
+.market-image-only .market-controls{background:transparent!important;}
