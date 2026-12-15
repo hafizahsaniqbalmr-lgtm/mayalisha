@@ -74,19 +74,19 @@ export default function SocialCards({ cards = [], onCardClick }) {
       const wasVisible = previous.current.has(index);
       if (slot !== undefined) {
         const p = config(slot);
-        const target = { x: p.x * mult + "rem", y: p.y * hm + "rem", rotation: p.rot, scale: p.scale, opacity: 1, zIndex: p.zIndex };
+        const target = { xPercent: -50, yPercent: -50, x: p.x * mult + "rem", y: p.y * hm + "rem", rotation: p.rot, scale: p.scale, opacity: 1, zIndex: p.zIndex };
         if (first) {
-          gsap.set(el, { x: 0, y: 12 * hm + "rem", rotation: 0, scale: .5, opacity: 0 });
+          gsap.set(el, { xPercent: -50, yPercent: -50, x: 0, y: 12 * hm + "rem", rotation: 0, scale: .5, opacity: 0 });
           gsap.to(el, { ...target, duration: 1.15, ease: "elastic.out(1.05,.78)", delay: .16 + slot * .055, onComplete: done });
         } else if (!wasVisible) {
           const x = direction.current === "right" ? 40 : -40;
-          gsap.set(el, { x: x + "rem", y: p.y * hm + "rem", rotation: x > 0 ? 30 : -30, scale: .5, opacity: 0 });
+          gsap.set(el, { xPercent: -50, yPercent: -50, x: x + "rem", y: p.y * hm + "rem", rotation: x > 0 ? 30 : -30, scale: .5, opacity: 0 });
           gsap.to(el, { ...target, duration: .58, ease: "power2.out", onComplete: done });
         } else gsap.to(el, { ...target, duration: .5, ease: "power2.out", onComplete: done });
       } else if (wasVisible) {
         const x = direction.current === "right" ? -40 : 40;
         gsap.to(el, { x: x + "rem", opacity: 0, scale: .5, rotation: x > 0 ? 30 : -30, duration: .38, ease: "power2.in", zIndex: 0 });
-      } else if (first) gsap.set(el, { opacity: 0, scale: .3, x: 0, y: 0, zIndex: 0 });
+      } else if (first) gsap.set(el, { opacity: 0, scale: .3, xPercent: -50, yPercent: -50, x: 0, y: 0, zIndex: 0 });
     });
     previous.current = new Set(map.keys());
 
@@ -108,7 +108,7 @@ export default function SocialCards({ cards = [], onCardClick }) {
           else { x += push * responsive(window.innerWidth); rot += 3 / (distance + 1); }
         }
       } else delay = Math.abs(s - middle) * .02;
-      gsap.to(el, { x: x + "rem", y: y + "rem", rotation: rot, scale, duration: .5, delay, ease: "elastic.out(1,.75)", overwrite: "auto" });
+      gsap.to(el, { xPercent: -50, yPercent: -50, x: x + "rem", y: y + "rem", rotation: rot, scale, duration: .5, delay, ease: "elastic.out(1,.75)", overwrite: "auto" });
       gsap.set(el, { zIndex: p.zIndex });
     });
     const handlers = entries.map(({ el, slot }) => {
