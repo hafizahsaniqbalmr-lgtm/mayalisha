@@ -11,7 +11,7 @@ if(!siteUrl){
   process.exit(0);
 }
 const slug=value=>String(value||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
-const isHouseBrand=value=>/^(MAYALISHA|Everyday Grocery)/i.test(String(value||''));
+const isHouseBrand=value=>/^(MAYALISHA STORE|Everyday Grocery)/i.test(String(value||''));
 const escapeHtml=value=>String(value??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const categoryDescriptions={
  Women:'Shop Pakistani stitched and unstitched suits, lawn, cotton, linen, embroidered outfits and elegant occasion wear.',
@@ -50,9 +50,9 @@ const writeRoute=async(path,html)=>{
 };
 
 const privateRoutes=[
- {path:'/wishlist',title:'Your Wishlist | MAYALISHA',description:'Your saved MAYALISHA products.'},
- {path:'/admin-login',title:'Admin Sign In | MAYALISHA',description:'Authorised MAYALISHA store administration access.'},
- {path:'/admin',title:'Store Admin Preview | MAYALISHA',description:'Private local store management preview.'}
+ {path:'/wishlist',title:'Your Wishlist | MAYALISHA STORE',description:'Your saved MAYALISHA STORE products.'},
+ {path:'/admin-login',title:'Admin Sign In | MAYALISHA STORE',description:'Authorised MAYALISHA STORE store administration access.'},
+ {path:'/admin',title:'Store Admin Preview | MAYALISHA STORE',description:'Private local store management preview.'}
 ];
 for(const route of privateRoutes){
  let html=setTitle(template,route.title);
@@ -63,8 +63,8 @@ for(const route of privateRoutes){
 
 for(const category of categories.filter(x=>x!=='All'&&products.some(p=>p.category===x))){
  const path='/category/'+slug(category);
- const title='Shop '+category+' in Pakistan | MAYALISHA';
- const description=categoryDescriptions[category]||'Explore the MAYALISHA collection and discover everyday favourites.';
+ const title='Shop '+category+' in Pakistan | MAYALISHA STORE';
+ const description=categoryDescriptions[category]||'Explore the MAYALISHA STORE collection and discover everyday favourites.';
  let html=setTitle(template,title);
  html=setMeta(html,'name','description',description);
  html=setMeta(html,'property','og:title',title);
@@ -74,7 +74,7 @@ for(const category of categories.filter(x=>x!=='All'&&products.some(p=>p.categor
  html=setMeta(html,'name','twitter:title',title);
  html=setMeta(html,'name','twitter:description',description);
  html=html.replace('</head>','<link rel="canonical" href="'+escapeHtml(siteUrl+path)+'" />'+nl+'  </head>');
- const schema={'@context':'https://schema.org','@type':'CollectionPage',name:title,description,url:siteUrl+path,'isPartOf':{'@type':'WebSite',name:'MAYALISHA',url:siteUrl}};
+ const schema={'@context':'https://schema.org','@type':'CollectionPage',name:title,description,url:siteUrl+path,'isPartOf':{'@type':'WebSite',name:'MAYALISHA STORE',url:siteUrl}};
  html=html.replace('</head>','<script type="application/ld+json">'+JSON.stringify(schema)+'</script>'+nl+'</head>');
  const breadcrumbs={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:siteUrl},{'@type':'ListItem',position:2,name:category,item:siteUrl+path}]};
  html=html.replace('</head>','<script type="application/ld+json">'+JSON.stringify(breadcrumbs)+'</script>'+nl+'</head>');
@@ -94,7 +94,7 @@ for(const page of contentPages){
  html=setMeta(html,'name','twitter:title',title);
  html=setMeta(html,'name','twitter:description',description);
  html=html.replace('</head>','<link rel="canonical" href="'+escapeHtml(siteUrl+path)+'" />'+nl+'  </head>');
- const schema={'@context':'https://schema.org','@type':'WebPage',name:title,description,url:siteUrl+path,'isPartOf':{'@type':'WebSite',name:'MAYALISHA',url:siteUrl}};
+ const schema={'@context':'https://schema.org','@type':'WebPage',name:title,description,url:siteUrl+path,'isPartOf':{'@type':'WebSite',name:'MAYALISHA STORE',url:siteUrl}};
  html=html.replace('</head>','<script type="application/ld+json">'+JSON.stringify(schema)+'</script>'+nl+'</head>');
  const breadcrumbs={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:siteUrl},{'@type':'ListItem',position:2,name:page.title,item:siteUrl+path}]};
  html=html.replace('</head>','<script type="application/ld+json">'+JSON.stringify(breadcrumbs)+'</script>'+nl+'</head>');
@@ -103,8 +103,8 @@ for(const page of contentPages){
 
 for(const product of products){
  const path='/product/'+slug(product.name)+'-'+product.id;
- const title=product.name+' | MAYALISHA';
- const description=product.description||'Shop '+product.name+' at MAYALISHA. Check price, availability and delivery across Pakistan.';
+ const title=product.name+' | MAYALISHA STORE';
+ const description=product.description||'Shop '+product.name+' at MAYALISHA STORE. Check price, availability and delivery across Pakistan.';
  const image=product.image||'';
  let html=setTitle(template,title);
  html=setMeta(html,'name','description',description);
