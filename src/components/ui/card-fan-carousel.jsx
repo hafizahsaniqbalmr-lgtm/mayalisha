@@ -56,8 +56,8 @@ export default function SocialCards({ cards = [], onCardClick }) {
 
   // Hands-free carousel: advance automatically after each transition settles.
   useEffect(() => {
-    if (total < 2 || !entered.current) return;
-    const timer = window.setTimeout(() => cycle("right"), 2600);
+    if (total < 2) return;
+    const timer = window.setTimeout(() => cycle("right"), 3200);
     return () => window.clearTimeout(timer);
   }, [center, total, cycle]);
 
