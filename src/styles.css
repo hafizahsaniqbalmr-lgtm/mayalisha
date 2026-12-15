@@ -531,3 +531,23 @@ body{background:#f5f4f2;color:var(--ml-ink)}
 .editorial-experience .mx-marquee:hover .mx-marquee-track{animation-play-state:paused}
 @media(max-width:760px){.editorial-experience .mx-motion-ready{transform:translate3d(0,30px,0) scale(.99);filter:blur(3px)}.editorial-experience .mx-collection.mx-motion-ready{transform:translate3d(0,38px,0) scale(.98)}}
 @media(prefers-reduced-motion:reduce){.editorial-experience .mx-motion-ready,.editorial-experience .mx-collection.mx-motion-ready,.editorial-experience .mx-feature-image.mx-motion-ready,.editorial-experience .mx-manifesto-image.mx-motion-ready{opacity:1;transform:none;filter:none;clip-path:none;transition:none}.editorial-experience .mx-collection img,.editorial-experience .mx-feature-image img,.editorial-experience .mx-manifesto-image img,.editorial-experience .mx-pick-image img{transform:none;transition:none}}
+
+
+/* MAYALISHA animated bridge between the live product carousel and campaign banner */
+.mayalisha-motion-interlude{position:relative;overflow:hidden;isolation:isolate;min-height:clamp(230px,31vw,340px);margin:clamp(20px,4vw,48px) auto clamp(34px,6vw,76px);padding:clamp(35px,6vw,68px) 18px 24px;text-align:center;background:linear-gradient(115deg,#f8eee9 0%,#fffaf6 42%,#f0e3dc 100%);border-top:1px solid #eadbd4;border-bottom:1px solid #eadbd4}
+.motion-kicker{display:block;color:#9b7776;font-size:10px;letter-spacing:4px;font-weight:700;animation:motionKicker 3s ease-in-out infinite}
+.motion-wordmark{position:relative;z-index:1;margin:13px auto 12px;font-family:Georgia,serif;font-size:clamp(34px,7vw,68px);line-height:1.1;color:#292320;animation:motionWord 5s ease-in-out infinite}
+.motion-wordmark em{font-weight:400;color:#a9797d}
+.mayalisha-motion-interlude p{position:relative;z-index:1;color:#887c76;font-size:13px;letter-spacing:.3px;animation:motionFade 2.2s ease-in-out infinite alternate}
+.motion-marquee{position:relative;z-index:1;overflow:hidden;margin:22px -18px 0;padding:12px 0;border-top:1px solid #ddc9c1;border-bottom:1px solid #ddc9c1;background:#fff8}
+.motion-marquee-track{display:flex;width:max-content;gap:42px;align-items:center;animation:motionMarquee 23s linear infinite}
+.motion-marquee-track span{white-space:nowrap;color:#74565a;font-size:10px;letter-spacing:2.6px;font-weight:700}
+.motion-orbit{position:absolute;z-index:-1;left:50%;top:45%;width:clamp(180px,30vw,300px);aspect-ratio:1;border:1px solid #cda9a044;border-radius:50%;transform:translate(-50%,-50%);animation:motionOrbit 13s linear infinite}
+.motion-orbit-two{width:clamp(250px,42vw,420px);border-style:dashed;animation-direction:reverse;animation-duration:22s}
+@keyframes motionKicker{0%,100%{letter-spacing:3px;opacity:.65}50%{letter-spacing:5px;opacity:1}}
+@keyframes motionWord{0%,100%{transform:translateY(0);text-shadow:0 0 0 #b78c8c00}50%{transform:translateY(-6px);text-shadow:0 12px 30px #b78c8c33}}
+@keyframes motionFade{from{opacity:.58}to{opacity:1}}
+@keyframes motionMarquee{to{transform:translateX(-50%)}}
+@keyframes motionOrbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@media(max-width:600px){.mayalisha-motion-interlude{min-height:220px;margin:18px auto 34px;padding:34px 12px 20px}.motion-marquee{margin-left:-12px;margin-right:-12px}.motion-marquee-track{gap:28px}.motion-marquee-track span{font-size:9px;letter-spacing:1.8px}}
+@media(prefers-reduced-motion:reduce){.motion-kicker,.motion-wordmark,.mayalisha-motion-interlude p,.motion-marquee-track,.motion-orbit{animation:none}}
