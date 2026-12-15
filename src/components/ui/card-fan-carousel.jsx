@@ -38,12 +38,6 @@ export default function SocialCards({ cards = [], onCardClick }) {
   const total = cards.length;
   const paginate = total > MAX_VISIBLE;
 
-  // Hands-free carousel: advance automatically after each transition settles.
-  useEffect(() => {
-    if (total < 2 || !entered.current) return;
-    const timer = window.setTimeout(() => cycle("right"), 2600);
-    return () => window.clearTimeout(timer);
-  }, [center, total, cycle]);
 
   const visibleMap = useCallback(index => {
     const map = new Map();
@@ -59,6 +53,13 @@ export default function SocialCards({ cards = [], onCardClick }) {
     direction.current = dir;
     setCenter(v => (v + (dir === "right" ? 1 : total - 1)) % total);
   }, [paginate, total]);
+
+  // Hands-free carousel: advance automatically after each transition settles.
+  useEffect(() => {
+    if (total < 2 || !entered.current) return;
+    const timer = window.setTimeout(() => cycle("right"), 2600);
+    return () => window.clearTimeout(timer);
+  }, [center, total, cycle]);
 
   useEffect(() => {
     const container = containerRef.current;
