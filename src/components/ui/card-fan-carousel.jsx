@@ -32,19 +32,21 @@ export default function SocialCards({ cards = [], onCardClick }) {
   const entered = useRef(false);
   const direction = useRef(null);
   const previous = useRef(new Set());
+  const touchStartX = useRef(null);
   const [center, setCenter] = useState(Math.min(HALF, Math.max(0, cards.length >> 1)));
   const total = cards.length;
   const paginate = total > MAX_VISIBLE;
 
   const visibleMap = useCallback(index => {
     const map = new Map();
-    if (!paginate) cards.forEach((_, i) => map.set(i, i));
-    else for (let slot = 0; slot < MAX_VISIBLE; slot++) map.set((index + slot - HALF + total) % total, slot);
+    const visibleCount = Math.min(MAX_VISIBLE, total);
+    const middle = visibleCount >> 1;
+    for (let slot = 0; slot < visibleCount; slot++) map.set((index + slot - middle + total) % total, slot);
     return map;
   }, [cards, paginate, total]);
 
   const cycle = useCallback(dir => {
-    if (animating.current || !paginate) return;
+    if (animating.current || total < 2) return;
     animating.current = true;
     direction.current = dir;
     setCenter(v => (v + (dir === "right" ? 1 : total - 1)) % total);
@@ -58,7 +60,7 @@ export default function SocialCards({ cards = [], onCardClick }) {
     const first = !entered.current;
     const mult = responsive(window.innerWidth);
     const hm = heightScale(window.innerWidth);
-    const count = paginate ? MAX_VISIBLE : total;
+    const count = Math.min(MAX_VISIBLE, total);
     const config = slot => slotConfig(count, slot);
     let completed = 0;
     const visibleCount = map.size;
@@ -139,13 +141,13 @@ export default function SocialCards({ cards = [], onCardClick }) {
 
   if (!total) return null;
   return <section className="mayalisha-fan-section" aria-label="Featured products">
-    <div className="fan-heading"><span>THE MAYALISHA EDIT</span><h2>Find your <em>favourite.</em></h2><p>A closer look at pieces worth discovering.</p></div>
-    <div className="fan-stage-wrap"><div ref={containerRef} className="fan-layout">
+    <div className="fan-heading"><span>THE MAYALISHA EDIT</span><h2>Find your <em>favourite.</em></h2><p>A closer look at pieces worth discovering.</p><small className="fan-swipe-hint">SWIPE TO EXPLORE</small></div>
+    <div className="fan-stage-wrap"><div ref={containerRef} className="fan-layout" onTouchStart={e => { touchStartX.current = e.touches[0].clientX; }} onTouchEnd={e => { if (touchStartX.current === null) return; const delta = e.changedTouches[0].clientX - touchStartX.current; touchStartX.current = null; if (Math.abs(delta) > 35) cycle(delta < 0 ? "right" : "left"); }}>
       {cards.map((card, index) => <button type="button" key={card.id ?? index} className="fan-card" aria-label={"View " + (card.alt || "featured product")} onClick={() => onCardClick?.(card.product)}>
         <span className="fan-card-image"><img src={card.imgUrl} loading="lazy" alt={card.alt || "MAYALISHA product"} onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = "/product-placeholder.svg"; }}/></span>
         <span className="fan-card-caption">{card.alt}</span>
       </button>)}
     </div></div>
-    {paginate && <div className="fan-controls"><button onClick={() => cycle("left")} aria-label="Previous products">‹</button><span>{String(center + 1).padStart(2,"0")} / {String(total).padStart(2,"0")}</span><button onClick={() => cycle("right")} aria-label="Next products">›</button></div>}
+    {total > 1 && <div className="fan-controls"><button onClick={() => cycle("left")} aria-label="Previous products">‹</button><span>{String(center + 1).padStart(2,"0")} / {String(total).padStart(2,"0")}</span><button onClick={() => cycle("right")} aria-label="Next products">›</button></div>}
   </section>;
 }
