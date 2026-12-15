@@ -33,6 +33,7 @@ export default function SocialCards({ cards = [], onCardClick }) {
   const direction = useRef(null);
   const previous = useRef(new Set());
   const touchStartX = useRef(null);
+  const suppressClick = useRef(false);
   const [center, setCenter] = useState(Math.min(HALF, Math.max(0, cards.length >> 1)));
   const total = cards.length;
   const paginate = total > MAX_VISIBLE;
@@ -142,8 +143,8 @@ export default function SocialCards({ cards = [], onCardClick }) {
   if (!total) return null;
   return <section className="mayalisha-fan-section" aria-label="Featured products">
     <div className="fan-heading"><span>THE MAYALISHA EDIT</span><h2>Find your <em>favourite.</em></h2><p>A closer look at pieces worth discovering.</p><small className="fan-swipe-hint">SWIPE TO EXPLORE</small></div>
-    <div className="fan-stage-wrap"><div ref={containerRef} className="fan-layout" onTouchStart={e => { touchStartX.current = e.touches[0].clientX; }} onTouchEnd={e => { if (touchStartX.current === null) return; const delta = e.changedTouches[0].clientX - touchStartX.current; touchStartX.current = null; if (Math.abs(delta) > 35) cycle(delta < 0 ? "right" : "left"); }}>
-      {cards.map((card, index) => <button type="button" key={card.id ?? index} className="fan-card" aria-label={"View " + (card.alt || "featured product")} onClick={() => onCardClick?.(card.product)}>
+    <div className="fan-stage-wrap"><div ref={containerRef} className="fan-layout" onTouchStart={e => { touchStartX.current = e.touches[0].clientX; }} onTouchEnd={e => { if (touchStartX.current === null) return; const delta = e.changedTouches[0].clientX - touchStartX.current; touchStartX.current = null; if (Math.abs(delta) > 35) { suppressClick.current = true; cycle(delta < 0 ? "right" : "left"); } }}>
+      {cards.map((card, index) => <button type="button" key={card.id ?? index} className="fan-card" aria-label={"View " + (card.alt || "featured product")} onClick={() => { if (suppressClick.current) { suppressClick.current = false; return; } onCardClick?.(card.product); }}>
         <span className="fan-card-image"><img src={card.imgUrl} loading="lazy" alt={card.alt || "MAYALISHA product"} onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = "/product-placeholder.svg"; }}/></span>
         <span className="fan-card-caption">{card.alt}</span>
       </button>)}
