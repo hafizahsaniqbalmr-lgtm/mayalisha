@@ -17,7 +17,8 @@
     "react": "latest",
     "react-dom": "latest",
     "lucide-react": "^0.468.0",
-    "firebase": "^11.10.0"
+    "firebase": "^11.10.0",
+    "gsap": "^3.14.2"
   },
   "devDependencies": {}
 }
