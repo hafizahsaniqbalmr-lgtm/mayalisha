@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { ArrowRight, ArrowUpRight, Sparkles } from 'lucide-react';
 
 const collections = [
@@ -8,8 +8,19 @@ const collections = [
 ];
 
 export default function EditorialExperience({products=[],onCategory,onOpenProduct}) {
+  const rootRef=useRef(null);
+  useEffect(()=>{
+    const root=rootRef.current;
+    if(!root)return;
+    const targets=root.querySelectorAll('.mx-intro,.mx-collections,.mx-feature,.mx-best,.mx-manifesto,.mx-collection,.mx-pick,.mx-feature-image,.mx-manifesto-image');
+    targets.forEach((node,index)=>{node.classList.add('mx-motion-ready');node.style.setProperty('--mx-delay',(index%4)*110+'ms');});
+    if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){targets.forEach(node=>node.classList.add('mx-motion-in'));return;}
+    const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('mx-motion-in');observer.unobserve(entry.target);}});},{threshold:0.14,rootMargin:'0px 0px -45px 0px'});
+    targets.forEach(node=>observer.observe(node));
+    return()=>observer.disconnect();
+  },[]);
   const picks=products.slice(0,4);
-  return <div className="editorial-experience">
+  return <div className="editorial-experience" ref={rootRef}>
     <section className="mx-marquee" aria-label="MAYALISHA store highlights"><div className="mx-marquee-track"><span>THE ART OF EVERYDAY STYLE ✳</span><span>MADE TO BE YOURS ✳</span><span>FASHION · BEAUTY · LIVING ✳</span><span>THE ART OF EVERYDAY STYLE ✳</span><span>MADE TO BE YOURS ✳</span></div></section>
     <section className="mx-intro"><div><span className="mx-kicker"><Sparkles size={13}/> THE MAYALISHA POINT OF VIEW</span><h2>Style is personal.<br/><em>Make it yours.</em></h2></div><p>Discover a considered edit of eastern wear, modern essentials and little details that make every look feel like you.</p></section>
     <section className="mx-collections"><div className="mx-section-head"><div><span className="mx-kicker">CURATED FOR EVERY YOU</span><h2>Find your <em>kind of beautiful.</em></h2></div><button onClick={()=>onCategory('All')}>VIEW ALL COLLECTIONS <ArrowUpRight size={15}/></button></div><div className="mx-collection-grid">
