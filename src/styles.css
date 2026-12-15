@@ -473,3 +473,42 @@ body{background:#f5f4f2;color:var(--ml-ink)}
  .mx-manifesto{grid-template-columns:1fr;margin:0 4% 65px;min-height:0}.mx-manifesto-image{height:90vw;min-height:0;max-height:420px}.mx-manifesto>div:last-child{padding:42px 8% 48px}.mx-manifesto h2{font-size:61px}
 }
 @media(prefers-reduced-motion:reduce){.mx-marquee-track{animation:none}.mx-collection img,.mx-pick-image img{transition:none}}
+
+
+/* MAYALISHA STORE — final interaction and responsive polish */
+.site{overflow-x:clip}
+.header{backdrop-filter:saturate(150%) blur(16px);-webkit-backdrop-filter:saturate(150%) blur(16px)}
+.brand-button{letter-spacing:2.5px}
+.announcement{letter-spacing:1.55px}
+.market-slider,.market-category-rail,.mx-collection,.mx-feature,.mx-pick-image,.mx-manifesto{isolation:isolate}
+.market-slide .market-photo{transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.market-slider:hover .market-slide[aria-hidden="false"] .market-photo{transform:scale(1.018)}
+.mx-intro,.mx-collections,.mx-feature,.mx-best,.mx-manifesto{animation:mx-enter .75s both}
+.mx-collections{animation-delay:.08s}.mx-feature{animation-delay:.12s}.mx-best{animation-delay:.16s}.mx-manifesto{animation-delay:.2s}
+@keyframes mx-enter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.mx-collection:focus-visible,.mx-pick:focus-visible,.mx-feature-copy button:focus-visible,.mx-manifesto button:focus-visible{outline:2px solid #a77b78;outline-offset:4px}
+.mx-collection:after{content:"";position:absolute;inset:0;border:1px solid #ffffff35;pointer-events:none;opacity:0;transition:opacity .35s}
+.mx-collection:hover:after{opacity:1}
+.mx-pick-image{box-shadow:0 8px 26px #34251b0a}
+.mx-pick-meta strong{transition:color .2s}.mx-pick:hover .mx-pick-meta strong{color:#a47775}
+.mx-section-head>button,.mx-pick,.mx-collection,.mx-feature-copy button,.mx-manifesto button{touch-action:manipulation}
+.shop-section{scroll-margin-top:90px}
+@media(max-width:760px){
+ .header{padding-left:12px;padding-right:12px}
+ .mx-section-head{gap:10px}
+ .mx-section-head>div{min-width:0}
+ .mx-section-head>button{max-width:125px;white-space:normal;text-align:right;line-height:1.5;justify-content:flex-end}
+ .mx-intro h2{letter-spacing:-1.5px}
+ .mx-collection-copy b{letter-spacing:-.6px}
+ .mx-feature-copy p,.mx-manifesto p{font-size:11px}
+}
+@media(max-width:380px){
+ .mx-intro h2{font-size:44px}
+ .mx-section-head h2{font-size:29px}
+ .mx-collection-copy b{font-size:26px}
+ .mx-section-head>button{font-size:6px;max-width:105px}
+}
+@media(prefers-reduced-motion:reduce){
+ .mx-intro,.mx-collections,.mx-feature,.mx-best,.mx-manifesto{animation:none}
+ .market-slide .market-photo{transition:none}
+}
