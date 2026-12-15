@@ -38,6 +38,13 @@ export default function SocialCards({ cards = [], onCardClick }) {
   const total = cards.length;
   const paginate = total > MAX_VISIBLE;
 
+  // Hands-free carousel: advance automatically after each transition settles.
+  useEffect(() => {
+    if (total < 2 || !entered.current) return;
+    const timer = window.setTimeout(() => cycle("right"), 2600);
+    return () => window.clearTimeout(timer);
+  }, [center, total, cycle]);
+
   const visibleMap = useCallback(index => {
     const map = new Map();
     const visibleCount = Math.min(MAX_VISIBLE, total);
@@ -142,13 +149,12 @@ export default function SocialCards({ cards = [], onCardClick }) {
 
   if (!total) return null;
   return <section className="mayalisha-fan-section" aria-label="Featured products">
-    <div className="fan-heading"><span>THE MAYALISHA EDIT</span><h2>Find your <em>favourite.</em></h2><p>A closer look at pieces worth discovering.</p><small className="fan-swipe-hint">SWIPE TO EXPLORE</small></div>
+    <div className="fan-heading"><span>THE MAYALISHA EDIT</span><h2>Find your <em>favourite.</em></h2><p>A closer look at pieces worth discovering.</p><small className="fan-swipe-hint">AUTOMATICALLY EXPLORING · SIT BACK & ENJOY</small></div>
     <div className="fan-stage-wrap"><div ref={containerRef} className="fan-layout" onTouchStart={e => { touchStartX.current = e.touches[0].clientX; }} onTouchEnd={e => { if (touchStartX.current === null) return; const delta = e.changedTouches[0].clientX - touchStartX.current; touchStartX.current = null; if (Math.abs(delta) > 35) { suppressClick.current = true; cycle(delta < 0 ? "right" : "left"); } }}>
       {cards.map((card, index) => <button type="button" key={card.id ?? index} className="fan-card" aria-label={"View " + (card.alt || "featured product")} onClick={() => { if (suppressClick.current) { suppressClick.current = false; return; } onCardClick?.(card.product); }}>
         <span className="fan-card-image"><img src={card.imgUrl} loading="lazy" alt={card.alt || "MAYALISHA product"} onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = "/product-placeholder.svg"; }}/></span>
         <span className="fan-card-caption">{card.alt}</span>
       </button>)}
     </div></div>
-    {total > 1 && <div className="fan-controls"><button onClick={() => cycle("left")} aria-label="Previous products">‹</button><span>{String(center + 1).padStart(2,"0")} / {String(total).padStart(2,"0")}</span><button onClick={() => cycle("right")} aria-label="Next products">›</button></div>}
   </section>;
 }
