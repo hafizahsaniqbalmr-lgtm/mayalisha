@@ -11,7 +11,7 @@ if(!siteUrl){
   process.exit(0);
 }
 const slug=value=>String(value||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
-const isHouseBrand=value=>/^(MAYALISHA STORE|Everyday Grocery)/i.test(String(value||''));
+const isHouseBrand=value=>/^(MAYALISHA(?: STORE)?|Everyday Grocery)/i.test(String(value||''));
 const escapeHtml=value=>String(value??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const categoryDescriptions={
  Women:'Shop Pakistani stitched and unstitched suits, lawn, cotton, linen, embroidered outfits and elegant occasion wear.',
@@ -51,7 +51,7 @@ const writeRoute=async(path,html)=>{
 
 const privateRoutes=[
  {path:'/wishlist',title:'Your Wishlist | MAYALISHA STORE',description:'Your saved MAYALISHA STORE products.'},
- {path:'/admin-login',title:'Admin Sign In | MAYALISHA STORE',description:'Authorised MAYALISHA STORE store administration access.'},
+ {path:'/admin-login',title:'Admin Sign In | MAYALISHA STORE',description:'Authorised MAYALISHA STORE administration access.'},
  {path:'/admin',title:'Store Admin Preview | MAYALISHA STORE',description:'Private local store management preview.'}
 ];
 for(const route of privateRoutes){
