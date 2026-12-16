@@ -9,6 +9,7 @@ import { uploadCloudinaryImage } from './lib/cloudinary';
 import { watchProducts, watchBanners, watchOrders, getAdminProfile, seedStoreIfEmpty, saveProduct as saveProductRemote, removeProduct as removeProductRemote, saveBanner as saveBannerRemote, removeBanner as removeBannerRemote, createOrder, updateOrderStatus } from './lib/store';
 import WhatsAppButton from './components/WhatsAppButton';
 import EditorialExperience from './components/EditorialExperience';
+import SocialCards from './components/ui/card-fan-carousel';
 import EditorialColumnShowcase from './components/ui/editorial-column-showcase';
 import { Search, ShoppingBag, Menu, X, Heart, ArrowRight, SlidersHorizontal, Truck, ShieldCheck, RefreshCw, ChevronDown, Plus, Minus, Trash2, Sparkles, Package, Pencil, Eye, ClipboardList } from 'lucide-react';
 
