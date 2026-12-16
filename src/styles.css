@@ -551,3 +551,11 @@ body{background:#f5f4f2;color:var(--ml-ink)}
 @keyframes motionOrbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
 @media(max-width:600px){.mayalisha-motion-interlude{min-height:220px;margin:18px auto 34px;padding:34px 12px 20px}.motion-marquee{margin-left:-12px;margin-right:-12px}.motion-marquee-track{gap:28px}.motion-marquee-track span{font-size:9px;letter-spacing:1.8px}}
 @media(prefers-reduced-motion:reduce){.motion-kicker,.motion-wordmark,.mayalisha-motion-interlude p,.motion-marquee-track,.motion-orbit{animation:none}}
+
+/* MAYALISHA clothing rail — Tailwind utility layer + brand finish */
+.mayalisha-clothing-rail{--color-background:#faf8f4;--color-foreground:#29251f;--color-muted-foreground:#817873;--color-card:#fffdfb;--color-card-foreground:#29251f;--color-border:#e8e0d7;--color-ring:#a77b78;background:#faf8f4;color:#29251f;}
+.mayalisha-clothing-rail [data-stage]{cursor:grab;}
+.mayalisha-clothing-rail [data-stage]:active{cursor:grabbing;}
+.mayalisha-rail-shop{display:inline-flex;align-items:center;gap:10px;border:1px solid #29251f;background:#29251f;color:#fff;padding:13px 19px;font-size:10px;letter-spacing:1.5px;transition:background .25s,color .25s,transform .25s;}
+.mayalisha-rail-shop:hover{background:transparent;color:#29251f;transform:translateY(-2px)}
+@media(max-width:600px){.mayalisha-clothing-rail{margin:10px 0 18px}.mayalisha-rail-shop{font-size:9px;padding:12px 16px}}
