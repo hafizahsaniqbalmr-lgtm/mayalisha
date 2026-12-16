@@ -9,7 +9,7 @@ import { uploadCloudinaryImage } from './lib/cloudinary';
 import { watchProducts, watchBanners, watchOrders, getAdminProfile, seedStoreIfEmpty, saveProduct as saveProductRemote, removeProduct as removeProductRemote, saveBanner as saveBannerRemote, removeBanner as removeBannerRemote, createOrder, updateOrderStatus } from './lib/store';
 import WhatsAppButton from './components/WhatsAppButton';
 import EditorialExperience from './components/EditorialExperience';
-import SocialCards from './components/ui/card-fan-carousel';
+import ClothingRailHero from './components/ui/product-rail-gallery';
 import EditorialColumnShowcase from './components/ui/editorial-column-showcase';
 import { Search, ShoppingBag, Menu, X, Heart, ArrowRight, SlidersHorizontal, Truck, ShieldCheck, RefreshCw, ChevronDown, Plus, Minus, Trash2, Sparkles, Package, Pencil, Eye, ClipboardList } from 'lucide-react';
 
@@ -134,7 +134,25 @@ function App(){
  return <div className="site">
  <div className="announcement"><span>✦</span> MAYALISHA STORE <span>✦</span> FASHION · BEAUTY · HOME & EVERYDAY FINDS <span>✦</span> WHATSAPP ORDER SUPPORT</div>
  <header className="header"><button className="icon-btn mobile-only" onClick={()=>setMobileMenu(!mobileMenu)} aria-label={mobileMenu?"Close menu":"Open menu"} aria-expanded={mobileMenu}>{mobileMenu?<X/>:<Menu/>}</button><nav className={'nav '+(mobileMenu?'nav-open':'')}><button onClick={()=>jump('For Men')}>FOR MEN</button><button onClick={()=>jump('For Women')}>FOR WOMEN</button><button onClick={()=>jump('Fashion Accessories')}>FASHION ACCESSORIES</button></nav><button className="wordmark brand-button" onClick={()=>{setMobileSearchOpen(false);setPage('store');setCategory('All');setSelected(null);window.history.pushState({mayalisha:true},'','/');window.scrollTo({top:0,behavior:'smooth'})}}>MAYALISHA STORE<span>FASHION & BEAUTY</span></button><div className="header-actions"><button className="icon-btn mobile-search-toggle" onClick={()=>setMobileSearchOpen(v=>!v)} aria-label={mobileSearchOpen?"Close search":"Open search"} aria-expanded={mobileSearchOpen}><Search/></button><label className="searchbox" aria-label="Search products"><Search size={17}/><input placeholder="Search pieces..." value={query} onChange={e=>{updateSearch(e.target.value);document.getElementById('shop')?.scrollIntoView({behavior:'smooth'});}}/></label><button className="icon-btn wishlist-header-btn" onClick={()=>{setMobileSearchOpen(false);setPage('wishlist');window.history.pushState({mayalisha:true},'','/wishlist');window.scrollTo({top:0,behavior:'smooth'});}} aria-label="Open wishlist"><Heart/><i>{liked.length}</i></button><button className="admin-signin-link" onClick={startAdmin}>SIGN IN</button><button className="icon-btn bag-btn" onClick={openCart} aria-label="Shopping bag"><ShoppingBag/><i>{count}</i></button></div></header>
- {page==='store'&&category==='All'&&catalog.length>0&&<SocialCards cards={catalog.filter(p=>p.image||p.images?.[0]).map(p=>({id:p.id,imgUrl:p.image||p.images?.[0],alt:p.name,product:p}))} onCardClick={openProduct}/>}
+ {page==='store'&&category==='All'&&catalog.filter(p=>p.image||p.images?.[0]).length>0&&<ClothingRailHero
+  className="mayalisha-clothing-rail"
+  items={catalog.filter(p=>p.image||p.images?.[0]).slice(0,8).map(p=>({
+    id:String(p.id),
+    name:p.name,
+    description:p.description||[p.category,p.type,p.color].filter(Boolean).join(' · '),
+    image:p.image||p.images?.[0],
+    backImage:p.images?.[1]||undefined,
+    tag:p.price?('PKR '+Number(p.price).toLocaleString('en-PK')):p.tag||undefined,
+    kind:/hoodie|sweat/i.test(p.name+' '+p.type)?'hoodie':/shirt|kurta/i.test(p.name+' '+p.type)?'shirt':/jacket|coat/i.test(p.name+' '+p.type)?'jacket':'tee',
+    details:[p.category,p.type,p.color,p.sizes].flat().filter(Boolean).map(String).slice(0,4)
+  }))}
+  eyebrow="THE MAYALISHA STYLE RAIL"
+  heading="A closer look at your favourites."
+  caption="Move along the rail and select a piece to see it up close."
+  autoplay={false}
+  hanger="wood"
+  action={<button type="button" className="mayalisha-rail-shop" onClick={()=>document.getElementById('shop')?.scrollIntoView({behavior:'smooth'})}>EXPLORE THE COLLECTION <ArrowRight size={14}/></button>}
+/>}
  {mobileSearchOpen&&<div className="mobile-search-panel"><label><Search size={16}/><input autoFocus placeholder="Search products, brands or categories..." value={query} onChange={e=>updateSearch(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'){setMobileSearchOpen(false);document.getElementById('shop')?.scrollIntoView({behavior:'smooth'});}}}/></label><button onClick={()=>setMobileSearchOpen(false)} aria-label="Close search"><X size={18}/></button></div>}
 
  {page==='store'?<main>
