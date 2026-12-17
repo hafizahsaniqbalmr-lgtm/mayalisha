@@ -29,7 +29,12 @@ service cloud.firestore {
     // Public tracking contains no customer name, phone, email or address.
     match /orderTracking/{trackingId} {
       allow read: if true;
-      allow create, update, delete: if isAdmin();
+      allow create: if request.resource.data.keys().hasOnly(['trackingId','orderId','date','status','items','total','courier','courierTrackingNumber','timeline','updatedAt'])
+        && request.resource.data.trackingId == trackingId
+        && request.resource.data.status == 'Order Received'
+        && request.resource.data.total is number
+        && request.resource.data.items is list;
+      allow update, delete: if isAdmin();
     }
     match /reviews/{reviewId} {
       allow create: if request.resource.data.keys().hasAll(['name','rating','text','status','date','createdAt'])
