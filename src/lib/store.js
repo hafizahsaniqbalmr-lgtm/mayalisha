@@ -1,6 +1,6 @@
 import {
   addDoc, collection, deleteDoc, doc, getDoc, getDocs, onSnapshot,
-  serverTimestamp, setDoc, updateDoc
+  serverTimestamp, setDoc, updateDoc, writeBatch, query, where
 } from 'firebase/firestore';
 import { db } from './firebase';
 
@@ -48,14 +48,96 @@ export async function removeBanner(id) {
   requireDb();
   await deleteDoc(doc(db, 'banners', String(id)));
 }
+const makeTrackingCode = () => {
+  const date = new Date();
+  const stamp = date.getFullYear() + String(date.getMonth()+1).padStart(2,'0') + String(date.getDate()).padStart(2,'0');
+  const token = Math.random().toString(36).slice(2,7).toUpperCase();
+  return `MAY-${stamp}-${token}`;
+};
 export async function createOrder(order) {
   requireDb();
-  const result = await addDoc(collection(db, 'orders'), { ...order, date: new Date().toISOString(), createdAt: serverTimestamp(), status: 'Pending' });
-  return result.id;
+  const batch = writeBatch(db);
+  const orderRef = doc(collection(db, 'orders'));
+  const trackingId = makeTrackingCode();
+  const date = new Date().toISOString();
+  const status = 'Order Received';
+  const safeItems = (order.items || []).map((item) => ({
+    name: String(item.name || 'Product').slice(0,120),
+    qty: Math.max(1, Number(item.qty || 1)),
+    price: Number(item.price || 0),
+    image: /^https:\/\//i.test(item.image || '') ? item.image : ''
+  }));
+  batch.set(orderRef, { ...order, trackingId, date, createdAt: serverTimestamp(), status });
+  batch.set(doc(db, 'orderTracking', trackingId), {
+    trackingId, orderId: orderRef.id, date, status,
+    items: safeItems, total: Number(order.total || 0),
+    courier: '', courierTrackingNumber: '', timeline: [{ status, at: date }],
+    updatedAt: serverTimestamp()
+  });
+  await batch.commit();
+  return { orderId: orderRef.id, trackingId };
 }
-export async function updateOrderStatus(id, status) {
+export async function updateOrderStatus(id, status, courier = '', courierTrackingNumber = '') {
   requireDb();
-  await updateDoc(doc(db, 'orders', String(id)), { status, updatedAt: serverTimestamp() });
+  const orderRef = doc(db, 'orders', String(id));
+  const snap = await getDoc(orderRef);
+  if (!snap.exists()) throw new Error('Order not found.');
+  const order = snap.data();
+  const trackingId = order.trackingId;
+  const batch = writeBatch(db);
+  batch.update(orderRef, { status, courier, courierTrackingNumber, updatedAt: serverTimestamp() });
+  if (trackingId) {
+    const trackingRef = doc(db, 'orderTracking', trackingId);
+    const trackingSnap = await getDoc(trackingRef);
+    if (trackingSnap.exists()) {
+      const old = trackingSnap.data();
+      const timeline = [...(old.timeline || []), { status, at: new Date().toISOString() }];
+      batch.update(trackingRef, { status, courier, courierTrackingNumber, timeline, updatedAt: serverTimestamp() });
+    }
+  }
+  await batch.commit();
+}
+export async function getOrderTracking(trackingId) {
+  requireDb();
+  const code = String(trackingId || '').trim().toUpperCase();
+  if (!/^MAY-\\d{8}-[A-Z0-9]{5}$/.test(code)) return null;
+  const snap = await getDoc(doc(db, 'orderTracking', code));
+  return snap.exists() ? { id: snap.id, ...snap.data() } : null;
+}
+export function watchApprovedReviews(callback, onError = console.error) {
+  requireDb();
+  return onSnapshot(query(collection(db, 'reviews'), where('status', '==', 'Approved')), (snap) => {
+    callback(snap.docs.map((item) => ({ id: item.id, ...item.data() })).sort((a,b) => String(b.date||'').localeCompare(String(a.date||''))));
+  }, onError);
+}
+export function watchReviews(callback, onError = console.error) {
+  requireDb();
+  return onSnapshot(collection(db, 'reviews'), (snap) => {
+    callback(snap.docs.map((item) => ({ id: item.id, ...item.data() })).sort((a,b) => String(b.date||'').localeCompare(String(a.date||''))));
+  }, onError);
+}
+export async function submitReview({ name, rating, text }) {
+  requireDb();
+  const cleanName = String(name || '').trim().slice(0,60);
+  const cleanText = String(text || '').trim().slice(0,1000);
+  const score = Number(rating);
+  if (!cleanName || cleanName.length < 2 || !cleanText || cleanText.length < 8 || !Number.isInteger(score) || score < 1 || score > 5) {
+    throw new Error('Enter your name, a 1–5 star rating and a review of at least 8 characters.');
+  }
+  await addDoc(collection(db, 'reviews'), {
+    name: cleanName, rating: score, text: cleanText, status: 'Pending',
+    reply: '', date: new Date().toISOString(), createdAt: serverTimestamp()
+  });
+}
+export async function moderateReview(id, status, reply = '') {
+  requireDb();
+  await updateDoc(doc(db, 'reviews', String(id)), {
+    status, reply: String(reply || '').trim().slice(0,1000), updatedAt: serverTimestamp()
+  });
+}
+export async function deleteReview(id) {
+  requireDb();
+  await deleteDoc(doc(db, 'reviews', String(id)));
 }
 export async function getAdminProfile(uid) {
   requireDb();
