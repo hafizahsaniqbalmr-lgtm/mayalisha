@@ -228,7 +228,7 @@ function App(){
     <p>{order.customer?.address||'No delivery address provided'}</p>
     {order.customer?.notes&&<p>Notes: {order.customer.notes}</p>}
    </div>
-   <div className="order-items-list">{(order.items||[]).map((item,index)=><div key={index}>{item.image&&<img src={item.image} alt=""/>}<span>{item.name||'Product'}{item.variant?' · '+item.variant:''} × {item.qty||1}</span><b>{money((Number(item.price)||0)*(Number(item.qty)||1))}</b></div>)}</div>
+   <div className="order-items-list">{(order.items||[]).map((item,index)=><div key={index}>{item.image&&<img className="order-item-thumb" src={item.image} alt=""/>}<span>{item.name||'Product'}{item.variant?' · '+item.variant:''} × {item.qty||1}</span><b>{money((Number(item.price)||0)*(Number(item.qty)||1))}</b></div>)}</div>
    <div className="order-management-row">
     <label>Order status<select value={order.status||'Order Received'} onChange={event=>changeOrderStatus(order.id,event.target.value)}>{['Order Received','Confirmed','Processing','Packed','Shipped','Out for Delivery','Delivered','Cancelled'].map(status=><option key={status}>{status}</option>)}</select></label>
     <div><span>Courier</span><b>{order.courier||'Not assigned'}</b></div>
