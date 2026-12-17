@@ -91,7 +91,7 @@ export async function updateOrderStatus(id, status, courier = '', courierTrackin
     const trackingSnap = await getDoc(trackingRef);
     if (trackingSnap.exists()) {
       const old = trackingSnap.data();
-      const timeline = [...(old.timeline || []), { status, at: new Date().toISOString() }];
+      const timeline = old.status === status ? (old.timeline || []) : [...(old.timeline || []), { status, at: new Date().toISOString() }];
       batch.update(trackingRef, { status, courier, courierTrackingNumber, timeline, updatedAt: serverTimestamp() });
     }
   }
