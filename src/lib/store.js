@@ -100,7 +100,7 @@ export async function updateOrderStatus(id, status, courier = '', courierTrackin
 export async function getOrderTracking(trackingId) {
   requireDb();
   const code = String(trackingId || '').trim().toUpperCase();
-  if (!/^MAY-\\d{8}-[A-Z0-9]{5}$/.test(code)) return null;
+  if (!/^MAY-\d{8}-[A-Z0-9]{5}$/.test(code)) return null;
   const snap = await getDoc(doc(db, 'orderTracking', code));
   return snap.exists() ? { id: snap.id, ...snap.data() } : null;
 }
