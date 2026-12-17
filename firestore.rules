@@ -19,11 +19,32 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin();
     }
     match /orders/{orderId} {
-      allow create: if request.resource.data.keys().hasAll(['customer','items','total','status','createdAt'])
-        && request.resource.data.status == 'Pending'
+      allow create: if request.resource.data.keys().hasAll(['customer','items','total','status','createdAt','trackingId'])
+        && request.resource.data.status == 'Order Received'
         && request.resource.data.total is number
-        && request.resource.data.total > 0;
+        && request.resource.data.total > 0
+        && request.resource.data.trackingId is string;
       allow read, update, delete: if isAdmin();
+    }
+    // Public tracking contains no customer name, phone, email or address.
+    match /orderTracking/{trackingId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+    match /reviews/{reviewId} {
+      allow create: if request.resource.data.keys().hasAll(['name','rating','text','status','date','createdAt'])
+        && request.resource.data.status == 'Pending'
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 60
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && request.resource.data.text is string
+        && request.resource.data.text.size() >= 8
+        && request.resource.data.text.size() <= 1000;
+      allow read: if isAdmin() || resource.data.status == 'Approved';
+      allow update, delete: if isAdmin();
     }
     match /{document=**} {
       allow read, write: if false;
