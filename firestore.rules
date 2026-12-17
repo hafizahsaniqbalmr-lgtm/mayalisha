@@ -28,7 +28,8 @@ service cloud.firestore {
     }
     // Public tracking contains no customer name, phone, email or address.
     match /orderTracking/{trackingId} {
-      allow read: if true;
+      allow get: if true;
+      allow list: if false;
       allow create: if request.resource.data.keys().hasOnly(['trackingId','orderId','date','status','items','total','courier','courierTrackingNumber','timeline','updatedAt'])
         && request.resource.data.trackingId == trackingId
         && request.resource.data.status == 'Order Received'
@@ -37,7 +38,8 @@ service cloud.firestore {
       allow update, delete: if isAdmin();
     }
     match /reviews/{reviewId} {
-      allow create: if request.resource.data.keys().hasAll(['name','rating','text','status','date','createdAt'])
+      allow create: if request.resource.data.keys().hasOnly(['name','rating','text','status','date','createdAt'])
+        && request.resource.data.keys().hasAll(['name','rating','text','status','date','createdAt'])
         && request.resource.data.status == 'Pending'
         && request.resource.data.name is string
         && request.resource.data.name.size() >= 2
