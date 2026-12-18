@@ -163,3 +163,12 @@ export async function seedStoreIfEmpty(products, banners) {
     }
   }
 }
+
+export function watchFooterSettings(callback, onError = console.error) {
+  requireDb();
+  return onSnapshot(doc(db, 'siteSettings', 'footer'), (snap) => callback(snap.exists() ? snap.data() : {}), onError);
+}
+export async function saveFooterSettings(settings) {
+  requireDb();
+  await setDoc(doc(db, 'siteSettings', 'footer'), { ...settings, updatedAt: serverTimestamp() }, { merge: true });
+}
