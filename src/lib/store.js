@@ -172,3 +172,12 @@ export async function saveFooterSettings(settings) {
   requireDb();
   await setDoc(doc(db, 'siteSettings', 'footer'), { ...settings, updatedAt: serverTimestamp() }, { merge: true });
 }
+
+export function watchContentPages(callback, onError = console.error) {
+  requireDb();
+  return onSnapshot(doc(db, 'siteSettings', 'contentPages'), (snap) => callback(snap.exists() ? (snap.data().pages || {}) : {}), onError);
+}
+export async function saveContentPages(pages) {
+  requireDb();
+  await setDoc(doc(db, 'siteSettings', 'contentPages'), { pages, updatedAt: serverTimestamp() }, { merge: true });
+}
