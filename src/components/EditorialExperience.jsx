@@ -8,6 +8,10 @@ const collections = [
 ];
 
 export default function EditorialExperience({products=[],onCategory,onOpenProduct}) {
+  const womenProduct=products.find(p=>p.category==='For Women'&&p.image);
+  const menProduct=products.find(p=>p.category==='For Men'&&p.image);
+  const accessoryProduct=products.find(p=>p.category==='Fashion Accessories'&&p.image);
+  const collectionImages=[womenProduct?.image||collections[0].image,menProduct?.image||collections[1].image,accessoryProduct?.image||collections[2].image];
   const rootRef=useRef(null);
   useEffect(()=>{
     const root=rootRef.current;
@@ -24,7 +28,7 @@ export default function EditorialExperience({products=[],onCategory,onOpenProduc
     <section className="mx-marquee" aria-label="MAYALISHA store highlights"><div className="mx-marquee-track"><span>THE ART OF EVERYDAY STYLE ✳</span><span>MADE TO BE YOURS ✳</span><span>FASHION · BEAUTY · LIVING ✳</span><span>THE ART OF EVERYDAY STYLE ✳</span><span>MADE TO BE YOURS ✳</span></div></section>
     <section className="mx-intro"><div><span className="mx-kicker"><Sparkles size={13}/> THE MAYALISHA POINT OF VIEW</span><h2>Style is personal.<br/><em>Make it yours.</em></h2></div><p>Discover a considered edit of eastern wear, modern essentials and little details that make every look feel like you.</p></section>
     <section className="mx-collections"><div className="mx-section-head"><div><span className="mx-kicker">CURATED FOR EVERY YOU</span><h2>Find your <em>kind of beautiful.</em></h2></div><button onClick={()=>onCategory('All')}>VIEW ALL COLLECTIONS <ArrowUpRight size={15}/></button></div><div className="mx-collection-grid">
-      {collections.map((item,i)=><button className={'mx-collection mx-collection-'+i} key={item.label} onClick={()=>onCategory(item.category)}><img src={item.image} alt={item.label} loading="lazy"/><span className="mx-collection-shade"/><span className="mx-collection-copy"><small>{item.eyebrow}</small><b>{item.title.split('\n').map((line,j)=><React.Fragment key={j}>{j>0&&<br/>}{line}</React.Fragment>)}</b><i>{item.label} <ArrowUpRight size={15}/></i></span></button>)}
+      {collections.map((item,i)=><button className={'mx-collection mx-collection-'+i} key={item.label} onClick={()=>onCategory(item.category)}><img src={collectionImages[i]} alt={item.label} loading="lazy"/><span className="mx-collection-shade"/><span className="mx-collection-copy"><small>{item.eyebrow}</small><b>{item.title.split('\n').map((line,j)=><React.Fragment key={j}>{j>0&&<br/>}{line}</React.Fragment>)}</b><i>{item.label} <ArrowUpRight size={15}/></i></span></button>)}
     </div></section>
     <section className="mx-feature">
       <div className="mx-feature-image"><img src="https://images.pexels.com/photos/31874433/pexels-photo-31874433/free-photo-of-elegant-pakistani-fashion-shoot-in-lahore.jpeg?auto=compress&dpr=1&h=1100&w=1400" alt="Pakistani fashion editorial" loading="lazy"/><span>THE NEW EASTERN CLASSIC</span></div>
