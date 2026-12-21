@@ -17,6 +17,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check whether lockfile exists
+        id: lockfile
+        run: |
+          if [ -f package-lock.json ]; then
+            echo "missing=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "missing=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Install dependencies
         run: |
           if [ -f package-lock.json ]; then
@@ -25,7 +33,7 @@ jobs:
             npm install --no-audit --no-fund
           fi
       - name: Commit generated npm lockfile
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && hashFiles('package-lock.json') == ''
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.lockfile.outputs.missing == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
