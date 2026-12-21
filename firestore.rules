@@ -65,8 +65,42 @@ service cloud.firestore {
         && (items.size() <= 29 || validOrderItem(items[29]));
     }
 
-    function validOrderTotal(total) {
-      return total is number && total > 0 && total <= 1000000;
+    function calculatedOrderTotal(items) {
+      return items[0].qty * items[0].price
+        + (items.size() > 1 ? items[1].qty * items[1].price : 0)
+        + (items.size() > 2 ? items[2].qty * items[2].price : 0)
+        + (items.size() > 3 ? items[3].qty * items[3].price : 0)
+        + (items.size() > 4 ? items[4].qty * items[4].price : 0)
+        + (items.size() > 5 ? items[5].qty * items[5].price : 0)
+        + (items.size() > 6 ? items[6].qty * items[6].price : 0)
+        + (items.size() > 7 ? items[7].qty * items[7].price : 0)
+        + (items.size() > 8 ? items[8].qty * items[8].price : 0)
+        + (items.size() > 9 ? items[9].qty * items[9].price : 0)
+        + (items.size() > 10 ? items[10].qty * items[10].price : 0)
+        + (items.size() > 11 ? items[11].qty * items[11].price : 0)
+        + (items.size() > 12 ? items[12].qty * items[12].price : 0)
+        + (items.size() > 13 ? items[13].qty * items[13].price : 0)
+        + (items.size() > 14 ? items[14].qty * items[14].price : 0)
+        + (items.size() > 15 ? items[15].qty * items[15].price : 0)
+        + (items.size() > 16 ? items[16].qty * items[16].price : 0)
+        + (items.size() > 17 ? items[17].qty * items[17].price : 0)
+        + (items.size() > 18 ? items[18].qty * items[18].price : 0)
+        + (items.size() > 19 ? items[19].qty * items[19].price : 0)
+        + (items.size() > 20 ? items[20].qty * items[20].price : 0)
+        + (items.size() > 21 ? items[21].qty * items[21].price : 0)
+        + (items.size() > 22 ? items[22].qty * items[22].price : 0)
+        + (items.size() > 23 ? items[23].qty * items[23].price : 0)
+        + (items.size() > 24 ? items[24].qty * items[24].price : 0)
+        + (items.size() > 25 ? items[25].qty * items[25].price : 0)
+        + (items.size() > 26 ? items[26].qty * items[26].price : 0)
+        + (items.size() > 27 ? items[27].qty * items[27].price : 0)
+        + (items.size() > 28 ? items[28].qty * items[28].price : 0)
+        + (items.size() > 29 ? items[29].qty * items[29].price : 0);
+    }
+
+    function validOrderTotal(total, items) {
+      return total is number && total > 0 && total <= 1000000
+        && total == calculatedOrderTotal(items);
     }
 
     match /admins/{uid} {
@@ -90,7 +124,7 @@ service cloud.firestore {
         && request.resource.data.keys().hasAll(['customer','items','total','status','trackingId','date','createdAt'])
         && validCustomer(request.resource.data.customer)
         && validOrderItems(request.resource.data.items)
-        && validOrderTotal(request.resource.data.total)
+        && validOrderTotal(request.resource.data.total, request.resource.data.items)
         && request.resource.data.status == 'Order Received'
         && request.resource.data.trackingId is string
         && request.resource.data.trackingId.size() == 18
