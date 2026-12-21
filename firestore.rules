@@ -143,7 +143,7 @@ service cloud.firestore {
         && request.resource.data.orderId is string
         && request.resource.data.date is string
         && validOrderItems(request.resource.data.items)
-        && validOrderTotal(request.resource.data.total)
+        && validOrderTotal(request.resource.data.total, request.resource.data.items)
         && request.resource.data.courier == ''
         && request.resource.data.courierTrackingNumber == ''
         && request.resource.data.timeline is list
