@@ -68,7 +68,7 @@ After the custom domain is connected and verified, change `SITE_URL` to its full
 
 ## Important security limitation
 
-The current Firestore rules bound customer-field lengths, item count, item quantity/price types and ranges, and the order total range. The browser code also recalculates the displayed order total from normalized items. However, Firestore Security Rules cannot securely sum every item in a variable-length list or compare client-supplied prices against an authoritative catalogue for up to 30 items. A malicious client can bypass browser code. For authoritative total, product-price, and stock verification, checkout must be moved to a trusted server endpoint or Cloud Function before considering the order flow fully tamper-resistant.
+The current Firestore rules bound customer-field lengths, item count, item quantity/price types and ranges, and the order total range. They also independently calculate the sum of each item's quantity multiplied by its submitted price (for up to 30 items) and reject a total that does not match. This protects the arithmetic total from being changed independently of the item snapshots. It does not prove that a submitted item price is the current trusted catalogue price, or reserve stock atomically. For authoritative catalogue-price and stock verification, checkout must use a trusted server endpoint or Cloud Function.
 
 ## Image hosting
 
