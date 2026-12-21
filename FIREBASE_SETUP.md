@@ -1,30 +1,75 @@
 # MAYALISHA Firebase setup
 
-## Firebase services required
-1. Create a Firebase project.
-2. Add a Web App and copy its Firebase configuration into a local `.env` file using the keys in `.env.example`.
-3. Enable **Authentication > Email/Password**.
-4. Create the owner account in Firebase Authentication.
-5. Enable **Cloud Firestore** in production mode.
-6. Enable **Storage** and deploy `firestore.rules` and `storage.rules`.
+The current storefront uses Firebase Authentication and Cloud Firestore for shared store data. Product and banner images are uploaded to Cloudinary by the current admin UI.
 
-## Admin authorization
-After the owner account is created, copy its Authentication UID. In Firestore create a document:
-- Collection: `admins`
-- Document ID: the owner's exact Authentication UID
-- Field: `role` (string) = `admin`
+## 1. Configure the Firebase web app
 
-Do not make the `admins` collection public and do not place service-account keys in the frontend.
+In Firebase Console, open the `mayalisha-store` project and add/select its Web App. Copy the web-app configuration into local environment variables (for example, a local `.env.local`, which must never be committed):
 
-## Data model
-- `products`: product name, department, subcategory, prices, stock, sizes, images, brand and SEO fields.
-- `banners`: homepage slider content and image URL.
-- `orders`: customer details, item snapshots, total, status and timestamps.
-- `admins`: owner authorization records.
+```dotenv
+VITE_FIREBASE_API_KEY=...
+VITE_FIREBASE_AUTH_DOMAIN=...
+VITE_FIREBASE_PROJECT_ID=mayalisha-store
+VITE_FIREBASE_STORAGE_BUCKET=...
+VITE_FIREBASE_MESSAGING_SENDER_ID=...
+VITE_FIREBASE_APP_ID=...
+```
 
-Product and banner images belong in Firebase Storage, not base64 strings inside Firestore documents.
+The same six `VITE_FIREBASE_*` variables must be configured in Cloudflare Pages under **Settings → Environment variables** for the relevant Production and Preview environments. These are public Firebase web-app configuration values, not service-account credentials. Never add a service-account private key to Vite variables or frontend code.
 
-## Deployment
-Set the same `VITE_FIREBASE_*` variables in the Cloudflare Pages project environment settings. Deploy Firestore and Storage rules with the Firebase CLI from the project root.
+## 2. Enable authentication and create the admin
 
-**Important:** The repository currently contains the Firebase foundation and security rules. The existing storefront/admin UI still uses browser-local state until the Firebase data/auth integration is completed and tested. Do not accept live orders until that integration and the deployed rules have been verified.
+1. In Firebase Console, open **Authentication → Sign-in method**.
+2. Enable **Email/Password**.
+3. Create the owner account under **Authentication → Users**.
+4. Copy the user's UID.
+5. In **Firestore Database → Data**, create collection `admins`, with document ID exactly equal to that UID.
+6. Add field `role` with type **string** and value `admin`.
+
+The app signs in through Firebase Authentication and checks `admins/{uid}.role` before granting admin access. Do not make the admins collection public.
+
+## 3. Firestore collections used by the app
+
+| Collection | Purpose | Access |
+|---|---|---|
+| `admins` | Admin UID and role | User can read their own record; writes are blocked from the client |
+| `products` | Product catalogue and stock | Public read; admin writes |
+| `banners` | Homepage banners | Public read; admin writes |
+| `orders` | Customer details and order snapshots | Public create subject to rules; admin read/update/delete |
+| `orderTracking` | Tracking data without customer contact/address fields | Public get by tracking ID; no list; admin updates |
+| `reviews` | Customer reviews and moderation status | Pending create; approved public read; admin moderation |
+| `siteSettings` | Footer and information-page overrides | Public read; admin writes |
+
+The storefront writes an order and its privacy-limited tracking document together in a Firestore batch. The order item snapshot contains `name`, `qty`, `price`, `image`, and `variant`.
+
+## 4. Deploy Firestore Security Rules from a phone
+
+1. Open [Firebase Console](https://console.firebase.google.com/) in Chrome and sign in.
+2. Select **mayalisha-store**.
+3. Open **Build → Firestore Database → Rules**.
+4. Open the repository's `firestore.rules` file on GitHub and copy the entire file.
+5. Return to the Firebase Rules editor, select all existing rules, and paste the copied rules.
+6. Tap **Publish** and wait for the successful publish confirmation.
+7. Test a customer checkout and admin login on the live site.
+
+Do not paste these rules into **Authentication**, **Storage**, or Realtime Database. They belong specifically in **Firestore Database → Rules**.
+
+## 5. Cloudflare Pages variables
+
+In Cloudflare Dashboard:
+
+1. Open **Workers & Pages → mayalisha → Settings → Environment variables**.
+2. Add all six `VITE_FIREBASE_*` variables for Production (and Preview if preview deployments need Firebase).
+3. Add `SITE_URL` with the canonical origin. While using the Pages hostname, use `https://mayalisha.pages.dev`.
+4. Keep `ENABLE_CUSTOM_DOMAIN_REDIRECT` unset or set it to `false` until the custom domain is connected.
+5. Save and trigger a new deployment because Vite variables are read at build time.
+
+After the custom domain is connected and verified, change `SITE_URL` to its full HTTPS origin (for example, `https://your-domain.example`) and set `ENABLE_CUSTOM_DOMAIN_REDIRECT=true` if you want the Pages hostname to redirect there. Redeploy after changing variables.
+
+## Important security limitation
+
+The current Firestore rules bound customer-field lengths, item count, item quantity/price types and ranges, and the order total range. The browser code also recalculates the displayed order total from normalized items. However, Firestore Security Rules cannot securely sum every item in a variable-length list or compare client-supplied prices against an authoritative catalogue for up to 30 items. A malicious client can bypass browser code. For authoritative total, product-price, and stock verification, checkout must be moved to a trusted server endpoint or Cloud Function before considering the order flow fully tamper-resistant.
+
+## Image hosting
+
+The current product and banner editors upload images through Cloudinary. Configure the Cloudinary upload settings used by `src/lib/cloudinary.js`. Firebase Storage is initialized by the app but is not the current product/banner upload destination.
