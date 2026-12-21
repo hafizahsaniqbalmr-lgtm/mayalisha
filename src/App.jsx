@@ -55,7 +55,7 @@ function App(){
  useEffect(()=>{if(!firebaseConfigured)return;const unsubs=[];unsubs.push(watchProducts(items=>{setCatalog(items);setDataReady(true);},error=>toast('Products could not load: '+error.message)));unsubs.push(watchBanners(items=>{setBanners(items);},error=>toast('Banners could not load: '+error.message)));if(adminUser){unsubs.push(watchOrders(items=>setOrders(items),error=>toast('Orders could not load: '+error.message)));}return()=>unsubs.forEach(fn=>fn());},[adminUser]);
  useEffect(()=>{if(authReady&&page==='admin'&&!adminUser){setPage('admin-login');if(window.location.pathname==='/admin')window.history.replaceState({},'','/admin-login');}},[page,adminUser]);
  const activeBanners=(banners||[]).filter(x=>x.enabled!==false);const saleSlides=activeBanners;
- const openProduct=p=>{setMobileSearchOpen(false);setReturnPath(window.location.pathname.replace(/\/+$/,'')||'/');setSelected(p);setSelectedVariant('');setPage('store');window.history.pushState({mayalisha:true},'',`/product/${slugify(p.name)}-${p.id}`);window.scrollTo({top:0,behavior:'smooth'});};
+ const openProduct=p=>{setMobileSearchOpen(false);setReturnPath(window.location.pathname.replace(/\/+$/,'')||'/');setSelected(p);setSelectedVariant('');setPage('store');window.history.pushState({mayalisha:true},'',`/product/${slugify(p.name)}-${p.id}`);};
  const closeProduct=()=>{setSelected(null);if(window.location.pathname.startsWith('/product/')){window.history.pushState({mayalisha:true},'',returnPath||'/');setPage(returnPath==='/wishlist'?'wishlist':'store');}};
  useEffect(()=>{
   const syncRoute=()=>{
