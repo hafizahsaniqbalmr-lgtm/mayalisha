@@ -11,6 +11,7 @@ export default function EditorialExperience({products=[],onCategory,onOpenProduc
   const womenProduct=products.find(p=>p.category==='For Women'&&p.image);
   const menProduct=products.find(p=>p.category==='For Men'&&p.image);
   const accessoryProduct=products.find(p=>p.category==='Fashion Accessories'&&p.image);
+  const featuredClothingProduct=products.find(p=>(p.category==='For Women'||p.category==='For Men')&&p.image);
   const collectionImages=[womenProduct?.image||collections[0].image,menProduct?.image||collections[1].image,accessoryProduct?.image||collections[2].image];
   const rootRef=useRef(null);
   useEffect(()=>{
@@ -31,7 +32,7 @@ export default function EditorialExperience({products=[],onCategory,onOpenProduc
       {collections.map((item,i)=><button className={'mx-collection mx-collection-'+i} key={item.label} onClick={()=>onCategory(item.category)}><img src={collectionImages[i]} alt={item.label} loading="lazy"/><span className="mx-collection-shade"/><span className="mx-collection-copy"><small>{item.eyebrow}</small><b>{item.title.split('\n').map((line,j)=><React.Fragment key={j}>{j>0&&<br/>}{line}</React.Fragment>)}</b><i>{item.label} <ArrowUpRight size={15}/></i></span></button>)}
     </div></section>
     <section className="mx-feature">
-      <div className="mx-feature-image"><img src="https://images.pexels.com/photos/31874433/pexels-photo-31874433/free-photo-of-elegant-pakistani-fashion-shoot-in-lahore.jpeg?auto=compress&dpr=1&h=1100&w=1400" alt="Pakistani fashion editorial" loading="lazy"/><span>THE NEW EASTERN CLASSIC</span></div>
+      <div className="mx-feature-image"><img src={featuredClothingProduct?.image||collections[0].image} alt={featuredClothingProduct?.name||"MAYALISHA clothing collection"} loading="lazy"/><span>{featuredClothingProduct?.name||"THE NEW EASTERN CLASSIC"}</span></div>
       <div className="mx-feature-copy"><span className="mx-kicker">A LITTLE MORE YOU</span><h2>Wear the<br/><em>feeling.</em></h2><p>From everyday favourites to moments worth dressing up for, explore pieces that bring confidence to your own expression.</p><button onClick={()=>onCategory('For Women')}>EXPLORE THE EDIT <ArrowRight size={16}/></button><small>01 — 03&nbsp;&nbsp; / &nbsp;&nbsp;THE MAYALISHA EDIT</small></div>
     </section>
     <section className="mx-best"><div className="mx-section-head"><div><span className="mx-kicker">THE PIECES TO KNOW</span><h2>Picked with <em>love.</em></h2></div><button onClick={()=>onCategory('All')}>SHOP ALL PIECES <ArrowUpRight size={15}/></button></div>
