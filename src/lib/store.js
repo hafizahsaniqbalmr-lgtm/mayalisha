@@ -61,16 +61,45 @@ export async function createOrder(order) {
   const trackingId = makeTrackingCode();
   const date = new Date().toISOString();
   const status = 'Order Received';
-  const safeItems = (order.items || []).map((item) => ({
-    name: String(item.name || 'Product').slice(0,120),
-    qty: Math.max(1, Number(item.qty || 1)),
-    price: Number(item.price || 0),
-    image: /^https:\/\//i.test(item.image || '') ? item.image : ''
-  }));
-  batch.set(orderRef, { ...order, trackingId, date, createdAt: serverTimestamp(), status });
+  const safeItems = (order.items || []).map((item) => {
+    const qty = Number(item.qty);
+    const price = Number(item.price);
+    if (!Number.isInteger(qty) || qty < 1 || qty > 99 || !Number.isFinite(price) || price <= 0 || price > 1000000) {
+      throw new Error('One or more cart items have an invalid quantity or price. Please refresh your bag.');
+    }
+    return {
+      name: String(item.name || 'Product').trim().slice(0, 120),
+      qty,
+      price,
+      image: /^https:\/\//i.test(item.image || '') ? String(item.image).slice(0, 2048) : '',
+      variant: String(item.variant || '').slice(0, 100)
+    };
+  });
+  if (safeItems.length < 1 || safeItems.length > 30) {
+    throw new Error('An order must contain between 1 and 30 items.');
+  }
+  const safeCustomer = {
+    name: String(order.customer?.name || '').trim().slice(0, 100),
+    email: String(order.customer?.email || '').trim().slice(0, 254),
+    phone: String(order.customer?.phone || '').trim().slice(0, 20),
+    city: String(order.customer?.city || '').trim().slice(0, 80),
+    address: String(order.customer?.address || '').trim().slice(0, 500),
+    notes: String(order.customer?.notes || '').trim().slice(0, 500)
+  };
+  if (!safeCustomer.name || !safeCustomer.email || !safeCustomer.phone || !safeCustomer.city || !safeCustomer.address) {
+    throw new Error('Please complete all required delivery details.');
+  }
+  const safeTotal = safeItems.reduce((sum, item) => sum + item.qty * item.price, 0);
+  if (!Number.isFinite(safeTotal) || safeTotal <= 0 || safeTotal > 1000000) {
+    throw new Error('The order total is outside the allowed range.');
+  }
+  batch.set(orderRef, {
+    customer: safeCustomer, items: safeItems, total: safeTotal,
+    trackingId, date, createdAt: serverTimestamp(), status
+  });
   batch.set(doc(db, 'orderTracking', trackingId), {
     trackingId, orderId: orderRef.id, date, status,
-    items: safeItems, total: Number(order.total || 0),
+    items: safeItems, total: safeTotal,
     courier: '', courierTrackingNumber: '', timeline: [{ status, at: date }],
     updatedAt: serverTimestamp()
   });
