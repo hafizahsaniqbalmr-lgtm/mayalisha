@@ -11,7 +11,7 @@ export default function EditorialExperience({products=[],onCategory,onOpenProduc
   const womenProduct=products.find(p=>p.category==='For Women'&&p.image);
   const menProduct=products.find(p=>p.category==='For Men'&&p.image);
   const accessoryProduct=products.find(p=>p.category==='Fashion Accessories'&&p.image);
-  const featuredClothingProduct=products.find(p=>(p.category==='For Women'||p.category==='For Men')&&p.image);
+  const featuredClothingProduct=womenProduct||menProduct;
   const collectionImages=[womenProduct?.image||collections[0].image,menProduct?.image||collections[1].image,accessoryProduct?.image||collections[2].image];
   const rootRef=useRef(null);
   useEffect(()=>{
@@ -24,7 +24,7 @@ export default function EditorialExperience({products=[],onCategory,onOpenProduc
     targets.forEach(node=>observer.observe(node));
     return()=>observer.disconnect();
   },[]);
-  const picks=products.slice(0,4);
+  const picks=[...products.filter(p=>p.category==='For Women'),...products.filter(p=>p.category==='For Men'),...products.filter(p=>p.category==='Fashion Accessories')].slice(0,4);
   return <div className="editorial-experience" ref={rootRef}>
     <section className="mx-marquee" aria-label="MAYALISHA store highlights"><div className="mx-marquee-track"><span>THE ART OF EVERYDAY STYLE ✳</span><span>MADE TO BE YOURS ✳</span><span>FASHION · BEAUTY · LIVING ✳</span><span>THE ART OF EVERYDAY STYLE ✳</span><span>MADE TO BE YOURS ✳</span></div></section>
     <section className="mx-intro"><div><span className="mx-kicker"><Sparkles size={13}/> THE MAYALISHA POINT OF VIEW</span><h2>Style is personal.<br/><em>Make it yours.</em></h2></div><p>Discover a considered edit of eastern wear, modern essentials and little details that make every look feel like you.</p></section>
@@ -38,6 +38,6 @@ export default function EditorialExperience({products=[],onCategory,onOpenProduc
     <section className="mx-best"><div className="mx-section-head"><div><span className="mx-kicker">THE PIECES TO KNOW</span><h2>Picked with <em>love.</em></h2></div><button onClick={()=>onCategory('All')}>SHOP ALL PIECES <ArrowUpRight size={15}/></button></div>
       {picks.length>0?<div className="mx-picks">{picks.map((p,i)=><button className="mx-pick" key={p.id} onClick={()=>onOpenProduct(p)}><span className="mx-pick-image"><img src={p.image} alt={p.name} loading="lazy"/><i>0{i+1}</i><b>DISCOVER <ArrowUpRight size={14}/></b></span><span className="mx-pick-meta"><small>{p.category||'THE MAYALISHA EDIT'}</small><strong>{p.name}</strong><span>PKR {Number(p.price||0).toLocaleString('en-PK')}</span></span></button>)}</div>:<p className="mx-empty">New favourites are being curated. Explore all collections below.</p>}
     </section>
-    <section className="mx-manifesto"><div className="mx-manifesto-image"><img src="https://images.pexels.com/photos/29413534/pexels-photo-29413534/free-photo-of-elegant-pakistani-model-in-traditional-dress.jpeg?auto=compress&dpr=1&h=1000&w=1400" alt="MAYALISHA fashion edit" loading="lazy"/></div><div><span className="mx-kicker">MORE THAN A LOOK</span><h2>Your style.<br/><em>Your story.</em></h2><p>Not made to fit in. Curated to feel right. Welcome to MAYALISHA STORE.</p><button onClick={()=>onCategory('For Women')}>FIND YOUR NEXT FAVOURITE <ArrowRight size={16}/></button></div></section>
+    <section className="mx-manifesto"><div className="mx-manifesto-image"><img src={featuredClothingProduct?.image||collections[0].image} alt={featuredClothingProduct?.name||"MAYALISHA fashion edit"} loading="lazy"/></div><div><span className="mx-kicker">MORE THAN A LOOK</span><h2>Your style.<br/><em>Your story.</em></h2><p>Not made to fit in. Curated to feel right. Welcome to MAYALISHA STORE.</p><button onClick={()=>onCategory('For Women')}>FIND YOUR NEXT FAVOURITE <ArrowRight size={16}/></button></div></section>
   </div>;
 }
