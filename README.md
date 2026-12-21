@@ -1,65 +1,65 @@
-# MAYALISHA STORE — Fashion & Beauty Store
+# MAYALISHA STORE
 
-Responsive React + Vite marketplace storefront for Pakistani women's eastern wear, men's eastern wear, beauty, groceries and home essentials.
+Responsive React + Vite storefront for fashion, beauty and everyday products in Pakistan.
 
-## Run locally
+## Local development
+
+Requirements: Node.js 22 (use a current Node 22 LTS release) and npm.
+
 ```bash
 npm install
 npm run dev
 ```
 
-## Production build
+## Production checks
+
 ```bash
 npm run build
+SITE_URL=https://mayalisha.pages.dev npm run validate:build
+npm test
 ```
 
-## Implemented frontend
-- Marketplace homepage, responsive navigation, promotional carousel and category collections
-- Pakistani fashion demo collection: stitched and unstitched lawn/cotton suits, embroidered eastern wear, shalwar kameez, kurtas and waistcoat looks
-- Fashion style-inspiration labels (Gul Ahmed, Khaadi, Sapphire, Alkaram Studio and J.) kept separate from genuine brand attribution
-- Prepared brand filters for verified authentic stock; demo items are labelled MAYALISHA STORE, not falsely attributed to those brands
-- Grocery department retained with pantry demo products
-- Product search across names, brands, descriptions and colours; product-type, size, colour, price, rating, discount and stock filters
-- Direct category and product URLs with browser back/forward support
-- Product detail views with image gallery, descriptions, variants, stock indication and product structured data
-- Admin product editor supports up to five image URLs or compressed photo uploads per product
-- Genuine brand filters require an explicit authenticity verification flag; style-inspired items remain separate and are never passed off as official branded stock
-- Dedicated wishlist page and shopping bag persisted in browser local storage
-- Variant selection with separate cart lines for each size or option
-- Quantity controls and stock-aware add-to-bag behaviour
-- Customer checkout form (name, validated phone, city, address and notes)
-- Customer FAQ section and WhatsApp support handoff
-- WhatsApp order handoff with product lines, quantities and customer details
-- Local admin preview: create, edit and delete products
-- Local orders view with order status updates and CSV export
-- Dedicated stock-control screen with live low-stock and out-of-stock states
-- About, Contact, Shipping, Returns & Exchanges, Privacy and Terms pages
-- Responsive admin, product detail and checkout layouts
-- Dynamic page titles, meta descriptions, canonical URLs, social metadata and noindex admin routes
-- robots.txt, custom favicon, web manifest and production sitemap generation
-- Product, category and information route HTML pre-rendering with unique titles, descriptions, canonical URLs, Open Graph tags, product/page schemas and breadcrumbs
-- Private wishlist/admin routes pre-rendered with noindex metadata and a branded real 404 page
-- Sitemap, robots and canonical-route validation in GitHub Actions on every push
+The production build is written to `dist/`. The sitemap generator uses `SITE_URL`; set it to the canonical production origin when building for production.
 
-## Important production requirements
-The starter catalogue entries are demo content only, including Pakistani fashion and grocery examples. Replace their names, images, prices, availability, and stock with approved real store data before launch. Fashion inspiration labels do not mean the items are genuine Gul Ahmed, Khaadi, Sapphire, Alkaram Studio or J. merchandise. The listed Pexels fashion photos are free-to-use stock photos; check current license terms before production use. Customer ratings are intentionally not prefilled.
+## Current application architecture
 
-The admin preview, product catalogue and orders currently use the current browser's local storage. They are not shared across devices and are not protected by authentication. Do not use this as a live multi-user commerce backend.
+- **Authentication:** Firebase Authentication (Email/Password). Admin access is additionally checked against the `admins/{uid}` Firestore document with `role: "admin"`.
+- **Products and banners:** read from Firestore in real time; admin changes are written to Firestore.
+- **Orders and order tracking:** checkout creates an `orders` document and a public, privacy-limited `orderTracking` document in a Firestore batch. Admin order status changes update both records.
+- **Reviews:** customer reviews are created in Firestore as Pending; approved reviews are shown publicly and moderation is admin-only.
+- **Footer and information-page overrides:** stored in Firestore under `siteSettings`.
+- **Images:** product and banner uploads use Cloudinary. Firebase Storage is initialized by the client but is not the upload path used by the current product/banner editors.
+- **Browser persistence:** the cart and wishlist use browser local storage. Some catalogue/order state is initialized with local persistence but live Firestore listeners supply the shared product, banner and admin-order data when Firebase is configured.
+- **Checkout:** customer details are validated in the browser and bounded again in Firestore Security Rules. Order item snapshots are normalized in `src/lib/store.js`.
 
-Before public launch, connect:
-1. Firebase Authentication with a verified owner/admin role.
-2. Firestore with strict security rules for products, inventory and orders.
-3. Cloudinary (or another managed image host) for product image uploads.
-4. Server-side order validation, stock reservation and order status permissions.
-5. Confirmed delivery charges, delivery policy, returns policy and customer support details.
-6. Verified brand email, social URLs, WhatsApp business number and real product content.
-7. Final accessibility, SEO, mobile and production build checks.
+## Firebase configuration
 
-Firebase has intentionally not been configured because the Firebase project has not yet been created.
+Create a Firebase Web App and configure these Vite environment variables locally and in Cloudflare Pages:
 
-## Deployment
-- Build command: `npm run build` (generates sitemap and pre-rendered route metadata)
-- Validate generated production files: `npm run validate:build`
-- Output directory: `dist`
-- Set `SITE_URL` to the final HTTPS custom domain in the deployment environment. Cloudflare Pages can use `CF_PAGES_URL` for previews, but the production custom domain should be configured explicitly.
-- The shipping and returns pages describe the current WhatsApp confirmation flow. Confirm final delivery coverage, charges, payment options and return eligibility with the store owner before launch.
+- `VITE_FIREBASE_API_KEY`
+- `VITE_FIREBASE_AUTH_DOMAIN`
+- `VITE_FIREBASE_PROJECT_ID`
+- `VITE_FIREBASE_STORAGE_BUCKET`
+- `VITE_FIREBASE_MESSAGING_SENDER_ID`
+- `VITE_FIREBASE_APP_ID`
+
+Enable Email/Password in Firebase Authentication and create the owner account. Copy that account's UID and create `admins/{uid}` in Firestore with a string field `role = "admin"`. Never put a service-account private key in the frontend.
+
+Deploy `firestore.rules` from the Firebase Console or Firebase CLI. See [FIREBASE_SETUP.md](FIREBASE_SETUP.md) for the exact collections and deployment steps.
+
+## Cloudflare Pages
+
+- Framework preset: Vite
+- Build command: `npm run build`
+- Build output directory: `dist`
+- Configure the six `VITE_FIREBASE_*` values as build environment variables.
+- Set `SITE_URL` to the canonical HTTPS site origin used for sitemap and metadata generation.
+- The optional custom-domain redirect is disabled by default. Set `ENABLE_CUSTOM_DOMAIN_REDIRECT=true` only after the custom domain is connected and `SITE_URL` points to it. See `functions/_middleware.js`.
+
+## GitHub Actions
+
+The workflow at `.github/workflows/build.yml` runs the production build, `validate:build`, and the Node test suite on pushes to `main` and pull requests targeting `main`.
+
+## Before launch
+
+Replace demo catalogue content with approved live products, verify prices and stock, configure Firebase and Cloudinary, deploy the Firestore rules, connect the custom domain only when ready, and test a complete checkout and admin workflow on the deployed site. Firestore Security Rules can validate order shape and numeric bounds, but they cannot securely calculate a sum across an arbitrary client-supplied item list or verify current product prices. For authoritative price/stock validation, route checkout through a trusted server endpoint or Cloud Function before treating orders as fully protected against tampering.
